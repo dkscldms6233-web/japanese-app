@@ -1,0 +1,52 @@
+#!/usr/bin/env node
+/* 문제·지문·청해·뉴스의 급수 검사기
+ * 방법: kuromoji로 문장을 단어로 쪼개고, 기준 단어 목록(vocab-*.csv)과 기준 한자 목록(kanji-slim.json)에서 급수를 찾아
+ *       그 항목의 급수보다 어려운 단어·한자가 얼마나 들어 있는지 셉니다.
+ * 사용: node tools/level-lint/item-lint.js        (결과: 화면 + tools/level-data/item-report.json)
+ * 설치: cd tools/level-lint && npm install        (kuromoji) */
+const fs=require("fs"),path=require("path"),vm=require("vm");
+const root=path.join(__dirname,"..","..");
+const D=path.join(root,"tools","level-data");
+const kuromoji=require(path.join(__dirname,"node_modules","kuromoji"));
+const ORDER={N5:5,N4:4,N3:3,N2:2,N1:1}, HARD=lv=>6-ORDER[lv];   // 숫자가 클수록 어려움
+/* 기준 단어: 표기 → 가장 쉬운 급수 */
+const csv=t=>{ const rows=[]; let cur=[],f="",q=false; for(let i=0;i<t.length;i++){ const c=t[i]; if(q){ if(c=='"'){ if(t[i+1]=='"'){ f+='"'; i++; } else q=false; } else f+=c; } else if(c=='"') q=true; else if(c==","){ cur.push(f); f=""; } else if(c=="\n"){ cur.push(f); rows.push(cur); cur=[]; f=""; } else if(c!="\r") f+=c; } if(f||cur.length){ cur.push(f); rows.push(cur); } return rows; };
+const VOC=new Map(), VOCY=new Map();
+["n1","n2","n3","n4","n5"].forEach(n=>{ const lv=n.toUpperCase(); csv(fs.readFileSync(path.join(D,`vocab-${n}.csv`),"utf8")).slice(1).forEach(r=>{ const [e,y]=r; if(!e) return; if(!VOC.has(e)||ORDER[lv]>ORDER[VOC.get(e)]) VOC.set(e,lv); if(y&&(!VOCY.has(y)||ORDER[lv]>ORDER[VOCY.get(y)])) VOCY.set(y,lv); }); });
+const KJ=JSON.parse(fs.readFileSync(path.join(D,"kanji-slim.json"),"utf8"));   // 한자 -> [jlpt_new, 학년, 빈도]
+const KLV=c=>{ const v=KJ[c]; return v&&v[0]?"N"+v[0]:null; };
+const isK=c=>/[一-鿿々]/.test(c);
+/* 데이터 읽기 */
+const ctx={window:{}}; vm.createContext(ctx);
+fs.readdirSync(root).filter(f=>/^(jlpt-.*|articles|daily|grammar|funny|quotes)\.js$/.test(f)&&!/audio|scenes/.test(f)).sort().forEach(f=>{ try{ vm.runInContext(fs.readFileSync(path.join(root,f),"utf8"),ctx); }catch(e){} });
+const W=ctx.window, plain=s=>String(s==null?"":s).replace(/\[[^\]]*\]/g,"");
+const items=[];
+const push=(bank,lv,text,id)=>{ if(lv&&ORDER[lv]&&text&&String(text).trim()) items.push({bank,lv,text:plain(text),id}); };
+(W.JLPT_CTX||[]).forEach(x=>push("문맥규정",x.lv,x.q+" "+x.o[0],x.q));
+(W.JLPT_GRAM||[]).forEach(x=>push("문법형식",x.lv,x.q.replace(/＿＿|★/g,"")+" "+(x.o||[]).join(" "),x.q));
+(W.JLPT_SYN||[]).forEach(x=>push("유의표현",x.lv,x.s+" "+(x.o||[]).join(" "),x.s));
+(W.JLPT_LISTEN||[]).forEach(d=>push("청해",d.lv,(d.lines||[]).map(l=>l[1]).join(" "),(d.lines&&d.lines[0]?d.lines[0][1]:d.situ||"").slice(0,30)));
+(W.JLPT_RDG||[]).forEach(p=>push("독해",p.lv,p.text||(p.doc||[]).join(" ")||(p.texts||[]).join(" "),(p.text||(p.doc||[""])[0]).slice(0,30)));
+[].concat(W.DAILY_ARTICLES||[],W.ARTICLES||[]).forEach(a=>push("뉴스·기사",a.lv,(a.body||[]).map(b=>b.ja||b).join(" "),a.id||a.title));
+const known=new Set(["ある","いる","する","なる","できる","行く","来る","言う","見る","思う","これ","それ","あれ","ここ","そこ","私","あなた","人","事","物","の","こと","もの"]);
+kuromoji.builder({dicPath:path.join(__dirname,"node_modules","kuromoji","dict")}).build((err,tk)=>{
+  if(err){ console.error(err); process.exit(1); }
+  const res=[]; const agg={};
+  items.forEach(it=>{
+    const toks=tk.tokenize(it.text).filter(t=>["名詞","動詞","形容詞","副詞","形容動詞"].includes(t.pos)&&!["非自立","代名詞","数","接尾"].includes(t.pos_detail_1)&&t.word_type==="KNOWN"?true:["名詞","動詞","形容詞","副詞"].includes(t.pos)&&!["非自立","代名詞","数","接尾"].includes(t.pos_detail_1));
+    let n=0,hard=0,over2=0; const bad=[]; const maxW=HARD(it.lv);
+    toks.forEach(t=>{ const b=t.basic_form&&t.basic_form!=="*"?t.basic_form:t.surface_form; if(known.has(b)) return; if(/^[ぁ-ゖー]+$/.test(b)&&b.length<=2) return; let lv=VOC.get(b)||VOC.get(t.surface_form); if(!lv) return; if(/^[ぁ-ゖー]+$/.test(b)&&!VOC.has(b)) return; n++; const h=HARD(lv); if(h>maxW){ hard++; if(h-maxW>=2) over2++; bad.push(b+"("+lv+")"); } });
+    let kn=0,kh=0; const kbad=[]; for(const c of it.text){ if(!isK(c)) continue; const kl=KLV(c); if(!kl) continue; kn++; if(HARD(kl)>maxW){ kh++; kbad.push(c+"("+kl+")"); } }
+    const wr=n?hard/n:0, kr=kn?kh/kn:0;
+    const flag=(n>=4&&wr>=.25)||over2>=2||(it.lv==="N5"&&kn>=3&&kr>=.34)||(it.lv==="N4"&&kn>=3&&kr>=.5);
+    res.push({bank:it.bank,lv:it.lv,id:it.id,words:n,harderWords:hard,wordRate:+wr.toFixed(2),kanji:kn,harderKanji:kh,flag,bad:[...new Set(bad)].slice(0,8),kbad:[...new Set(kbad)].slice(0,8)});
+    const k=it.bank+"|"+it.lv; const a=agg[k]||(agg[k]={n:0,flag:0,sum:0,w:0}); a.n++; if(flag) a.flag++; if(n>=3){ a.sum+=wr; a.w++; }
+  });
+  console.log("검사한 항목:",items.length);
+  const banks=[...new Set(items.map(i=>i.bank))];
+  console.log("\n영역 × 급수 : 의심 항목 / 전체 (의심 = 그 급수보다 어려운 단어·한자가 많은 항목)");
+  banks.forEach(b=>{ console.log(b.padEnd(8)+" "+["N5","N4","N3","N2","N1"].map(l=>{ const a=agg[b+"|"+l]; return a?`${l} ${a.flag}/${a.n}(평균 ${a.w?Math.round(a.sum/a.w*100):0}%)`:`${l} -`; }).join("  ")); });
+  fs.writeFileSync(path.join(D,"item-report.json"),JSON.stringify(res));
+  const worst=res.filter(r=>r.flag).sort((a,b)=>b.wordRate-a.wordRate).slice(0,12);
+  console.log("\n가장 심한 항목 12개:"); worst.forEach(r=>console.log(`[${r.bank} ${r.lv}] ${String(r.id).slice(0,26)} → 어려운 단어 ${r.harderWords}/${r.words} ${r.bad.slice(0,5).join(",")} 한자 ${r.kbad.slice(0,4).join(",")}`));
+});
