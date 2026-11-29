@@ -1587,3 +1587,16 @@ body:has(#quizView .gres) main{padding-bottom:0!important;margin-bottom:0!import
 #onb .obconsent .obrow.all label,#onb .obconsent label.obrow.all{justify-content:flex-start;text-align:left}
 #onb .obconsent .obtx{text-align:left;min-width:0}
 #onb .obconsent .obtx small{line-height:1.35}
+
+/* 가입 동의 v3: 박스 없이 작고 깔끔하게 */
+#onb .obconsent{background:none;border:0;border-radius:0;padding:0;margin:10px auto 12px;max-width:340px}
+#onb .obconsent .obrow{padding:6px 0;border:0;gap:8px}
+#onb .obconsent .obrow.all{padding:4px 0 8px;margin-bottom:2px;border:0;border-bottom:1px solid #e3e8f2}
+#onb .obconsent label{gap:9px}
+#onb .obconsent .obrow input,#onb .obconsent .obrow.all input{flex:0 0 18px;width:18px;height:18px;border-width:1.5px}
+#onb .obconsent .obrow input:checked::after{width:4px;height:8px;border-width:0 2px 2px 0}
+#onb .obconsent .obtx b,#onb .obconsent .obrow.all .obtx b{font-size:13px;font-weight:600}
+#onb .obconsent .obrow.all .obtx b{font-weight:700}
+#onb .obconsent .obtx b em{font-size:12px;margin-right:4px}
+#onb .obconsent .obtx small{display:none}
+#onb .obconsent .obrow>a{font-size:12px}
