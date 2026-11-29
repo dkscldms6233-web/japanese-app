@@ -1538,3 +1538,19 @@ html[data-px][data-gx=pcloud] body:has(#quizView .gbox) #quizView .gbox,html[dat
 .gbgsw[data-sw=sakura] i{background:url("img/gamebg-sakura.svg") center/cover;image-rendering:pixelated;border-radius:0}
 .gbgsw[data-sw=night] i{background:url("img/gamebg-night.svg") center/cover;image-rendering:pixelated;border-radius:0}
 .gbgsw[data-sw=farm] i{background:url("img/gamebg-day.svg") center/cover;image-rendering:pixelated;border-radius:0}
+
+/* 게임 결과 화면: 폰 화면 안에 딱 맞게(페이지 스크롤 없이, 단어 목록만 안에서 스크롤) */
+body:has(#quizView .gres){overflow:hidden}
+#quizView .gres{display:flex;flex-direction:column;height:calc(100vh - 100px);height:calc(100dvh - 100px);max-height:calc(100dvh - 100px);overflow:hidden;box-sizing:border-box}
+#quizView .gres .gres-top,#quizView .gres .gres-acts{flex:0 0 auto}
+#quizView .gres .gres-words{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+#quizView .gres .gres-words .gwh{flex:0 0 auto}
+#quizView .gres .gres-words .glist{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+@media (max-height:700px){
+  #quizView .gres .gres-top{padding-top:8px;padding-bottom:8px}
+  #quizView .gres .gstars{font-size:22px}
+  html[data-px] body:has(#quizView .gbox) #quizView .gbox.gres .score{font-size:34px}
+}
+html:has(#quizView .gres),body:has(#quizView .gres){overflow:hidden;height:100dvh}
+body:has(#quizView .gres){padding-bottom:0!important}
+body:has(#quizView .gres) main{padding-bottom:0!important;margin-bottom:0!important}
