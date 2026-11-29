@@ -38,7 +38,7 @@ function touch(){ if(!lg().joined) return; clearTimeout(pubT); pubT=setTimeout(p
 async function publish(){
   if(!signedIn()||!verified()||!lg().joined) return;
   const p=A().curProfile();
-  try{ await members(weekKey()).doc(uid()).set({name:p.name,title:(window.PATH&&PATH.repTitle&&PATH.repTitle())||"",xp:weekXp(),streak:A().streakDays(),day:A().today(),lv:(window.PATH&&PATH.level&&PATH.level())||1,av:(window.DIARY&&DIARY.avConf&&DIARY.avConf().id)||"",bg:(window.DIARY&&DIARY.avConf&&DIARY.avConf().bg)||0,at:Date.now()}); }catch(e){}
+  try{ await members(weekKey()).doc(uid()).set({name:p.name,title:(window.PATH&&PATH.repTitle&&PATH.repTitle())||"",xp:weekXp(),streak:A().streakDays(),day:A().today(),lv:(window.PATH&&PATH.level&&PATH.level())||1,av:(window.DIARY&&DIARY.avConf&&DIARY.avConf().id)||"",bg:(window.DIARY&&DIARY.avConf&&DIARY.avConf().bg)||0,at:Date.now(),...(isDevOn()?{dev:true}:{})}); }catch(e){}
 }
 const genCode=()=>{ const al="ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s=""; for(let i=0;i<6;i++) s+=al[Math.floor(Math.random()*al.length)]; return s; };
 async function join(){
@@ -116,6 +116,14 @@ async function askNotify(){ try{ const p=await Notification.requestPermission();
 const bird=(eq,cls)=>window.PATH?PATH.birdSvg(eq||{},cls||"cmb"):"";
 const ROWS={};
 const rangeText=()=>{ const a=new Date(weekKey()+"T12:00:00"), b=new Date(a); b.setDate(b.getDate()+6); const f=d=>(d.getMonth()+1)+"."+d.getDate(); return f(a)+" ~ "+f(b); };
+/* 앱 캐릭터: 실제 사용자가 아니라 앱이 만든 참새 친구들이에요(이름 옆에 "앱 캐릭터" 표시). 서버에 저장하지 않고 화면에서만 섞어 보여 줘요.
+   요일이 갈수록 점수가 천천히 올라가고, 월요일에 다시 0에서 시작해요. */
+const BOTS=[{n:"참새 선생님",lv:14,s:7,w:520,av:"study:0",bg:0},{n:"벚꽃 참새",lv:9,s:4,w:340,av:"study:1",bg:2},{n:"야식 참새",lv:6,s:2,w:210,av:"study:2",bg:3},{n:"모찌 참새",lv:3,s:1,w:110,av:"study:3",bg:1}];
+function withBots(list){
+  const dow=(new Date().getDay()+6)%7, f=(dow+.6)/7;
+  const bots=BOTS.map((b,i)=>({uid:"bot:"+i,bot:true,name:b.n,lv:b.lv,streak:b.s,xp:Math.round(b.w*f/5)*5,av:b.av,bg:b.bg}));
+  return (list||[]).concat(bots).sort((a,b)=>(b.xp||0)-(a.xp||0));
+}
 let busy=false;
 const hueOf=u=>{ let h=0; String(u).split("").forEach(c=>{ h=(h*31+c.charCodeAt(0))%360; }); return h; };
 const initial=n=>{ const t=String(n||"?").trim(); return E(t?Array.from(t)[0].toUpperCase():"?"); };
@@ -123,11 +131,12 @@ const avatar=(x,big)=>{ const lvb=x.lv&&!big?`<i>${x.lv}</i>`:""; const a=window
 function row(x,rank,me,isFr,mutual){
   ROWS[x.uid]=Object.assign({mutual:!!mutual,isFr:!!isFr},x);
   const mine=x.uid===(signedIn()?uid():"");
+  const bot=!!x.bot;
   const sub=x.none?"이번 주 기록 없음":[x.lv?"Lv."+x.lv:"",x.streak?x.streak+"일 연속":""].filter(Boolean).map(E).join(" · ");
   const medal=rank&&rank<=3?` r${rank}`:"";
-  return `<div class="cmr ${mine?"me":""}"><span class="cmk${medal}">${rank||""}</span><button class="cmbw" data-bird="${x.uid}" aria-label="${E(x.name||"")}님 프로필 보기">${avatar(x)}</button>
-   <span class="cmn" data-bird="${x.uid}" role="button" tabindex="0"><b>${E(x.name||"")}${x.title==="JLPT 정복자"?` <span class="cmcr" title="JLPT 정복자">★</span>`:""}${mine?` <em class="me">나</em>`:""}${isFr&&!mine?` <em>${mutual?"친구":"요청함"}</em>`:""}</b><small >${sub}</small></span><span class="cmx">${x.xp||0}<small>XP</small></span>
-   ${mine?`<span class="cmb2 ph"></span>`:`<button class="cmb2" data-cheer="${x.uid}" data-n="${E(x.name||"")}">응원</button>`}</div>`;
+  return `<div class="cmr ${mine?"me":""}"><span class="cmk${medal}">${rank||""}</span><button class="cmbw" ${bot?"":`data-bird="${x.uid}"`} aria-label="${E(x.name||"")}님 프로필 보기">${avatar(x)}</button>
+   <span class="cmn" ${bot?"":`data-bird="${x.uid}" role="button" tabindex="0"`}><b>${E(x.name||"")}${x.title==="JLPT 정복자"?` <span class="cmcr" title="JLPT 정복자">★</span>`:""}${mine?` <em class="me">나</em>`:""}${bot?` <em class="botb">앱 캐릭터</em>`:""}${x.dev?` <em class="devb">개발자</em>`:""}${isFr&&!mine?` <em>${mutual?"친구":"요청함"}</em>`:""}</b><small >${sub}</small></span><span class="cmx">${x.xp||0}<small>XP</small></span>
+   ${mine||bot?`<span class="cmb2 ph"></span>`:`<button class="cmb2" data-cheer="${x.uid}" data-n="${E(x.name||"")}">응원</button>`}</div>`;
 }
 async function render(){
   const v=$("communityView"); if(!v||busy) return;
@@ -146,6 +155,7 @@ async function render(){
   busy=true; v.innerHTML=head+`<p class="sub">불러오는 중…</p></div>`;
   let d; try{ await publish(); d=await load(); }catch(e){ busy=false; v.innerHTML=head+`<p class="sub">불러오지 못했습니다. 잠시 후 다시 해 주세요.</p><button class="cta sec" data-cm="reload" style="max-width:200px">다시 시도</button></div>`; return; }
   busy=false; weeklyReward(); wKey=""; startWatch();
+  d.list=withBots(d.list);
   const fr=friends(), frSet=new Set(fr.map(f=>f.uid)), me=signedIn()?uid():"";
   const today=A().today(), now=Date.now(), nToday=d.list.filter(x=>x.day===today).length, nNow=d.list.filter(x=>now-(x.at||0)<10*60*1000).length;
   const myIdx=d.list.findIndex(x=>x.uid===me), myXp=weekXp();
@@ -156,7 +166,7 @@ async function render(){
    <div class="sub cmact">${nToday?`오늘 ${nToday}명이 함께 공부했어요${nNow?` · 지금 ${nNow}명이 공부 중입니다`:""}`:"오늘의 첫 번째 주인공이 되어 보세요"}</div>
    <div class="cml">${d.list.length?d.list.map((x,i)=>row(x,i+1,x.uid===me,frSet.has(x.uid),d.mutual[x.uid])).join(""):`<p class="sub">아직 아무도 없습니다. 첫 번째로 이름을 올려 보세요!</p>`}</div>
    <div class="cmfh"><h3 class="cmh3" style="margin:0">친구</h3><span class="cmfb"><button class="pill" data-cm="invite">앱 초대하기</button><button class="pill on" data-cm="addfriend">친구 추가</button></span></div>
-   <div class="cml" style="margin-top:8px">${fr.length?friendRows:`<p class="sub">아직 친구가 없습니다. 「친구 추가」에서 친구 코드를 입력해 보세요.</p>`}</div>
+   <div class="cml" style="margin-top:8px">${fr.length?friendRows:`<p class="sub">친구와 함께하면 공부가 더 오래 이어져요. 내 친구 코드를 나눠 보거나, 「친구 추가」에서 친구 코드를 입력해 보세요.</p>`}</div>
    <p class="sub" style="margin-top:6px">${CHAT_ON?"서로 친구로 추가하면 「대화」 버튼이 생깁니다.":"서로 친구로 추가하면 이번 주 경험치를 보고 응원을 보낼 수 있습니다."}</p>
    ${d.gifts&&d.gifts.length?`<h3 class="cmh3">받은 선물 <em class="cmnew">${d.gifts.length}</em></h3><div class="cml">${d.gifts.map(g=>`<div class="cmc cmg"><span><b>${E(g.fromName||"친구")}</b> 님이 ${g.kind==="seed"?"씨앗 "+(+g.amount||0)+"개":"「"+E(g.itemName||"아이템")+"」"}를 보냈습니다<small>${new Date(g.at).toLocaleDateString("ko-KR")}</small></span><button class="pill on sm" data-claim="${E(g.id)}">받기</button></div>`).join("")}</div>`:""}
    <h3 class="cmh3">받은 응원${unread?` <em class="cmnew">새 ${unread}</em>`:""}</h3>
@@ -175,7 +185,7 @@ function birdDlg(u){
       if(gf){ d.close(); giftDlg(gf.dataset.bgift,gf.dataset.n); } else if(ch){ d.close(); cheerDlg(ch.dataset.bcheer,ch.dataset.n); } else if(ev.target.closest("[data-frdel],[data-rep]")) d.close(); }); }
   const me=signedIn()&&u===uid(), nm=E(x.name||"");
   const stat=(l,v)=>`<div><small>${l}</small><b>${v}</b></div>`;
-  d.innerHTML=`<div class="dh"><h2 style="margin:0">프로필</h2><button class="x" data-bclose aria-label="닫기">×</button></div><div class="pfc">${avatar(x,true)}<h3>${nm}${me?` <em class="me">나</em>`:""}</h3>${x.title?`<i class="cmtt ${x.title==="JLPT 정복자"?"gold":""}">${E(x.title)}</i>`:""}
+  d.innerHTML=`<div class="dh"><h2 style="margin:0">프로필</h2><button class="x" data-bclose aria-label="닫기">×</button></div><div class="pfc">${avatar(x,true)}<h3>${nm}${me?` <em class="me">나</em>`:""}${x.dev?` <em class="devb">개발자</em>`:""}</h3>${x.title?`<i class="cmtt ${x.title==="JLPT 정복자"?"gold":""}">${E(x.title)}</i>`:""}
    <div class="pfst">${stat("이번 주",(x.xp||0)+" XP")}${stat("연속 공부",(x.streak||0)+"일")}${stat("레벨",x.lv?"Lv."+x.lv:"-")}</div>
    ${me?`<p class="sub">내 프로필이에요. 다른 사람에게는 닉네임, 이번 주 경험치, 연속 공부, 레벨, 칭호만 보여요.</p>`:`<div class="qbtns" style="margin-top:14px"><button class="pill on" data-bcheer="${x.uid}" data-n="${nm}">응원 보내기</button>${isDevOn()?`<button class="pill" data-bgift="${x.uid}" data-n="${nm}">선물하기</button>`:""}</div>
    <div class="pfmore">${x.isFr?`<button type="button" data-frdel="${x.uid}" data-n="${nm}">친구 삭제</button>`:""}<button type="button" data-rep="${x.uid}">신고</button></div>`}</div>`;
