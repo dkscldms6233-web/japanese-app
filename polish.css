@@ -1515,3 +1515,13 @@ html[data-theme=dark] #grid .card .w .wh{background:linear-gradient(transparent 
 .plx-lock{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 10px;border-radius:50%;background:#ffe9a8}.plx-lock svg{width:26px;height:26px}
 .plx-soon b{display:block;font-size:17px;font-weight:900;color:#3b2f10}.plx-soon p{margin:8px 0 0;font-size:13.5px;line-height:1.7;color:#6b5a2c}
 html[data-theme=dark] .plx-soon{background:linear-gradient(180deg,#2b2616,var(--card));border-color:#5c4d22}html[data-theme=dark] .plx-soon b{color:#ffe9a8}html[data-theme=dark] .plx-soon p{color:#d9c98f}
+
+/* 게임 탭(목록): 다른 탭과 같은 흰 바탕 + 남색·벚꽃 색으로. 게임을 시작하면 예전 도트 풍경이 그대로 나와요 */
+html body[data-view=game]:not(:has(#quizView .gbox)){--px:var(--accent);--pxs:rgba(31,58,95,.35);--pxbg:var(--bg);--pxcard:var(--card);background-color:var(--bg)!important;background-image:none!important}
+html[data-theme=dark] body[data-view=game]:not(:has(#quizView .gbox)){--px:#9db8e8;--pxs:rgba(0,0,0,.5);--pxbg:var(--bg);--pxcard:var(--card)}
+html body[data-view=game]:not(:has(#quizView .gbox))::after{display:none!important}
+html body[data-view=game]:not(:has(#quizView .gbox)) .qm-h h2::before{color:var(--sakura,#b03a57)}
+html body[data-view=game]:not(:has(#quizView .gbox)) .gc{border-width:2px!important;border-radius:16px!important;box-shadow:0 4px 0 var(--line)!important;overflow:hidden}
+html body[data-view=game]:not(:has(#quizView .gbox)) .gc .gi{border-bottom-width:2px!important}
+html body[data-view=game]:not(:has(#quizView .gbox)) .gc .gplay{border-radius:12px!important;border-width:0!important;background:var(--accent)!important;color:var(--onacc)!important;box-shadow:0 3px 0 rgba(0,0,0,.22)!important;font-family:inherit}
+html body[data-view=game]:not(:has(#quizView .gbox)) .lvrow .pill,html body[data-view=game]:not(:has(#quizView .gbox)) .jlv .pill{border-radius:999px!important;border-width:2px!important;font-family:inherit}
