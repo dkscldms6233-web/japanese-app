@@ -33,6 +33,7 @@ async function call(name,data){
 /* 상점 화면에 끼워 넣는 조각 — 꺼져 있고 soon도 꺼져 있으면 빈 문자열 */
 function html(){
   if(inPlayApp()) return "";
+  if(window.LAUNCH&&window.LAUNCH.free) return `<div class="seedpay soon"><b>씨앗 사기</b><p class="sub" style="margin:6px 0 0">씨앗 구매는 앞으로 업데이트에서 열릴 예정이에요. 씨앗은 공부하고, 연속 출석하고, 레벨을 올리면 모을 수 있어요.</p></div>`;
   if(!ready()){
     if(!CFG.soon) return "";
     return `<div class="seedpay soon"><b>씨앗 사기</b><div class="seedpacks">${CFG.packs.map(p=>`<button type="button" class="pill" disabled>${ic(24)}<b style="display:block">${p.seeds}개</b><small style="display:block;font-size:11px;font-weight:600">준비 중</small>${p.tag?`<em class="seedtag">${p.tag}</em>`:""}</button>`).join("")}</div><small>씨앗 구매는 준비 중입니다. 곧 만납니다! 지금은 공부하면서 모을 수 있습니다.</small></div>`;
