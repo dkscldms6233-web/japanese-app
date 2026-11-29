@@ -1057,7 +1057,7 @@ try{var m=JSON.parse(localStorage.getItem("jp-theme")||'"auto"'),d=m==="dark"||(
 <script>window.ARTICLES=(window.DAILY_ARTICLES||[]).concat(window.ARTICLES||[]);</script>
 <link rel="stylesheet" href="design-v2.css?v=112">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="polish.css?v=212">
+<link rel="stylesheet" href="polish.css?v=215">
 <script src="mascot-flat.js?v=2"></script>
 <script src="cheer.js?v=8"></script>
 <script src="tour.js?v=5"></script>
@@ -2046,6 +2046,7 @@ function startQuiz(mode,pool,n){
   Q={mode,list,i:0,score:0,wrong:[],flip:false,sel:null,done:false,opts:[],ord:null,t0:Date.now()};
   setOpts(); renderQ();
 }
+const abBox=(mine,right)=>`<div class="rvab"><div class="no"><em>내가 고른 답</em><b>${mine}</b></div><div class="yes"><em>정답</em><b>${right}</b></div></div>`;
 const laterBtn=w=>w.sent?"":`<button class="pill ${w.key in wrong?"on":""}" data-act="later" data-key="${w.key}" aria-pressed="${w.key in wrong}">${w.key in wrong?"나중에 다시 풀기 ✓":"나중에 다시 풀기"}</button>`;
 const QCHECK='<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#3ec16a"/><path class="dr" d="M12 23l7 7 14-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>';
 const QCROSS='<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#ef5b6b"/><path class="dr" d="M14 14L30 30M30 14L14 30" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" pathLength="1"/></svg>';
@@ -2083,7 +2084,7 @@ function renderQ(){
      <div class="sub" style="margin-top:4px">조각 ${o.orig.length}개로 만들어요${o.ndec?` (안 쓰는 조각 ${o.ndec}개가 섞여 있습니다)`:""}</div></div>
      <div class="ans ${o.checked?(o.ok?"ok":"ng"):""}" ${o.checked&&!o.ok?'data-soft="1"':""}>${o.used.length?o.used.map(id=>`<button class="ck ${o.checked&&o.dec[id]?"dec":""}" data-act="unput" data-id="${id}" ${o.checked?"disabled":""}>${E(o.chunks[id])}</button>`).join(""):`<span class="sub">아래 조각을 눌러 순서대로 놓으세요</span>`}</div>
      <div class="pool">${o.chunks.map((c,id)=>o.used.includes(id)?`<span class="ck ghost">${E(c)}</span>`:`<button class="ck ${o.checked&&o.dec[id]?"dec":""}" data-act="put" data-id="${id}" ${o.checked?"disabled":""}>${E(c)}</button>`).join("")}</div>
-     ${o.checked?`<div class="reveal ${o.ok?"ok":"ng"}"><div class="rvt">${o.ok?CHEER.ok(Q.i):CHEER.ng(Q.i)+" 정답은 이 문장입니다"}</div><div class="qw s">${R(w.ex[0].ja)}</div>${w.sent?"":`<div class="sub">${R(w.f)} · ${E(w.ko)}</div>`}${o.ndec?`<div class="sub">빨간 점선 조각은 문장에 안 쓰는 조각이었습니다</div>`:""}
+     ${o.checked?`<div class="reveal ${o.ok?"ok":"ng"}"><div class="rvt">${o.ok?CHEER.ok(Q.i):CHEER.ng(Q.i)+" 정답은 이 문장입니다"}</div>${o.ok?"":abBox(E(o.used.map(id=>o.chunks[id]).join(" ")||"(비워 둠)"),E(o.orig.join(" ")))}<div class="qw s">${R(w.ex[0].ja)}</div>${w.sent?"":`<div class="sub">${R(w.f)} · ${E(w.ko)}</div>`}${o.ndec?`<div class="sub">빨간 점선 조각은 문장에 안 쓰는 조각이었습니다</div>`:""}
         <div class="qbtns rvsub"><button class="pill" data-act="sent">문장 풀이</button>${laterBtn(w)}</div><div class="qbtns"><button class="cta" data-act="next">계속하기</button></div></div>`
        :`<div class="qbtns"><button class="pill" data-act="oreset">다시 놓기</button><button class="pill on" data-act="ocheck" ${o.used.length>=o.orig.length?"":"disabled"}>확인</button></div>`}`;
   } else {
@@ -2097,7 +2098,7 @@ function renderQ(){
        let c=""; if(done){ if(o===w[key]) c="correct"; else if(i===Q.sel) c="wrong"; }
        return `<button class="opt ${c}" data-act="pick" data-i="${i}" ${done?"disabled":""}><kbd>${i+1}</kbd>${E(o)}</button>`;
      }).join("")}</div>
-     ${done?`<div class="reveal ${Q.opts[Q.sel]===w[key]?"ok":"ng"}"><div class="rvt">${Q.opts[Q.sel]===w[key]?CHEER.ok(Q.i):CHEER.ng(Q.i)+" 정답은 이거입니다"}</div><div class="qw s">${R(w.f)}</div><div>${E(w.ko)} · ${POSS[w.pos]}${w.kg?` · <span class="kgb" data-k="${w.kg}">${w.kg}</span>`:""}</div>
+     ${done?`<div class="reveal ${Q.opts[Q.sel]===w[key]?"ok":"ng"}"><div class="rvt">${Q.opts[Q.sel]===w[key]?CHEER.ok(Q.i):CHEER.ng(Q.i)+" 정답은 이거입니다"}</div>${Q.opts[Q.sel]===w[key]?"":abBox(E(Q.opts[Q.sel]),E(w[key]))}<div class="qw s">${R(w.f)}</div><div>${E(w.ko)} · ${POSS[w.pos]}${w.kg?` · <span class="kgb" data-k="${w.kg}">${w.kg}</span>`:""}</div>
        <div class="qbtns rvsub"><button class="pill" data-act="open" data-key="${w.key}">자세히</button>${laterBtn(w)}</div><div class="qbtns"><button class="cta" data-act="next">계속하기</button></div></div>`:""}`;
   }
   $("quizView").innerHTML = `<div class="qbox">${head}${body}</div>`;
@@ -2704,7 +2705,7 @@ function renderJ(){
   }
   const opts=`<div class="opts4">${it.opts.map((o,i)=>{ let c=""; if(done){ if(i===it.a) c="correct"; else if(i===Q.sel) c="wrong"; }
     return `<button class="opt ${c}" data-act="jpick" data-i="${i}" ${done?"disabled":""}><kbd>${i+1}</kbd>${hideOpt?`<span class="jopn">${i+1}번 · 듣고 고르기</span>`:o}</button>`; }).join("")}</div>`;
-  const rv=done?`<div class="reveal ${ok?"ok":"ng"}"><div class="rvt">${ok?CHEER.ok(Q.i):CHEER.ng(Q.i)}</div><div>${it.exp}</div>
+  const rv=done?`<div class="reveal ${ok?"ok":"ng"}"><div class="rvt">${ok?CHEER.ok(Q.i):CHEER.ng(Q.i)}</div>${ok?"":abBox(Q.sel!=null?`${Q.sel+1}번 · ${it.opts[Q.sel]}`:"(고르지 않음)",`${it.a+1}번 · ${it.opts[it.a]}`)}<div>${it.exp}</div>
     <div class="qbtns"><button class="cta" data-act="jnext">${Q.i+1>=Q.items.length?"결과 보기":"계속하기"}</button></div></div>`:"";
   const pr=`<div class="sub jprompt ${it.sec==="read"?"jq2":""}" style="margin-top:10px">${it.ph?it.prompt:E(it.prompt)}</div>`;
   $("quizView").innerHTML=`<div class="qbox">${head}${it.sec==="read"?mid+pr:pr+mid}${opts}${rv}${it.dlg&&(window.LISTEN_AUDIO&&Object.keys(window.LISTEN_AUDIO).length)?`<div class="jcredit">음성: Microsoft Azure AI Speech (Nanami · Keita)</div>`:""}</div>`;
@@ -2713,7 +2714,7 @@ function renderJ(){
 }
 function jPick(i){
   if(!Q||Q.mode!=="jlpt"||Q.sel!==null||Q.done) return;
-  const it=Q.items[Q.i], ok=i===it.a; Q.sel=i;
+  const it=Q.items[Q.i], ok=i===it.a; Q.sel=i; it.pk=i;
   const s=Q.by[it.sec]||(Q.by[it.sec]={n:0,c:0}); s.n++; if(ok){ s.c++; Q.score++; } else Q.wrong.push(it);
   if(it.w) record(it.w,ok);
   jStop();
@@ -2730,6 +2731,7 @@ function jResult(){
    <div class="score">${Q.score} / ${t}</div><div class="sub">정답률 ${pct}%</div>
    <div style="max-width:380px;margin:12px auto">${Object.keys(JSEC).filter(k=>Q.by[k]).map(k=>{ const s=Q.by[k]; return `<div class="jsec"><span>${JSEC[k]}</span><div class="prog"><div style="width:${Math.round(s.c/s.n*100)}%"></div></div><em>${s.c}/${s.n}</em></div>`; }).join("")}</div>
    <div class="sub">연습 결과입니다. 실제 JLPT 점수와는 다릅니다.</div>
+   ${Q.wrong.length?`<details class="jrev" open><summary>틀린 문제 ${Q.wrong.length}개 · 내 답과 정답</summary>${Q.wrong.slice(0,40).map((it,n)=>{ const q=(it.sec==="read"||it.dlg||it.listen||it.optLines)?"":(it.stem||""); return `<div class="jrv"><div class="jrq"><b>${n+1}.</b> ${it.ph?it.prompt:E(it.prompt||"")}${q?`<div class="jrs">${q}</div>`:""}</div>${abBox(it.pk!=null&&it.opts[it.pk]!=null?`${it.pk+1}번 · ${it.opts[it.pk]}`:"(고르지 않음)",`${it.a+1}번 · ${it.opts[it.a]}`)}<div class="jre">${it.exp||""}</div></div>`; }).join("")}</details>`:""}
    <div class="qbtns" style="flex-direction:column;align-items:stretch;max-width:380px;margin:18px auto 0">
     ${Q.wrong.length?`<button class="cta" data-act="jretry">틀린 문제 다시 풀기 (${Q.wrong.length})</button><button class="cta sec" data-go="home">홈으로</button>`:`<button class="cta" data-go="home">홈으로</button><button class="cta sec" data-act="again">다른 문제 풀기</button>`}
    </div></div>`;
@@ -2906,7 +2908,7 @@ function paperSend(){
 }
 function paperFinish(){
   if(!Q||!Q.paper) return; paperStop(); jStop();
-  Q.items.forEach((it,i)=>{ const picked=Q.ans[i], ok=picked===it.a; const s=Q.by[it.sec]||(Q.by[it.sec]={n:0,c:0}); s.n++; if(ok){ s.c++; Q.score++; } else Q.wrong.push(it); if(it.w&&picked!=null) record(it.w,ok); });
+  Q.items.forEach((it,i)=>{ const picked=Q.ans[i], ok=picked===it.a; it.pk=picked; const s=Q.by[it.sec]||(Q.by[it.sec]={n:0,c:0}); s.n++; if(ok){ s.c++; Q.score++; } else Q.wrong.push(it); if(it.w&&picked!=null) record(it.w,ok); });
   Q.paper=false; jResult();
 }
 document.addEventListener("touchstart",e=>{ if(!(Q&&Q.paper&&!Q.done&&Q.stage==="test")||!e.target.closest(".epstage")) return; Q._tx=e.touches[0].clientX; Q._ty=e.touches[0].clientY; },{passive:true});
@@ -3427,7 +3429,8 @@ function quotePick(off){
 const modn=(a,n)=>((a%n)+n)%n, dayNo=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5);
 function funnyOn(off){ return (window.FUNNY||[]).length>0 && modn(dayNo()+off,2)===0; }
 function funnyPick(off){ const F=window.FUNNY||[]; if(!F.length) return null; let pool=F; const my=myLv(); if(my.length){ const f=F.filter(x=>my.includes(x.lv)); if(f.length>=3) pool=f; } return pool[modn(Math.floor((dayNo()+off)/2),pool.length)]; }
-function cultureHtml(){ const C=window.CULTURE||[]; if(!C.length) return ""; const i=modn(dayNo(),C.length), c=C[i]; return `<section class="h2cul"><div class="cnote"><i class="ctape" aria-hidden="true"></i><div class="chead"><span class="ctag">✎ 일본 문화 한 줄</span><span class="cno">No.${i+1}</span></div><h3 class="ctit">${R(c.t)}</h3><p class="cbody">${R(c.body)}</p></div></section>`; }
+function cultureItem(){ const C=window.CULTURE||[]; if(!C.length) return null; return C[modn(dayNo(),C.length)]; }
+function culturePanel(){ const c=cultureItem(); return c?`<div class="panel tcul"><h3>✎ 일본 문화 한 줄</h3><div class="ctit">${R(c.t)}</div><div class="sub">${R(c.body)}</div></div>`:""; }
 function goalN(){ return [10,20,30].includes(prefs.goal)?prefs.goal:10; }
 let lvPop=false;
 function renderHome(){
@@ -3459,11 +3462,10 @@ function renderHome(){
    ${curProfile().cloud?"":`<section class="gstbar" role="note"><span><b>게스트 모드</b> · 기록이 <u>이 기기에만</u> 저장돼요.</span><button type="button" class="gstlink" data-guestlogin="1">로그인하고 기록 지키기</button></section>`}
    ${window.NEXT?NEXT.homeHtml():beginHtml}
    <section class="h2hero${soft?" soft":""}${(window.NEXT&&NEXT.kanaPhase()&&!tl.n)?" nxhide":""}"><button type="button" class="h2lvb" data-lvpop aria-label="급수 바꾸기" aria-expanded="${lvPop}">${myLv().length?lvText(myLv()):"전체"}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>${lvPop?`<div class="h2lvpop" role="group" aria-label="급수 고르기"><b>공부할 급수</b><div>${["전체","N5","N4","N3","N2","N1"].map(l=>`<button type="button" class="${(l==="전체"?!myLv().length:myLv().includes(l))?"on":""}" data-mylv="${l}">${l}</button>`).join("")}</div><small>여러 개를 함께 고를 수 있습니다</small></div>`:""}<div class="h2hrow"><div class="h2rw">${ringSvg}<b>${pc}%</b></div><div class="h2ht"><small>하루 목표</small><h3>${heroT}</h3><p>${heroS}</p></div></div>${nextQuestBtn()}<div class="h2qs">${qchips}</div></section>
-   ${sent?`<button type="button" class="h2sent" data-go="today"><span class="lab">${E(sent.lab)}</span><span class="ja">${R(sent.ja)}</span><span class="ko">${E(sent.ko)}</span></button>`:""}
+   ${sent?`<button type="button" class="h2sent" data-go="today"><span class="lab">${E(sent.lab)}</span><span class="ja">${R(sent.ja)}</span><span class="ko">${E(sent.ko)}</span>${(()=>{ const c=cultureItem(); return c?`<span class="cul">✎ 문화 · ${R(c.t)}</span>`:""; })()}</button>`:""}
    ${(()=>{ const rv=window.PATH?PATH.reviewHtml():""; return rv?`<div class="h2card h2act">${rv}</div>`:""; })()}
    ${window.DIARY?DIARY.cardHtml():jr}
    <section><div class="h2sh"><b>탐색</b></div><div class="h2grid">${tiles}</div>${moreTiles?`<details class="h2more"><summary>더 보기</summary><div class="h2grid">${moreTiles}</div></details>`:""}</section>
-   ${cultureHtml()}
 </div>`;
   try{ if(window.PLUS&&PLUS.renderDday) PLUS.renderDday(); }catch(e){}
 }
@@ -3498,6 +3500,7 @@ function renderToday(){
          <button class="pill" data-act="other">${ic("refresh")} 다른 문장</button></div>
      </div>
      <div class="panel"><h3>이 문장으로 배우기</h3><div class="sub">${R(fn.note)}</div></div>
+     ${culturePanel()}
     </div>`; return;
   }
   todayFk=""; const qt=quotePick(todayOff);
@@ -3514,6 +3517,7 @@ function renderToday(){
          <button class="pill" data-act="other">${ic("refresh")} 다른 문장</button></div>
      </div>
      <div class="panel"><h3>설명</h3><div class="sub">${E(qt.note)}</div></div>
+     ${culturePanel()}
     </div>`; return;
   }
   const p=todayPick(todayOff);
@@ -3534,6 +3538,7 @@ function renderToday(){
    <div class="panel"><h3>문장 속 단어</h3>
      <div class="wcard" data-key="${p.key}">${lvb(p.lv)} <span class="wj">${R(p.f)}</span> <span>${E(p.ko)}</span> ${posTag(p.pos)}</div>
      <div class="sub">누르면 한자 풀이와 관련 단어를 볼 수 있습니다</div></div>
+   ${culturePanel()}
   </div>`;
 }
 $("todayView").addEventListener("click",e=>{
