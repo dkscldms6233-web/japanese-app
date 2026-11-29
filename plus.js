@@ -16,7 +16,7 @@ const until=()=>{ try{ if(DEMO()) return Date.now()+30*864e5; return uid()?(+loc
 const DEMO=()=>{ try{ if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return false; const q=new URLSearchParams(location.search).get("plusdemo"); if(q) sessionStorage.setItem("jp-plusdemo",q); return sessionStorage.getItem("jp-plusdemo")==="on"; }catch(e){ return false; } };
 const devForce=()=>{ try{ return document.body.classList.contains("dev-on")&&localStorage.getItem("jp-plusdev")==="on"; }catch(e){ return false; } }; /* 개발자 모드에서만 화면 시험용으로 켤 수 있습니다 */
 const FREE=()=>!!(window.LAUNCH&&window.LAUNCH.free);   /* 무료 출시 단계: 모든 기능 열림 (launch-config.js) */
-const isPlus=()=>DEMO()||devForce()||FREE()||until()>Date.now();
+const isPlus=()=>DEMO()||devForce()||until()>Date.now();
 const setUntil=ms=>{ try{ if(uid()) localStorage.setItem(KEY(),String(ms||0)); }catch(e){} };
 const ymd=ms=>{ const d=new Date(ms); return d.getFullYear()+"."+(d.getMonth()+1)+"."+d.getDate(); };
 const daysLeft=()=>Math.max(0,Math.ceil((until()-Date.now())/864e5));
@@ -61,7 +61,7 @@ function statsHtml(){
   more=`<button class="plusup" data-plus="open"><b>내 약점 분석 보기</b><small>약한 단어 TOP 10 · 급수·품사별 약점 · 헷갈린 오답 짝</small><span class="plusbadge">PLUS</span></button>`;
   return `<div class="panel plusp">${more}<button class="pill on plusgo" data-plus="weak">약한 단어 10문제 풀기 <small>(하루 1번 무료)</small></button></div>`;
 }
-function shopHtml(){ return `<div class="seedpay plusrow"><b>술술 플러스</b><small>${FREE()?"지금은 모든 기능이 무료예요 · 유료 이용권은 업데이트로 나중에 열려요":isPlus()?`이용 중 · ${ymd(until())}까지 (${daysLeft()}일 남음)`:"내 약점을 찾아 주는 맞춤 복습·심화 분석"}</small><button class="pill on" data-plus="open">${isPlus()?"자세히":"알아보기"}</button></div>`; }
+function shopHtml(){ return `<div class="seedpay plusrow"><b>술술 플러스</b><small>${FREE()&&!isPlus()?"플러스는 출시 예정이에요 · 업데이트로 나중에 열려요":isPlus()?`이용 중 · ${ymd(until())}까지 (${daysLeft()}일 남음)`:"내 약점을 찾아 주는 맞춤 복습·심화 분석"}</small><button class="pill on" data-plus="open">${isPlus()?"자세히":"알아보기"}</button></div>`; }
 
 
 /* ---- JLPT 합격 코치 (플러스) ---- */
@@ -166,6 +166,7 @@ document.addEventListener("change",e=>{ if(e.target&&e.target.id==="hmDate"){ co
 /* ---- 플러스 탭 (하단 메뉴) ---- */
 function open(why){ try{ document.querySelectorAll("dialog[open]").forEach(d=>d.close()); }catch(e){} try{ window.__plusWhy=why||""; }catch(e){} A().setView("plus"); }
 function passesHtml(){
+  if(FREE()) return "";
   const SP=window.SEEDPAY, inPlay=(()=>{ try{ return sessionStorage.getItem("jp-twa")==="1"; }catch(e){ return false; } })();
   const ready=SP&&SP.ready&&SP.ready(), signed=!!uid();
   if(inPlay) return `<p class="sub">플레이스토어 앱에서는 구매를 지원하지 않습니다. 웹(surasura-nihongo.web.app)에서 가능합니다.</p>`;
@@ -198,19 +199,19 @@ function renderTab(){
   const cta=`<div class="pluscta"><button class="pill on plusgo" data-plus="weak">${plus?"맞춤 복습 시작 · 약한 단어 10문제":free?"오늘 무료 체험은 끝났습니다":"맞춤 복습 무료 체험 (하루 1번)"}</button>${rk.length<4?`<small>틀린 단어가 4개 이상 쌓이면 시작할 수 있습니다</small>`:""}</div>`;
   const note=(why==="news"?`<p class="sub plusnote">무료는 뉴스를 <b>하루 2편</b>까지 읽을 수 있어요. 플러스를 시작하면 뉴스를 무제한으로 읽을 수 있어요.</p>`:"")+(why==="paper"?`<p class="sub plusnote">모의시험 <b>시험지 모드</b>는 플러스 기능입니다. 플러스를 시작하면 실제 시험처럼 교시별 시간표와 종이 넘기기로 풀 수 있습니다. 연습 모드는 계속 무료입니다.</p>`:"")+(why==="weak"?`<p class="sub plusnote">오늘의 무료 체험(1번)을 썼습니다. 내일 다시 체험하거나, 플러스로 무제한으로 쓸 수 있습니다.</p>`:"");
   if(plus){
-   el.innerHTML=`<div class="plustab"><div class="plushero on"><span class="plusbadge">PLUS</span><h2>술술 플러스</h2><p>${FREE()?"출시 기념으로 지금은 모든 기능을 무료로 쓸 수 있어요. 유료 이용권은 앞으로 업데이트에서 열릴 예정이에요.":`이용 중입니다 · ${ymd(until())}까지 (${daysLeft()}일 남음)`}</p></div>
+   el.innerHTML=`<div class="plustab"><div class="plushero on"><span class="plusbadge">PLUS</span><h2>술술 플러스</h2><p>이용 중입니다 · ${ymd(until())}까지 (${daysLeft()}일 남음)</p></div>
    ${note}${cta}${planHtml()+weeklyHtml()+fold(coachHtml())+fold(statsHtml()||`<div class="panel plusp"><div class="sub">아직 분석할 오답이 없습니다. 퀴즈를 풀면 여기에 약점이 쌓입니다.</div></div>`)}
-   ${FREE()?`<p class="sub" style="text-align:center;margin:18px 4px 6px">유료 이용권(플러스)은 <b>앞으로 업데이트에서 열릴 예정</b>이에요.<br>그때까지 모든 기능은 무료예요.</p>`:`<h3 class="plusst">이용권 연장</h3>${passesHtml()}`}</div>`;
+   <h3 class="plusst">이용권 연장</h3>${passesHtml()}</div>`;
    return;
   }
   const tiles=[[0,"#ffe9c7","#b86a00"],[1,"#e1ecff","#2b5fc4"],[2,"#ffe0e6","#b03a57"],[3,"#dff5e8","#2f7d57"],[4,"#ece3ff","#6b45c4"],[5,"#d9f3f5","#17808a"],[6,"#fff0c2","#8a6a00"]].filter(t=>BEN[t[0]]);
   const grid=tiles.map(([i,bg,fg])=>`<div class="plx-b"><span class="plx-i" style="background:${bg};color:${fg}">${BEN[i][0]}</span><b>${BEN[i][1]}</b><small>${BEN[i][2]}</small></div>`).join("");
   el.innerHTML=`<div class="plustab plx">
    <div class="plx-hero"><i class="plx-s s1">✦</i><i class="plx-s s2">✦</i><i class="plx-s s3">✦</i>
-    <span class="plx-crown"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.500 4L12 4l4.500 8L21 8l-2 11H5z" fill="#ffd54a" stroke="#fff3b8" stroke-width="1.200" stroke-linejoin="round"/></svg>PLUS</span>
+    <span class="plx-crown"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.500 4L12 4l4.500 8L21 8l-2 11H5z" fill="#ffd54a" stroke="#fff3b8" stroke-width="1.200" stroke-linejoin="round"/></svg>PLUS</span>${FREE()?`<em class="plx-soonb">COMING SOON</em>`:""}
     <h2>합격까지,<br>내 약점에 딱 맞춰서</h2>
     <p>시험 날짜만 정하면 매일 할 양을 계산하고, 틀린 것만 골라 다시 풀게 해 드려요.</p>
-    <div class="plx-chips"><span>D-day 플랜</span><span>약점 집중</span><span>뉴스 무제한</span></div></div>
+    <div class="plx-chips"><span>D-day 플랜</span><span>약점 집중</span><span>뉴스 무제한</span></div>${FREE()?`<div class="plx-soonbar"><i></i>출시 예정 · 앞으로 업데이트에서 열려요</div>`:""}</div>
    ${note}
    <div class="plx-pv"><div class="plx-pvh"><b>플러스를 쓰면 이런 화면이 열려요</b></div>
     <div class="plx-card"><div class="plx-dd">D-87</div><div><b>오늘은 새 단어 12개</b><small>하루 12개씩이면 시험 전에 끝나요</small></div></div>
@@ -223,7 +224,7 @@ function renderTab(){
     <tr><td>합격 코치·맞춤 플랜</td><td>-</td><td class="plp">✓</td></tr>
     <tr><td>실전 시험지 모드</td><td>-</td><td class="plp">✓</td></tr></tbody></table></div>
    <p class="sub plx-free">단어·퀴즈·게임·문법·모의시험은 <b>계속 무료</b>예요. 뉴스는 하루 2편까지 무료예요. 플러스는 합격 준비를 더 깊게 돕는 선택 기능이에요.</p>
-   <h3 class="plx-h">이용권 고르기</h3>${passesHtml()}
+   ${FREE()?`<div class="plx-soon"><span class="plx-lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.500" fill="#1f3a5f"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="#1f3a5f" stroke-width="2.200" fill="none" stroke-linecap="round"/></svg></span><b>플러스는 출시 예정이에요</b><p>이 기능들은 앞으로 업데이트에서 열릴 예정이에요.<br>그때까지는 지금 무료로 쓸 수 있는 기능으로 먼저 공부해 주세요.</p></div>`:`<h3 class="plx-h">이용권 고르기</h3>${passesHtml()}`}
    ${cta}</div>`;
 }
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-pplan]"); if(b){ e.preventDefault(); startPlan(); } });
