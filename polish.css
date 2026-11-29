@@ -1554,3 +1554,16 @@ body:has(#quizView .gres){overflow:hidden}
 html:has(#quizView .gres),body:has(#quizView .gres){overflow:hidden;height:100dvh}
 body:has(#quizView .gres){padding-bottom:0!important}
 body:has(#quizView .gres) main{padding-bottom:0!important;margin-bottom:0!important}
+
+/* 가입 동의: 카드 + 큰 체크박스 + 버튼형 약관 링크 */
+#onb .obconsent{max-width:340px;margin:14px auto 14px;background:#f6f8fc;border:1.5px solid #e3e8f2;border-radius:16px;padding:12px 14px;text-align:left}
+#onb .obconsent .obagree{margin:0!important;max-width:none;display:flex;align-items:center;gap:12px;cursor:pointer}
+#onb .obconsent .obagree input{appearance:none;-webkit-appearance:none;flex:0 0 26px;width:26px;height:26px;margin:0;border:2px solid #b9c3d6;border-radius:8px;background:#fff;display:grid;place-items:center;transition:.15s}
+#onb .obconsent .obagree input:checked{background:#243b6b;border-color:#243b6b}
+#onb .obconsent .obagree input:checked::after{content:"";width:6px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+#onb .obconsent .obtx{display:flex;flex-direction:column;gap:2px}
+#onb .obconsent .obtx b{font-size:14.5px;color:#1c2b4a;font-weight:700}
+#onb .obconsent .obtx small{font-size:12px;color:#7a869c}
+#onb .obconsent .oblinks{display:flex;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed #d5dcea}
+#onb .obconsent .oblinks a{flex:1;text-align:center;font-size:12.5px;font-weight:700;color:#243b6b;text-decoration:none;background:#fff;border:1.5px solid #d5dcea;border-radius:999px;padding:7px 4px}
+#onb .obconsent .oblinks a:active{background:#eef2fa}
