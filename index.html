@@ -1057,7 +1057,7 @@ try{var m=JSON.parse(localStorage.getItem("jp-theme")||'"auto"'),d=m==="dark"||(
 <script>window.ARTICLES=(window.DAILY_ARTICLES||[]).concat(window.ARTICLES||[]);</script>
 <link rel="stylesheet" href="design-v2.css?v=112">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="polish.css?v=208">
+<link rel="stylesheet" href="polish.css?v=210">
 <script src="mascot-flat.js?v=2"></script>
 <script src="cheer.js?v=8"></script>
 <script src="tour.js?v=5"></script>
@@ -3554,7 +3554,7 @@ $("levels").addEventListener("click",e=>{
 $("posf").addEventListener("change",e=>{ posf=e.target.value; kgSel=""; kgMode="pair"; refresh(); fltUpdate(); });
 $("fltBtn").addEventListener("click",()=>{ const o=document.body.classList.toggle("fopen"); $("fltBtn").setAttribute("aria-expanded",o); fltUpdate(); });
 $("levels").addEventListener("scroll",()=>{ const L=$("levels"); L.classList.toggle("ov",L.scrollLeft+L.clientWidth<L.scrollWidth-4); },{passive:true});
-document.addEventListener("change",e=>{ if(e.target&&e.target.id==="hide") fltUpdate(); });
+document.addEventListener("change",e=>{ if(e.target&&e.target.id==="hide") fltUpdate(); const id=e.target&&e.target.id; if(id==="obAll"){ ["obT","obAg"].forEach(k=>{ if($(k)) $(k).checked=e.target.checked; }); } else if(id==="obT"||id==="obAg"){ if($("obAll")) $("obAll").checked=!!($("obT")&&$("obT").checked&&$("obAg")&&$("obAg").checked); } });
 document.addEventListener("click",e=>{ if(!document.body.classList.contains("nofuri")) return; const r=e.target.closest&&e.target.closest("ruby"); if(r){ r.classList.toggle("fshow"); e.stopPropagation(); e.preventDefault(); } },true);   /* 후리가나를 숨긴 상태에서는 한자를 누르면 읽기가 보여요(핸드폰은 마우스를 올릴 수 없으니까) */
 $("q").addEventListener("input",()=>{ const q=$("q"), v=q.value; if(listStage==="pick"&&v.trim()){ openList("전체"); q.value=v; renderGrid(); q.focus(); } else renderGrid(); });   /* 급수를 고르기 전에 바로 검색하면 모든 급수에서 찾습니다 */
 $("hide").addEventListener("change",renderGrid);
@@ -3679,7 +3679,7 @@ function renderOnb(){
     if(obAuth==="login"||(obAuth==="has"&&!accts.length)) body=`<h2>로그인</h2>${off}${msg}
       <div class="obopts"><input id="obE" class="obin" type="email" placeholder="이메일" autocomplete="username"><input id="obP" class="obin" type="password" placeholder="비밀번호" autocomplete="current-password"></div><button class="cta" data-ob="dologin">로그인</button><button class="obskip" data-ob="signup">회원가입</button><button class="obskip" data-ob="reset">비밀번호를 잊었습니다</button>${bk}`;
     else if(obAuth==="signup") body=`<h2>회원가입</h2><p class="sub">계정을 만들면 다른 기기에서도 기록이 이어집니다.</p>${off}${msg}
-      <div class="obopts"><input id="obN" class="obin" placeholder="닉네임 (12자까지)" maxlength="12" autocomplete="nickname" value="${E(obDraft.n)}"><input id="obE" class="obin" type="email" placeholder="이메일" autocomplete="username" value="${E(obDraft.e)}"><input id="obP" class="obin" type="password" placeholder="비밀번호 (6자 이상)" autocomplete="new-password"><input id="obP2" class="obin" type="password" placeholder="비밀번호 확인" autocomplete="new-password"></div><div class="obconsent"><label class="obagree"><input type="checkbox" id="obAg"><span class="obtx"><b>닉네임·이메일 수집에 동의합니다</b><small>기록을 다른 기기에서도 이어 보려면 필요해요</small></span></label><div class="oblinks"><a href="terms.html" target="_blank" rel="noopener">이용약관 ›</a><a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침 ›</a></div></div><button class="cta" data-ob="dosignup">가입하기</button><button class="obskip" data-ob="login">이미 계정이 있습니다, 로그인</button>${bk}`;
+      <div class="obopts"><input id="obN" class="obin" placeholder="닉네임 (12자까지)" maxlength="12" autocomplete="nickname" value="${E(obDraft.n)}"><input id="obE" class="obin" type="email" placeholder="이메일" autocomplete="username" value="${E(obDraft.e)}"><input id="obP" class="obin" type="password" placeholder="비밀번호 (6자 이상)" autocomplete="new-password"><input id="obP2" class="obin" type="password" placeholder="비밀번호 확인" autocomplete="new-password"></div><div class="obconsent"><label class="obrow all"><input type="checkbox" id="obAll"${obDraft.t&&obDraft.a?" checked":""}><span class="obtx"><b>약관에 모두 동의합니다</b></span></label><div class="obrow"><label><input type="checkbox" id="obT"${obDraft.t?" checked":""}><span class="obtx"><b><em>필수</em> 이용약관 동의</b></span></label><a href="terms.html" target="_blank" rel="noopener">보기</a></div><div class="obrow"><label><input type="checkbox" id="obAg"${obDraft.a?" checked":""}><span class="obtx"><b><em>필수</em> 개인정보 수집·이용 동의</b><small>닉네임·이메일 · 다른 기기에서 기록을 이어 보려고</small></span></label><a href="privacy.html" target="_blank" rel="noopener">보기</a></div></div><button class="cta" data-ob="dosignup">가입하기</button><button class="obskip" data-ob="login">이미 계정이 있습니다, 로그인</button>${bk}`;
     else if(obAuth==="has") body=`<h2>이미 계정이 있어요</h2><p class="sub">이 기기에서 쓴 계정을 고르거나 다른 계정으로 로그인합니다.</p>${msg}<div class="obopts">${accts.map(p=>`<button class="mode" data-ob="pickacct" data-id="${p.id}"><b>${E(p.name)}</b></button>`).join("")}</div><button class="obskip" data-ob="login">다른 계정으로 로그인</button>${bk}`;
     else body=`<div class="obopts" style="margin-top:6px"><button class="cta" data-ob="guest">바로 시작하기</button></div><div class="obrow"><button class="obskip" data-ob="login">로그인</button><span aria-hidden="true">·</span><button class="obskip" data-ob="signup">회원가입</button></div>`;
     if(obAuth==="guestinfo") body=`<h2>게스트로 시작하시겠습니까?</h2><p class="sub">가입 없이 바로 쓸 수 있지만, 아래 두 가지가 달라요.</p>
@@ -3717,8 +3717,8 @@ document.addEventListener("click",e=>{
       await cloudPull(u.uid,pid,false); RAW.set("jp-auth-done","login"); switchTo(pid);
     }catch(e){ obMsg=authErr(e); renderOnb(); } })(); return; }
   if(a==="dosignup"){ (async()=>{ if(!cloud.ok){ obMsg="서버에 연결할 수 없어요."; return renderOnb(); }
-    const n=($("obN").value||"").trim(), em=($("obE").value||"").trim(), pw=$("obP").value||"", pw2=$("obP2").value||""; obDraft={n,e:em};
-    if(!$("obAg")||!$("obAg").checked){ obMsg="개인정보 수집에 동의해 주세요."; return renderOnb(); }
+    const n=($("obN").value||"").trim(), em=($("obE").value||"").trim(), pw=$("obP").value||"", pw2=$("obP2").value||""; obDraft={n,e:em,t:!!($("obT")&&$("obT").checked),a:!!($("obAg")&&$("obAg").checked)};
+    if(!obDraft.t||!obDraft.a){ obMsg="필수 약관에 모두 동의해 주세요."; return renderOnb(); }
     if(!n){ obMsg="닉네임을 입력해 주세요."; return renderOnb(); } if(!em){ obMsg="이메일을 입력해 주세요."; return renderOnb(); }
     if(pw.length<6){ obMsg="비밀번호는 6자 이상으로 해 주세요."; return renderOnb(); } if(pw!==pw2){ obMsg="비밀번호 확인이 다릅니다."; return renderOnb(); }
     try{ const cr=await cloud.auth.createUserWithEmailAndPassword(em,pw), u=cr.user, pid="u"+u.uid;

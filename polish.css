@@ -1567,3 +1567,23 @@ body:has(#quizView .gres) main{padding-bottom:0!important;margin-bottom:0!import
 #onb .obconsent .oblinks{display:flex;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed #d5dcea}
 #onb .obconsent .oblinks a{flex:1;text-align:center;font-size:12.5px;font-weight:700;color:#243b6b;text-decoration:none;background:#fff;border:1.5px solid #d5dcea;border-radius:999px;padding:7px 4px}
 #onb .obconsent .oblinks a:active{background:#eef2fa}
+
+/* 가입 동의 v2: 전체 동의 + 필수 항목 + 보기 링크 */
+#onb .obconsent{padding:6px 14px}
+#onb .obconsent label{display:flex;align-items:center;gap:12px;cursor:pointer;margin:0;flex:1;min-width:0}
+#onb .obconsent .obrow{display:flex;align-items:center;gap:8px;padding:11px 0;border-top:1px solid #e3e8f2}
+#onb .obconsent .obrow.all{border:0;border-bottom:2px solid #d5dcea;padding:12px 0;flex:none}
+#onb .obconsent .obrow.all .obtx b{font-size:16px}
+#onb .obconsent .obtx b{font-size:14px;font-weight:600}
+#onb .obconsent .obtx b em{font-style:normal;color:#e04a4a;font-weight:800;margin-right:6px}
+#onb .obconsent .obrow>a{flex:0 0 auto;font-size:12.5px;color:#7a869c;text-decoration:underline;font-weight:500;padding:6px 2px}
+#onb .obconsent .obrow>a::after{content:" ›"}
+#onb .obconsent .obrow input{flex:0 0 22px;width:22px;height:22px;border-radius:50%}
+#onb .obconsent .obrow.all input{width:26px;height:26px;flex-basis:26px}
+#onb .obconsent .obrow input:checked::after{width:5px;height:10px;border-width:0 2.5px 2.5px 0}
+#onb .obconsent .obrow input{appearance:none;-webkit-appearance:none;border:2px solid #b9c3d6;background:#fff;margin:0;display:grid;place-items:center;border-radius:50%;transition:.15s}
+#onb .obconsent .obrow input:checked{background:#243b6b;border-color:#243b6b}
+#onb .obconsent .obrow input:checked::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+#onb .obconsent .obrow.all label,#onb .obconsent label.obrow.all{justify-content:flex-start;text-align:left}
+#onb .obconsent .obtx{text-align:left;min-width:0}
+#onb .obconsent .obtx small{line-height:1.35}
