@@ -159,9 +159,11 @@ function birdSvg(equip,cls){
   const eq=equip||charState().equip||{}, order=["wing","body","belly","neck","face","head"], flat=!!window.FLATBIRD&&localStorage.getItem("jp-mascot")==="flat";
   return `<svg class="${cls||""}" viewBox="0 -44 375 376" aria-hidden="true">${DEFS}${flat?window.FLATBIRD:`<image href="mascot.png" x="0" y="0" width="375" height="332"/>`}${order.map(sl=>{ const it=ITEMS.find(x=>x.id===eq[sl]); return it?`<g>${flat?it.svg.split(WC).join(""):it.svg}</g>`:""; }).join("")}</svg>`;
 }
+/* 홈 위쪽 동그라미: 내가 고른 아바타가 있으면 그걸, 없으면 참새 */
+function myAvatar(){ try{ const c=window.DIARY&&DIARY.avConf&&DIARY.avConf(); return c&&c.id?DIARY.avatarHtml({av:c.id,bg:c.bg},true):""; }catch(e){ return ""; } }
 function birdHtml(){
   const s=charState(), cheapest=Math.min(...ITEMS.filter(x=>!s.owned.includes(x.id)).map(x=>x.price),Infinity), can=cheapest<=(s.seeds||0);
-  return `<div class="hbw"><button class="hbird frm" style="${frameStyle(charState().equip)}" data-prof="1" aria-label="내 프로필 열기">${frameFx(charState().equip)}${birdSvg(null)}</button><button class="hbtag ${can?"hot":""}" data-shop="1">${seedIc(16)} ${s.seeds||0} ›</button></div>`;
+  return `<div class="hbw"><button class="hbird frm" style="${frameStyle(charState().equip)}" data-prof="1" aria-label="내 프로필 열기">${frameFx(charState().equip)}${myAvatar()||birdSvg(null)}</button><button class="hbtag ${can?"hot":""}" data-shop="1">${seedIc(16)} ${s.seeds||0} ›</button></div>`;
 }
 const birdTitle=()=>{ try{ const p=A().curProfile(); return p&&p.cloud?p.name+"님의 참새":"내 참새"; }catch(e){ return "내 참새"; } };
 let shopSlot="head", shopPrev={};
