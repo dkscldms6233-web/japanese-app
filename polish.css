@@ -1625,3 +1625,9 @@ html[data-theme=dark] .rvab .no{color:#ffb3b3}html[data-theme=dark] .rvab .yes{c
 .jrv{padding:12px 0;border-top:1px solid var(--line,#e8ecf4)}
 .jrq{font-size:14.5px;line-height:1.6}.jrs{margin-top:4px;color:#52607e;font-size:13.5px}
 .jre{font-size:13px;line-height:1.6;color:#52607e}
+
+/* 한 문장도 메모지 카드로 (일본 문화 한 줄과 같은 자리·같은 디자인) */
+.h2cul .cbtn{display:block;width:100%;text-align:left;cursor:pointer;font:inherit}
+.h2cul .cbtn:active{transform:rotate(-.4deg) scale(.99)}
+.h2cul .cbtn .ctit{font-family:"Hiragino Mincho ProN","Noto Serif JP","Jua",serif;font-size:19px;line-height:30px}
+.h2cul .cbtn .cno{color:#b0562f}
