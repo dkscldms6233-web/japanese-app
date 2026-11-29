@@ -1057,7 +1057,7 @@ try{var m=JSON.parse(localStorage.getItem("jp-theme")||'"auto"'),d=m==="dark"||(
 <script>window.ARTICLES=(window.DAILY_ARTICLES||[]).concat(window.ARTICLES||[]);</script>
 <link rel="stylesheet" href="design-v2.css?v=112">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="polish.css?v=211">
+<link rel="stylesheet" href="polish.css?v=212">
 <script src="mascot-flat.js?v=2"></script>
 <script src="cheer.js?v=8"></script>
 <script src="tour.js?v=5"></script>
@@ -1938,6 +1938,7 @@ function quizSetup(){
     ${quizTile("start",'data-mode="meaning"',"c2","choose","뜻 고르기","단어의 뜻을 4지선다로")}
     ${window.PLUS?PLUS.tileHtml():""}
     ${quizTile("start",'data-mode="reading"',"c3","abc","읽기 고르기","후리가나 없는 한자의 읽기")}
+    ${canSay()?quizTile("start",'data-mode="hear"',"c2","ear","듣고 고르기","소리만 듣고 뜻 맞히기"):""}
     ${quizTile("start",'data-mode="order"',"c4","order","문장 순서",`조각을 맞춰 문장 만들기 · ${no+sentPool().length}문제`)}
    </div>
    <details class="qset"><summary>${ic("gear")}문제 수</summary>
@@ -2031,11 +2032,12 @@ function kgChoices(w){
 function setOpts(){
   if(Q.i>=Q.list.length||Q.mode==="card") return;
   const w=Q.list[Q.i];
-  if(Q.mode==="order") Q.ord=mkOrd(w); else if(Q.mode==="kind") Q.opts=["존경어","겸양어","정중어"]; else if(Q.mode==="pairq") Q.opts=kgChoices(w); else Q.opts=choices(w,Q.mode==="meaning"?"ko":"yomi");
+  if(Q.mode==="order") Q.ord=mkOrd(w); else if(Q.mode==="kind") Q.opts=["존경어","겸양어","정중어"]; else if(Q.mode==="pairq") Q.opts=kgChoices(w); else Q.opts=choices(w,Q.mode==="meaning"||Q.mode==="hear"?"ko":"yomi");
 }
 function startQuiz(mode,pool,n){
   const given=pool; pool = pool || ALL.filter(inScope);
   if(mode==="reading") pool = pool.filter(w=>w.text!==w.yomi);
+  if(mode==="hear") pool = pool.filter(w=>!w.sent&&w.yomi);
   if(mode==="kind") pool = pool.filter(w=>w.kg);
   if(mode==="pairq"){ const ix=kgPairIdx(); pool = pool.filter(w=>w.kg&&ix.has(w.key)); }
   if(mode==="order"){ pool=pool.filter(w=>w.sent||(!["N3","N2","N1"].includes(w.lv)&&canOrder(w))); if(!given) pool=pool.concat(sentPool()); }
@@ -2085,11 +2087,11 @@ function renderQ(){
         <div class="qbtns rvsub"><button class="pill" data-act="sent">문장 풀이</button>${laterBtn(w)}</div><div class="qbtns"><button class="cta" data-act="next">계속하기</button></div></div>`
        :`<div class="qbtns"><button class="pill" data-act="oreset">다시 놓기</button><button class="pill on" data-act="ocheck" ${o.used.length>=o.orig.length?"":"disabled"}>확인</button></div>`}`;
   } else {
-    const key=Q.mode==="meaning"?"ko":Q.mode==="kind"?"kg":Q.mode==="pairq"?"text":"yomi", done=Q.sel!==null;
+    const key=Q.mode==="meaning"||Q.mode==="hear"?"ko":Q.mode==="kind"?"kg":Q.mode==="pairq"?"text":"yomi", done=Q.sel!==null;
     const okNow=done&&Q.opts[Q.sel]===w[key];
     const kgi=Q.mode==="pairq"?kgPairIdx().get(w.key):null;
-    const ask=Q.mode==="meaning"?"이 단어의 뜻은?":Q.mode==="kind"?"이 말은 어떤 경어일까요?":kgi?`「${plain(kgi.base)}」(${kgi.ko})의 <b>${kgi.kind}</b>는?`:"이 단어의 읽기는?";
-    const big=Q.mode==="kind"?R(w.f):Q.mode==="pairq"?"":E(w.text);
+    const ask=Q.mode==="hear"?"들려주는 단어의 뜻은?":Q.mode==="meaning"?"이 단어의 뜻은?":Q.mode==="kind"?"이 말은 어떤 경어일까요?":kgi?`「${plain(kgi.base)}」(${kgi.ko})의 <b>${kgi.kind}</b>는?`:"이 단어의 읽기는?";
+    const big=Q.mode==="hear"?(done?R(w.f):`<button type="button" class="hearbtn" data-act="hearplay" aria-label="다시 듣기">${ic("sound")}<span>눌러서 다시 듣기</span></button>`):Q.mode==="kind"?R(w.f):Q.mode==="pairq"?"":E(w.text);
     body = `<div class="qcard ${done?(okNow?"ok":"ng"):""}">${qchip(w)}${done?qmark(okNow):""}<div class="${Q.mode==="pairq"?"":"sub"}" ${Q.mode==="pairq"?'style="font-size:22px;font-weight:700;line-height:1.6;margin:14px 6px;color:var(--text)"':""}>${ask}</div>${big?`<div class="qw">${big}</div>`:""}<div style="margin:-2px 0 2px">${Q.mode==="pairq"?"":posTag(w.pos)}</div></div>
      <div class="opts4">${Q.opts.map((o,i)=>{
        let c=""; if(done){ if(o===w[key]) c="correct"; else if(i===Q.sel) c="wrong"; }
@@ -2099,6 +2101,7 @@ function renderQ(){
        <div class="qbtns rvsub"><button class="pill" data-act="open" data-key="${w.key}">자세히</button>${laterBtn(w)}</div><div class="qbtns"><button class="cta" data-act="next">계속하기</button></div></div>`:""}`;
   }
   $("quizView").innerHTML = `<div class="qbox">${head}${body}</div>`;
+  if(Q.mode==="hear"&&Q.sel===null&&Q.list[Q.i]) setTimeout(()=>{ if(Q&&Q.mode==="hear"&&Q.sel===null&&Q.list[Q.i]===w) sayWord(w); },250);
 }
 function grade(ok){
   const w=Q.list[Q.i]; ok?Q.score++:Q.wrong.push(w); record(w,ok);
@@ -2106,7 +2109,7 @@ function grade(ok){
 }
 function pick(i){
   if(Q.mode==="order"||Q.sel!==null||i>=Q.opts.length) return;
-  const w=Q.list[Q.i], key=Q.mode==="meaning"?"ko":Q.mode==="kind"?"kg":Q.mode==="pairq"?"text":"yomi", ok=Q.opts[i]===w[key];
+  const w=Q.list[Q.i], key=Q.mode==="meaning"||Q.mode==="hear"?"ko":Q.mode==="kind"?"kg":Q.mode==="pairq"?"text":"yomi", ok=Q.opts[i]===w[key];
   Q.sel=i; ok?Q.score++:Q.wrong.push(w); if(!ok) logWrong(w,Q.mode,Q.opts[i],w[key]); record(w,ok); renderQ(); qFx(ok);
 }
 function orderCheck(){
@@ -2998,6 +3001,7 @@ $("quizView").addEventListener("click",e=>{
   else if(a==="flip"){ Q.flip=true; renderQ(); }
   else if(a==="grade") grade(b.dataset.ok==="1");
   else if(a==="pick") pick(+b.dataset.i);
+  else if(a==="hearplay"){ const w=Q&&Q.list&&Q.list[Q.i]; if(w) sayWord(w); }
   else if(a==="put"){ Q.ord.used.push(+b.dataset.id); renderQ(); }
   else if(a==="unput"){ Q.ord.used=Q.ord.used.filter(x=>x!==+b.dataset.id); renderQ(); }
   else if(a==="oreset"){ Q.ord.used=[]; renderQ(); }
@@ -3333,7 +3337,7 @@ function renderStats(){
   const wAcc=weekN?Math.round(weekC/weekN*100):null, pAcc=prevN?Math.round(prevC/prevN*100):null;
   const dN=weekN-prevN, dA=(wAcc!=null&&pAcc!=null)?wAcc-pAcc:null, sgn=v=>(v>0?"+":v<0?"−":"±")+Math.abs(v);
   const srsAll=LS.get("jp-srs",{}), longMem=Object.keys(srsAll).filter(k=>(srsAll[k].b||0)>=3&&byKey(k)).length;
-  const wkStart=Date.now()-7*864e5, TYPE_KO={meaning:"뜻 고르기",reading:"읽기 고르기",review:"복습 카드",order:"문장 순서",card:"단어 카드"}, tc={};
+  const wkStart=Date.now()-7*864e5, TYPE_KO={hear:"듣고 고르기",meaning:"뜻 고르기",reading:"읽기 고르기",review:"복습 카드",order:"문장 순서",card:"단어 카드"}, tc={};
   wlog.filter(x=>x.t>=wkStart).forEach(x=>{ tc[x.m]=(tc[x.m]||0)+1; });
   const weak=Object.entries(tc).sort((a,b)=>b[1]-a[1])[0];
   const rpt=`<div class="panel"><h3>이번 주 리포트</h3>${weekN?`<div class="rpt"><div><b>${active}<small>일</small></b><span>학습한 날</span></div><div><b>${weekN}<small>문제</small></b><span>푼 문제${prevN||weekN?` · 지난주보다 ${sgn(dN)}`:""}</span></div><div><b>${wAcc}<small>%</small></b><span>정답률${dA!=null?` · ${sgn(dA)}%p`:""}</span></div><div><b>${longMem}<small>개</small></b><span>오래 기억 중인 단어</span></div></div>
@@ -3812,7 +3816,7 @@ renderLevels(); renderGrid(); setView("home");
 <script src="next.js?v=13"></script>
 <script src="diary.js?v=19"></script>
 <script src="community.js?v=27"></script>
-<script src="review.js?v=11"></script>
+<script src="review.js?v=12"></script>
 <script src="grammar-n3pdf.js?v=1"></script>
 <script src="grammar.js?v=13"></script>
 <script src="settings.js?v=10"></script>
