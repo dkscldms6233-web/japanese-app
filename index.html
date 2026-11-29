@@ -1056,7 +1056,7 @@ try{var m=JSON.parse(localStorage.getItem("jp-theme")||'"auto"'),d=m==="dark"||(
 <script>window.ARTICLES=(window.DAILY_ARTICLES||[]).concat(window.ARTICLES||[]);</script>
 <link rel="stylesheet" href="design-v2.css?v=112">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="polish.css?v=199">
+<link rel="stylesheet" href="polish.css?v=200">
 <script src="mascot-flat.js?v=2"></script>
 <script src="cheer.js?v=8"></script>
 <script src="tour.js?v=5"></script>
@@ -2420,9 +2420,35 @@ function jBank(bank,lv){
   if(L.length<3){ const order=["N5","N4","N3","N2","N1"], k=order.indexOf(lv); const near=bank.filter(x=>Math.abs(order.indexOf(x.lv)-k)===1); L=L.concat(near); }
   return L;
 }
-/* 한자 읽기 보기: 실제로 있는 단어의 읽기 중에서, 정답과 발음이 비슷한 것(글자 한두 개만 다른 것)을 골라요. 없는 말을 지어내지 않아요 */
-let SIMY=null;
+/* 한자 읽기 보기: 일본어 학습자가 자주 헷갈리는 소리(탁음·반탁음·요음·촉음·장음)만 바꿔서 정답과 비슷한 보기를 만들어요.
+ * 글자를 뒤섞거나 엉뚱한 글자로 바꾸지 않아요. 종류가 겹치지 않게 골고루 뽑고, 모자라면 실제 단어의 비슷한 읽기로 채워요 */
+function sndVariants(y){
+  const V={か:"が",き:"ぎ",く:"ぐ",け:"げ",こ:"ご",さ:"ざ",し:"じ",す:"ず",せ:"ぜ",そ:"ぞ",た:"だ",て:"で",と:"ど",は:"ば",ひ:"び",ふ:"ぶ",へ:"べ",ほ:"ぼ"}, U={}; Object.keys(V).forEach(k=>U[V[k]]=k);
+  const P={は:"ぱ",ひ:"ぴ",ふ:"ぷ",へ:"ぺ",ほ:"ぽ",ば:"ぱ",び:"ぴ",ぶ:"ぷ",べ:"ぺ",ぼ:"ぽ",ぱ:"ば",ぴ:"び",ぷ:"ぶ",ぺ:"べ",ぽ:"ぼ"};
+  const out={dak:new Set(),han:new Set(),yoo:new Set(),sok:new Set(),cho:new Set()};
+  const add=(k,t)=>{ if(t&&t!==y&&t.length>=2&&!/[ゃゅょっ]/.test(t[0])) out[k].add(t); };
+  const IROW="きしちにひみりぎじびぴ", SM={ゃ:"や",ゅ:"ゆ",ょ:"よ"}, BIG={や:"ゃ",ゆ:"ゅ",よ:"ょ"};
+  for(let i=0;i<y.length;i++){ const c=y[i], nx=y[i+1];
+    if(V[c]&&!(nx&&/[ゃゅょ]/.test(nx)&&false)) add("dak",y.slice(0,i)+V[c]+y.slice(i+1));
+    if(U[c]) add("dak",y.slice(0,i)+U[c]+y.slice(i+1));
+    if(P[c]) add("han",y.slice(0,i)+P[c]+y.slice(i+1));
+    if(IROW.includes(c)&&nx&&SM[nx]){ ["ゃ","ゅ","ょ"].forEach(z=>{ if(z!==nx&&!(z==="ゃ"&&y[i+2]==="う")) add("yoo",y.slice(0,i+1)+z+y.slice(i+2)); }); add("yoo",y.slice(0,i+1)+SM[nx]+y.slice(i+2)); }
+    if(IROW.includes(c)&&nx&&BIG[nx]) add("yoo",y.slice(0,i+1)+BIG[nx]+y.slice(i+2));
+  }
+  if(y.includes("っ")) add("sok",y.replace("っ","")); else for(let i=1;i<y.length;i++){ if("かきけこさしすせそたちてとぱぴぷぺぽ".includes(y[i])&&!/[んっゃゅょー]/.test(y[i-1])) add("sok",y.slice(0,i)+"っ"+y.slice(i)); }
+  [["おう","お"],["ゅう","ゅ"],["ょう","ょ"],["えい","え"],["ゆう","ゆ"],["よう","よ"],["おお","お"],["とう","と"],["こう","こ"],["そう","そ"],["ほう","ほ"],["ろう","ろ"],["どう","ど"],["ぞう","ぞ"],["ぼう","ぼ"],["もう","も"],["のう","の"],["ぐう","ぐ"],["くう","く"],["すう","す"],["つう","つ"],["ふう","ふ"],["ゅ","ゅう"],["ょ","ょう"],["お","おう"],["え","えい"]].forEach(([a2,b2])=>{ let k=y.indexOf(a2); while(k>=0){ const adding=b2.length>a2.length; if(!(k===0&&a2.length===1)&&!(adding&&/[ういお]/.test(y[k+a2.length]||""))) add("cho",y.slice(0,k)+b2+y.slice(k+a2.length)); k=y.indexOf(a2,k+1); } });
+  return out;
+}
 function simYomi(w,lv){
+  const y=String(w.yomi||""); if(y.length<2||!/^[ぁ-ゖ]+$/.test(y)) return null;
+  const g=sndVariants(y), keys=shuffle(Object.keys(g).filter(k=>g[k].size)), lists=keys.map(k=>shuffle([...g[k]])), pick=[];
+  for(let r=0;pick.length<3&&r<6;r++) for(const l of lists){ if(pick.length>=3) break; const t=l[r]; if(t&&!pick.includes(t)) pick.push(t); }
+  if(pick.length>=3) return shuffle([y,...pick.slice(0,3)]);
+  const real=simYomiReal(w,lv); if(real){ const mix=[...pick]; real.filter(t=>t!==y&&!mix.includes(t)).forEach(t=>{ if(mix.length<3) mix.push(t); }); if(mix.length>=3) return shuffle([y,...mix.slice(0,3)]); }
+  return null;
+}
+let SIMY=null;
+function simYomiReal(w,lv){
   const y=String(w.yomi||""); if(y.length<2||!/^[ぁ-ゖ]+$/.test(y)) return null;
   if(!SIMY){ SIMY=[]; const seen=new Set(); ALL.forEach(x=>{ const r=x.yomi; if(r&&/^[ぁ-ゖ]+$/.test(r)&&r.length>=2){ const k=r+"|"+x.text; if(!seen.has(k)){ seen.add(k); SIMY.push({r,t:x.text,ko:x.ko,lv:x.lv}); } } }); }
   const lev=(a,b)=>{ const m=a.length,n=b.length; let p=Array.from({length:n+1},(_,j)=>j); for(let i=1;i<=m;i++){ const c=[i]; for(let j=1;j<=n;j++) c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=c; } return p[n]; };
