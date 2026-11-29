@@ -1525,3 +1525,16 @@ html body[data-view=game]:not(:has(#quizView .gbox)) .gc{border-width:2px!import
 html body[data-view=game]:not(:has(#quizView .gbox)) .gc .gi{border-bottom-width:2px!important}
 html body[data-view=game]:not(:has(#quizView .gbox)) .gc .gplay{border-radius:12px!important;border-width:0!important;background:var(--accent)!important;color:var(--onacc)!important;box-shadow:0 3px 0 rgba(0,0,0,.22)!important;font-family:inherit}
 html body[data-view=game]:not(:has(#quizView .gbox)) .lvrow .pill,html body[data-view=game]:not(:has(#quizView .gbox)) .jlv .pill{border-radius:999px!important;border-width:2px!important;font-family:inherit}
+
+/* 게임 배경 4종 모두 도트: 구름별·벚꽃·밤하늘도 도트 그림으로 (data-gx = 고른 배경, 모두 도트 패널과 함께) */
+html[data-px][data-gx=pcloud] body:has(#quizView .gbox){background:linear-gradient(180deg,#7fc4f2,#f1fafe) fixed!important}
+html[data-px][data-gx=pcloud] body:has(#quizView .gbox)::after{display:block!important;animation:none!important;background:url("img/gamebg-cloud.svg") center bottom/cover no-repeat!important;image-rendering:pixelated;opacity:1!important}
+html[data-px][data-gx=sakura] body:has(#quizView .gbox){background:linear-gradient(180deg,#f9c8dc,#fffafb) fixed!important}
+html[data-px][data-gx=sakura] body:has(#quizView .gbox)::after{display:block!important;animation:none!important;background:url("img/gamebg-sakura.svg") center bottom/cover no-repeat!important;image-rendering:pixelated;opacity:1!important}
+html[data-px][data-gx=night] body:has(#quizView .gbox){background:linear-gradient(180deg,#070c2a,#40497f) fixed!important}
+html[data-px][data-gx=night] body:has(#quizView .gbox)::after{display:block!important;animation:none!important;background:url("img/gamebg-night.svg") center bottom/cover no-repeat!important;image-rendering:pixelated;opacity:1!important}
+html[data-px][data-gx=pcloud] body:has(#quizView .gbox) #quizView .gbox,html[data-px][data-gx=sakura] body:has(#quizView .gbox) #quizView .gbox,html[data-px][data-gx=night] body:has(#quizView .gbox) #quizView .gbox{border:3px solid var(--px)!important;border-radius:0!important;background:var(--pxcard)!important;box-shadow:0 6px 0 var(--px)!important;font-family:var(--pxf)}
+.gbgsw[data-sw=pcloud] i{background:url("img/gamebg-cloud.svg") center/cover;image-rendering:pixelated;border-radius:0}
+.gbgsw[data-sw=sakura] i{background:url("img/gamebg-sakura.svg") center/cover;image-rendering:pixelated;border-radius:0}
+.gbgsw[data-sw=night] i{background:url("img/gamebg-night.svg") center/cover;image-rendering:pixelated;border-radius:0}
+.gbgsw[data-sw=farm] i{background:url("img/gamebg-day.svg") center/cover;image-rendering:pixelated;border-radius:0}
