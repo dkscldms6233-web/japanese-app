@@ -1301,7 +1301,7 @@ const RAW = {
   del(k){ try{ localStorage.removeItem(k); }catch(e){} }
 };
 // 프로필: 이 기기 안에서만 저장됩니다. 아래 키들은 프로필별로 따로 보관합니다.
-const PER = ["jp-jhist","jp-jplan","jp-kana","jp-custom","jp-star","jp-prefs","jp-wrong","jp-miss","jp-log","jp-read","jp-best","jp-path","jp-xp","jp-srs","jp-wlog","jp-quest","jp-gift","jp-char","jp-friends","jp-league","jp-dia-deco"];
+const PER = ["jp-jhist","jp-jplan","jp-kana","jp-custom","jp-star","jp-prefs","jp-wrong","jp-miss","jp-log","jp-read","jp-best","jp-path","jp-xp","jp-srs","jp-wlog","jp-gstar","jp-quest","jp-gift","jp-char","jp-friends","jp-league","jp-dia-deco"];
 let profiles = RAW.get("jp-profiles",null), activeId = RAW.get("jp-active",null);
 if(!Array.isArray(profiles)||!profiles.length){
   profiles=[{id:"p1",name:"기본"}]; activeId="p1";
@@ -1593,7 +1593,7 @@ function renderGrid(){
   const pager = withSel => np>1 ? `<div class="pbar pg"><button class="pill sm" data-pp="-1" ${listPart?"":"disabled"}>‹ 이전 파트</button>${withSel
       ? `<select id="partSel" aria-label="파트 선택">${Array.from({length:np},(_,i)=>`<option value="${i}" ${i===listPart?"selected":""}>파트 ${i+1} · ${i*PART+1}~${Math.min(list.length,(i+1)*PART)}번 · ${E(list[i*PART].text)}…</option>`).join("")}</select>`
       : `<span class="sub">파트 ${listPart+1} / ${np}</span>`}<button class="pill sm" data-pp="1" ${listPart<np-1?"":"disabled"}>다음 파트 →</button></div>` : "";
-  $("partTop").innerHTML=`<div class="pbar"><button class="back" data-act="pkback">${ic("back")}급수 선택</button><b>${posf==="경어"?"경어 · 모든 급수":E(scopeLabel())+(posf?" · "+POS[posf][0]:"")}</b></div>`+pager(true);
+  $("partTop").innerHTML=`<div class="pbar"><button class="back" data-act="pkback">${ic("back")}급수 선택</button><b>${posf==="경어"?"경어 · 모든 급수":E(scopeLabel())+(posf?" · "+POS[posf][0]:"")}</b></div>`+(level==="저장함"&&window.GRAMMAR_UI&&GRAMMAR_UI.savedCount()?`<button class="pill sm" data-go="grammar" data-grsaved="1" style="margin:8px 0">저장한 문법 ${GRAMMAR_UI.savedCount()}개 보기 ›</button>`:"")+pager(true);
   $("partBot").innerHTML=pager(false);
   $("count").textContent = list.length + "개 단어" + (np>1?` · 파트 ${listPart+1} / ${np} (${a+1}~${a+shown.length}번)`:"");
   $("grid").className = "grid" + ($("hide").checked ? " hide" : "") + (level==="전체"&&lvSel.size===1 ? " one" : "");
@@ -3822,7 +3822,7 @@ renderLevels(); renderGrid(); setView("home");
 <script src="community.js?v=29"></script>
 <script src="review.js?v=12"></script>
 <script src="grammar-n3pdf.js?v=1"></script>
-<script src="grammar.js?v=13"></script>
+<script src="grammar.js?v=15"></script>
 <script src="settings.js?v=10"></script>
 <script>document.addEventListener("scroll",e=>{const t=e.target; if(!t||!t.classList||!t.classList.contains("ntop")) return; const c=t.children, w=c[0]?c[0].offsetWidth+10:1, k=Math.round(t.scrollLeft/w), d=t.nextElementSibling; if(d&&d.classList.contains("ndots")) [...d.children].forEach((x,j)=>x.classList.toggle("on",j===k));},true);</script>
 <script src="plus.js?v=47"></script>

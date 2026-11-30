@@ -459,8 +459,14 @@ const fKey=ja=>{ let h=5381,g=7; const s="fun1|"+ja.replace(/\[[^\]]*\]/g,""); f
 const sayB=ja=>{ const k=fKey(ja); return (window.FUNNY_AUDIO&&FUNNY_AUDIO[k])?` <button type="button" class="say sm" data-gsay="${k}" title="발음 듣기" aria-label="발음 듣기">${A().ic("sound")}</button>`:""; };
 let gAud=null;
 
+/* 저장한 문법: "급수|제목"을 프로필별로 저장해요(jp-gstar, 로그인하면 다른 기기와 동기화) */
+const gkey=g=>g.lv+"|"+g.t.replace(/\[[^\]]*\]/g,"");
+const saved=()=>new Set(A().LS.get("jp-gstar",[]));
+const savedN=()=>G.filter(g=>saved().has(gkey(g))).length;
+function toggleSave(k){ const s=saved(); const on=!s.has(k); on?s.add(k):s.delete(k); A().LS.set("jp-gstar",[...s]); return on; }
 function card(g,i){
-  return `<details class="gr"><summary><b class="grt">${R(g.t)}${(lv==="전체"||q.trim())?` <em class="grlvb">${g.lv}</em>`:""}</b><span class="grm">${E(g.m)}</span></summary><div class="grb">
+  const on=saved().has(gkey(g));
+  return `<details class="gr"><summary><b class="grt">${R(g.t)}${(lv==="전체"||q.trim())?` <em class="grlvb">${g.lv}</em>`:""}</b><span class="grm">${E(g.m)}</span><button type="button" class="grstar ${on?"on":""}" data-grstar="${E(gkey(g))}" aria-pressed="${on}" aria-label="${on?"저장함에서 빼기":"저장함에 담기"}" title="저장함에 담기">${A().ic("star")}</button></summary><div class="grb">
    ${g.c?`<div class="grc"><small>만드는 법</small><span>${R(g.c)}</span></div>`:""}
    <div class="grex">${g.ex.map(([ja,ko])=>`<div class="gre"><div class="grj">${R(ja)}${sayB(ja)}</div><div class="grk">${E(ko)}</div></div>`).join("")}</div>
    ${g.tip?`<div class="grtip"><b>헷갈리는 점</b><p>${R(g.tip)}</p></div>`:""}
@@ -470,15 +476,15 @@ function card(g,i){
 const norm=s=>String(s||"").toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
 const hay=g=>norm(g.t+" "+g.m+" "+(g.c||"")+" "+g.ex.map(e=>e[0]+" "+e[1]).join(" "));
 /* 검색어를 쓰면 급수와 상관없이 전체에서 찾습니다 (급수 버튼이 N5에 맞춰져 있어서 못 찾는 일이 없게) */
-const filt=()=>{ const k=norm(q).trim(); return k?G.filter(g=>hay(g).includes(k)):G.filter(g=>lv==="전체"||g.lv===lv); };
-const listHtml=list=>list.length?list.map(card).join(""):`<p class="sub">찾는 문법이 없어요.</p>`;
+const filt=()=>{ const k=norm(q).trim(); if(k) return G.filter(g=>hay(g).includes(k)); if(lv==="저장함"){ const s=saved(); return G.filter(g=>s.has(gkey(g))); } return G.filter(g=>lv==="전체"||g.lv===lv); };
+const listHtml=list=>list.length?list.map(card).join(""):`<p class="sub">${lv==="저장함"&&!q.trim()?"저장한 문법이 없어요. 문법 카드의 별을 누르면 여기에 모여요.":"찾는 문법이 없어요."}</p>`;
 /* 입력 중에는 입력칸을 다시 만들지 않고 목록만 바꿔요 (다시 만들면 폰 키보드가 끊기거나 글자가 이상하게 들어갑니다) */
 function renderList(){ const el=document.querySelector("#grammarView .grlist"); if(el) el.innerHTML=listHtml(filt()); }
 function render(){
   const v=$("grammarView"); if(!v) return;
   const list=filt();
   v.innerHTML=`<div class="grwrap"><h2 style="margin:6px 0 4px">문법</h2><p class="sub" style="margin:0 0 10px">한국어와 다른 점을 중심으로 설명합니다. 누르면 펼쳐져요.</p>
-   <div class="grlv">${["전체","N5","N4","N3","N2","N1"].map(l=>{ const n=l==="전체"?G.length:G.filter(g=>g.lv===l).length; return `<button class="pill ${lv===l?"on":""}" data-grlv="${l}" ${n?"":"disabled"}>${l}${n?"":" · 준비 중"}</button>`; }).join("")}</div>
+   <div class="grlv">${["전체","N5","N4","N3","N2","N1","저장함"].map(l=>{ const sv=l==="저장함", n=sv?1:l==="전체"?G.length:G.filter(g=>g.lv===l).length; return `<button class="pill ${lv===l?"on":""}" data-grlv="${l}" ${n?"":"disabled"}>${sv?"저장함"+(savedN()?" "+savedN():""):l}${n?"":" · 준비 중"}</button>`; }).join("")}</div>
    <input type="search" id="grq" class="grq" placeholder="문법·뜻으로 검색" value="${E(q)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" inputmode="search">
    <div class="grlist">${listHtml(list)}</div>
    <p class="sub grfoot">급수 분류는 교재마다 조금 달라서 참고용입니다. 내용은 계속 다듬는 중이에요.</p></div>`;
@@ -486,7 +492,13 @@ function render(){
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-grlv]"); if(!b||!$("grammarView").contains(b)||b.disabled) return; lv=b.dataset.grlv; render(); });
 document.addEventListener("input",e=>{ if(e.target.id!=="grq") return; q=e.target.value; renderList(); });
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-gsay]"); if(!b) return; e.preventDefault(); try{ speechSynthesis.cancel(); }catch(x){} if(gAud){ try{ gAud.pause(); }catch(x){} } gAud=new Audio("audio/funny/"+b.dataset.gsay+".m4a"); gAud.play().catch(()=>{}); });
-window.GRAMMAR_UI={render,count:()=>G.length,all:()=>G};
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-grstar]"); if(!b||!$("grammarView").contains(b)) return; e.preventDefault(); e.stopPropagation();
+  const on=toggleSave(b.dataset.grstar); b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); b.setAttribute("aria-label",on?"저장함에서 빼기":"저장함에 담기");
+  try{ A().toast(on?"저장함에 담았어요":"저장함에서 뺐어요"); }catch(x){}
+  const p=document.querySelector('#grammarView [data-grlv="저장함"]'); if(p) p.textContent="저장함"+(savedN()?" "+savedN():"");
+  if(lv==="저장함"&&!on&&!q.trim()){ const d=b.closest(".gr"); if(d) d.remove(); } });
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-grsaved]"); if(!b) return; lv="저장함"; q=""; render(); });
+window.GRAMMAR_UI={render,count:()=>G.length,all:()=>G,savedCount:savedN};
 
 const ST=document.createElement("style");
 ST.textContent=`.grlv{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.grlv .pill:disabled{opacity:.45}
@@ -497,6 +509,7 @@ ST.textContent=`.grlv{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.gr
 .grc{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;background:var(--chip);border-radius:10px;padding:8px 10px;font-size:14px}.grc small{color:var(--sub);font-weight:700}
 .grex{margin:10px 0;display:flex;flex-direction:column;gap:8px}.gre{border-left:3px solid var(--accent);padding-left:10px}.grj{font-size:16px;line-height:1.9}.grk{font-size:13px;color:var(--sub)}
 .grtip,.grcmp{border-radius:10px;padding:10px 12px;margin-top:8px;font-size:14px;line-height:1.6}.grtip{background:var(--accent-soft)}.grcmp{background:var(--chip)}.grtip b,.grcmp b{font-size:12px;color:var(--accent-text)}.grtip p,.grcmp p{margin:3px 0 0}
-.grfoot{margin-top:14px;text-align:center}`;
+.grfoot{margin-top:14px;text-align:center}
+.gr summary{padding-right:58px}.grstar{position:absolute;right:30px;top:9px;width:34px;height:34px;display:grid;place-items:center;border:0;background:none;color:#b9c3d6;border-radius:50%;cursor:pointer}.grstar svg{width:20px;height:20px}.grstar.on{color:#f5b301}.grstar.on svg{fill:currentColor}.grstar:active{transform:scale(.9)}`;
 document.head.appendChild(ST);
 })();
