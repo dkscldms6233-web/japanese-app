@@ -63,6 +63,20 @@ const PACKS={
   art('<path d="M14 6h20v12a10 10 0 0 1-20 0z" fill="#ffd54a"/><path d="M14 9H8c0 6 2 9 7 10M34 9h6c0 6-2 9-7 10" fill="none" stroke="#ffd54a" stroke-width="3"/><rect x="21" y="27" width="6" height="8" fill="#e0b13a"/><rect x="14" y="35" width="20" height="6" rx="2" fill="#8d6e63"/>'),
   art('<rect x="6" y="14" width="36" height="22" rx="3" fill="#fff3d6"/><rect x="6" y="14" width="5" height="22" rx="2.500" fill="#e0b13a"/><rect x="37" y="14" width="5" height="22" rx="2.500" fill="#e0b13a"/><path d="M16 21h20M16 25h20M16 29h13" stroke="#b8a070" stroke-width="2" stroke-linecap="round"/><circle cx="35" cy="31" r="3" fill="#e5484d"/>'),
   art('<path d="M5 34L9 14l9 9 6-13 6 13 9-9 4 20z" fill="#ffd54a"/><rect x="5" y="34" width="38" height="6" rx="2" fill="#e0b13a"/><circle cx="9" cy="14" r="2.500" fill="#e5484d"/><circle cx="24" cy="10" r="2.500" fill="#5b8de0"/><circle cx="39" cy="14" r="2.500" fill="#5cb87a"/>')]},
+ xmas:{name:"크리스마스 팩",desc:"크리스마스 한정 · 기간 중 공부하면 받아요",price:0,ev:"xmas",fx:true,st:[
+  art('<path d="M24 5L11 23h6L8 35h32l-9-12h6z" fill="#2f9e5b"/><rect x="21" y="35" width="6" height="8" fill="#8d6e63"/><path d="M24 1l2 4.200 4.600.6-3.400 3.200.9 4.600-4.100-2.300-4.100 2.300.9-4.600-3.400-3.200 4.600-.6z" fill="#ffd54a"/><circle cx="19" cy="27" r="2.200" fill="#e5484d"/><circle cx="28" cy="31" r="2.200" fill="#ffd54a"/><circle cx="23" cy="17" r="2" fill="#5b8de0"/>'),
+  art('<rect x="8" y="21" width="32" height="21" rx="2" fill="#e5484d"/><rect x="21" y="21" width="6" height="21" fill="#ffd54a"/><rect x="6" y="15" width="36" height="8" rx="2" fill="#f06a6e"/><rect x="21" y="15" width="6" height="8" fill="#ffd54a"/><path d="M24 15c-8-11-15-2-6 0zM24 15c8-11 15-2 6 0z" fill="#ffd54a"/>'),
+  art('<circle cx="24" cy="35" r="10" fill="#fff" stroke="#cfd8e6" stroke-width="1.500"/><circle cx="24" cy="20" r="8" fill="#fff" stroke="#cfd8e6" stroke-width="1.500"/><path d="M15 15h18l-3-9h-12z" fill="#e5484d"/><rect x="14" y="14" width="20" height="3" fill="#2b2f4a"/><circle cx="21" cy="20" r="1.300" fill="#222"/><circle cx="27" cy="20" r="1.300" fill="#222"/><path d="M24 22l5 1.500-5 1z" fill="#f08a24"/><circle cx="24" cy="33" r="1.200" fill="#2b2f4a"/><circle cx="24" cy="38" r="1.200" fill="#2b2f4a"/>'),
+  art('<path d="M31 43V17a8 8 0 0 0-16 0" fill="none" stroke="#e5484d" stroke-width="7" stroke-linecap="round"/><path d="M31 43V17a8 8 0 0 0-16 0" fill="none" stroke="#fff" stroke-width="2.600" stroke-dasharray="4 5.500"/>'),
+  art('<path d="M24 6c-8 0-12 7-12 16 0 6-3 8-4 10h32c-1-2-4-4-4-10 0-9-4-16-12-16z" fill="#ffc83a"/><circle cx="24" cy="38" r="4" fill="#e0a21c"/><circle cx="24" cy="5.500" r="2.500" fill="#e0a21c"/><path d="M14 14c2-4 5-6 10-6" stroke="#fff3b0" stroke-width="2" fill="none" stroke-linecap="round"/>'),
+  art('<circle cx="24" cy="23" r="15" fill="none" stroke="#2f9e5b" stroke-width="9"/><circle cx="14" cy="16" r="2" fill="#e5484d"/><circle cx="35" cy="28" r="2" fill="#e5484d"/><circle cx="32" cy="13" r="2" fill="#ffd54a"/><path d="M24 36l-7 9 7-3 7 3z" fill="#e5484d"/><circle cx="24" cy="37" r="3.800" fill="#e5484d"/>')]},
+ newyear:{name:"새해 팩",desc:"새해 한정 · 기간 중 공부하면 받아요",price:0,ev:"newyear",fx:true,st:[
+  art('<circle cx="24" cy="30" r="14" fill="#e5484d"/><path d="M3 33h42v11H3z" fill="#5b8de0"/><path d="M24 4v7M8 11l4 4M40 11l-4 4M3 25h6M45 25h-6" stroke="#ffc83a" stroke-width="3" stroke-linecap="round"/>'),
+  art('<path d="M2 42L19 12h10l17 30z" fill="#5b7bd6"/><path d="M19 12h10l3 6-4-2-3 3-3-3-4 2z" fill="#fff"/><path d="M2 42h44v3H2z" fill="#3e5aa8"/>'),
+  art('<circle cx="24" cy="26" r="17" fill="#e5484d"/><ellipse cx="24" cy="22" rx="11" ry="8.500" fill="#fff3d6"/><circle cx="20" cy="22" r="2.200" fill="#222"/><circle cx="28" cy="22" r="2.200" fill="#222"/><path d="M17 15l-2-3M31 15l2-3" stroke="#222" stroke-width="2" stroke-linecap="round"/><path d="M16 35q8 5 16 0" stroke="#ffd54a" stroke-width="2.800" fill="none" stroke-linecap="round"/>'),
+  art('<rect x="9" y="16" width="9" height="27" rx="1.500" fill="#6fbf73"/><rect x="20" y="9" width="9" height="34" rx="1.500" fill="#4f9d55"/><rect x="31" y="20" width="9" height="23" rx="1.500" fill="#6fbf73"/><path d="M9 16l9-5v5zM20 9l9-5v5zM31 20l9-5v5z" fill="#2f7d3a"/><path d="M6 43h36l-3 3H9z" fill="#c9a574"/>'),
+  art('<circle cx="14" cy="22" r="8" fill="#fff" stroke="#d8d2c8" stroke-width="1.600"/><circle cx="24" cy="15" r="9" fill="#fff" stroke="#d8d2c8" stroke-width="1.600"/><circle cx="34" cy="22" r="8" fill="#fff" stroke="#d8d2c8" stroke-width="1.600"/><circle cx="24" cy="27" r="9" fill="#fff" stroke="#d8d2c8" stroke-width="1.600"/><ellipse cx="24" cy="30" rx="7" ry="8.500" fill="#4a3f3a"/><circle cx="21" cy="29" r="1.600" fill="#fff"/><circle cx="27" cy="29" r="1.600" fill="#fff"/><rect x="18" y="40" width="3" height="5" fill="#4a3f3a"/><rect x="27" y="40" width="3" height="5" fill="#4a3f3a"/>'),
+  art('<ellipse cx="24" cy="37" rx="17" ry="7.500" fill="#fff3d6" stroke="#d8c9a8" stroke-width="1.600"/><ellipse cx="24" cy="27" rx="12" ry="6.500" fill="#fff" stroke="#d8c9a8" stroke-width="1.600"/><circle cx="24" cy="18" r="6" fill="#f08a24"/><path d="M24 12v-4" stroke="#2f9e5b" stroke-width="2.800" stroke-linecap="round"/>')]},
  conq:{name:"정복자 팩",desc:"N5~N1을 모두 클리어하면 열려요",price:0,clr:"ALL",fx:true,st:[
   art('<path d="M4 36L8 12l10 10 6-14 6 14 10-10 4 24z" fill="#ffc83a"/><path d="M4 36L8 12l5 5-1 19z" fill="#e0a21c"/><path d="M4 34h40v8H4z" fill="#26397a"/><path d="M4 34h40" stroke="#ffe27a" stroke-width="1.800"/><circle cx="24" cy="38" r="2.600" fill="#e5484d"/><circle cx="12" cy="38" r="1.800" fill="#5cc9ff"/><circle cx="36" cy="38" r="1.800" fill="#5cc9ff"/><circle cx="24" cy="8" r="2.800" fill="#e5484d"/><circle cx="8" cy="12" r="2.200" fill="#5cc9ff"/><circle cx="40" cy="12" r="2.200" fill="#5cc9ff"/><path d="M14 30l5-8 5 6 5-6 5 8" fill="none" stroke="#ffe9a0" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/>'),
   art('<path d="M8 8l32 32M40 8L8 40" stroke="#cfd8e6" stroke-width="4.500" stroke-linecap="round"/><path d="M8 8l32 32M40 8L8 40" stroke="#fff" stroke-width="1.500" stroke-linecap="round"/><path d="M33 33l7 7M15 33l-7 7" stroke="#26397a" stroke-width="5" stroke-linecap="round"/><path d="M30.500 30.500l4 4M17.500 30.500l-4 4" stroke="#ffc83a" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="24" r="5" fill="#e5484d"/><circle cx="24" cy="24" r="2" fill="#ffe27a"/>'),
@@ -72,7 +86,7 @@ const PACKS={
   art('<circle cx="24" cy="22" r="14" fill="#ffc83a"/><circle cx="24" cy="22" r="10" fill="#26397a"/><circle cx="24" cy="22" r="10" fill="none" stroke="#ffe27a" stroke-width="1.500"/><path d="M24 14l2.500 5.200 5.500.6-4.100 3.800 1.200 5.500L24 26.200l-5.100 2.900 1.200-5.500L16 19.800l5.500-.6z" fill="#ffc83a"/><path d="M14 33l-4 12 8-4 4 4 2-10zM34 33l4 12-8-4-4 4-2-10z" fill="#e5484d"/>')]}
 };
 /* 표지: 문구 노트 느낌 (종이·줄·모눈·테이프·스프링) */
-const COVERS={basic:{name:"기본",price:0},paper:{name:"종이",price:0},lined:{name:"줄 노트",price:80},grid:{name:"모눈",price:0},tape:{name:"테이프",price:60},spiral:{name:"스프링",price:100},craft:{name:"크래프트",price:120},cloud:{name:"구름 파스텔",price:120},crane:{name:"종이학",price:120},gold:{name:"황금 노트",price:0,lv:10},n5:{name:"후지산",price:0,clr:"N5"},n4:{name:"별빛 하늘",price:0,clr:"N4"},n3:{name:"청해파",price:0,clr:"N3"},n2:{name:"붉은 격자",price:0,clr:"N2"},n1:{name:"봉황",price:0,clr:"N1"}};
+const COVERS={basic:{name:"기본",price:0},xmas:{name:"크리스마스",price:0,ev:"xmas"},newyear:{name:"새해",price:0,ev:"newyear"},paper:{name:"종이",price:0},lined:{name:"줄 노트",price:80},grid:{name:"모눈",price:0},tape:{name:"테이프",price:60},spiral:{name:"스프링",price:100},craft:{name:"크래프트",price:120},cloud:{name:"구름 파스텔",price:120},crane:{name:"종이학",price:120},gold:{name:"황금 노트",price:0,lv:10},n5:{name:"후지산",price:0,clr:"N5"},n4:{name:"별빛 하늘",price:0,clr:"N4"},n3:{name:"청해파",price:0,clr:"N3"},n2:{name:"붉은 격자",price:0,clr:"N2"},n1:{name:"봉황",price:0,clr:"N1"}};
 const KEY="jp-dia-deco";
 const deco=()=>{ try{ const d=A().LS.get(KEY,null)||{}; return {cover:COVERS[d.cover]?d.cover:"basic",pack:PACKS[d.pack]?d.pack:"study",own:Array.isArray(d.own)?d.own:[]}; }catch(e){ return {cover:"basic",pack:"study",own:[]}; } };
 const saveDeco=d=>{ try{ A().LS.set(KEY,d); }catch(e){} };
@@ -80,7 +94,7 @@ const lvNow=()=>{ try{ return PATH.level(); }catch(e){ return 1; } };
 const needLv=id=>((PACKS[id]||COVERS[id]||{}).lv)||0;
 const needClr=id=>((PACKS[id]||COVERS[id]||{}).clr)||"";
 const clrOk=L=>{ try{ return PATH.cleared(L); }catch(e){ return false; } };
-const owns=(d,id)=>needClr(id)?clrOk(needClr(id)):needLv(id)?lvNow()>=needLv(id):((PACKS[id]&&PACKS[id].price===0)||(COVERS[id]&&COVERS[id].price===0)||d.own.includes(id));
+const owns=(d,id)=>((PACKS[id]&&PACKS[id].ev)||(COVERS[id]&&COVERS[id].ev))?d.own.includes(id):needClr(id)?clrOk(needClr(id)):needLv(id)?lvNow()>=needLv(id):((PACKS[id]&&PACKS[id].price===0)||(COVERS[id]&&COVERS[id].price===0)||d.own.includes(id));
 const ST=()=>PACKS[deco().pack].st;
 const pad=n=>String(n).padStart(2,"0");
 const ds=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
@@ -94,13 +108,62 @@ const DOW=["월","화","수","목","금","토","일"];
 function monday(d){ const x=new Date(d); x.setHours(12); x.setDate(x.getDate()-((x.getDay()+6)%7)); return x; }
 function monthCount(y,m,L){ let n=0; const last=new Date(y,m+1,0).getDate(); for(let i=1;i<=last;i++) if(studied(y+"-"+pad(m+1)+"-"+pad(i),L)) n++; return n; }
 
+
+/* ---------- 시즌 행사: 크리스마스·새해 ----------
+ * 기간(월-일) 안에 공부하면 한정 표지와 스티커 팩을 받아요(own에 저장). 기간이 지나면 못 받지만, 받은 건 계속 써요.
+ * 기간 중 홈의 '일본 문화 한 줄' 자리에는 그날의 일본어 표현 카드가 나와요. */
+const EVENTS=[
+ {id:"xmas",name:"크리스마스",from:"12-18",to:"12-25",tag:"크리스마스 일본어",items:[
+  ["メリークリスマス！","메리 크리스마스!","크리스마스 인사예요. 영어 Merry Christmas를 일본어 발음으로 그대로 써요."],
+  ["クリスマスイブ","크리스마스 이브","일본에서는 12월 24일 저녁(이브)을 25일보다 더 크게 챙기는 사람이 많아요."],
+  ["クリスマスケーキ","크리스마스 케이크","일본의 크리스마스 케이크는 딸기 생크림 케이크가 대표적이에요."],
+  ["サンタさん","산타 할아버지","일본어로는 '산타 씨'라고 불러요. 아이들은 サンタクロース도 많이 써요."],
+  ["プレゼント","선물","クリスマスプレゼント는 크리스마스 선물이에요."],
+  ["ケンタッキー","켄터키(KFC 치킨)","일본에서는 크리스마스에 치킨을 먹는 문화가 퍼져 있어서, 이 시기에 치킨집이 붐벼요."],
+  ["雪[ゆき]","눈","ホワイトクリスマス는 눈이 오는 크리스마스를 말해요."],
+  ["楽[たの]しいクリスマスを！","즐거운 크리스마스 보내세요!","상대에게 크리스마스 인사를 전할 때 써요."]]},
+ {id:"newyear",name:"새해",from:"12-29",to:"01-07",tag:"새해 일본어",items:[
+  ["良[よ]いお年[とし]を","좋은 한 해 보내세요","연말에 헤어질 때 하는 인사예요. 새해가 되기 전에만 써요."],
+  ["年越[としこ]しそば","섣달그믐에 먹는 메밀국수","12월 31일 밤에 먹어요. 길게 이어지는 면처럼 한 해를 무사히 넘기라는 뜻이에요."],
+  ["除夜[じょや]の鐘[かね]","섣달그믐 밤의 종소리","절에서 12월 31일 밤에 종을 108번 쳐요."],
+  ["明[あ]けましておめでとうございます","새해 복 많이 받으세요","1월 1일 이후에 쓰는 새해 인사예요. 친구끼리는 あけおめ라고도 해요."],
+  ["お年玉[としだま]","세뱃돈","일본에서도 새해에 어른이 아이에게 용돈을 줘요."],
+  ["初詣[はつもうで]","새해 첫 참배","새해에 처음으로 신사나 절에 가서 한 해의 건강을 빌어요."],
+  ["おせち料理[りょうり]","새해 명절 음식","찬합에 여러 음식을 담은 일본의 새해 음식이에요."],
+  ["年賀状[ねんがじょう]","연하장","새해 인사를 적어 보내는 엽서예요. 1월 1일에 도착하도록 보내요."]]}
+];
+const mdOf=d=>pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const inWin=(ev,d)=>{ const m=mdOf(d); return ev.from<=ev.to?(m>=ev.from&&m<=ev.to):(m>=ev.from||m<=ev.to); };
+const winDay=(ev,d)=>{ const y=d.getFullYear(), [fm,fd]=ev.from.split("-").map(Number); let st=new Date(y,fm-1,fd,12); if(st>d) st=new Date(y-1,fm-1,fd,12); return Math.max(0,Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate(),12)-st)/864e5)); };
+const activeEv=d=>EVENTS.find(e=>inWin(e,d||new Date()));
+const evActive=id=>{ const e=EVENTS.find(x=>x.id===id); return !!(e&&inWin(e,new Date())); };
+const nextEv=()=>{ const now=new Date(); now.setHours(12,0,0,0); let best=null; EVENTS.forEach(e=>{ const [fm,fd]=e.from.split("-").map(Number); for(const y of [now.getFullYear(),now.getFullYear()+1]){ const st=new Date(y,fm-1,fd,12); const n=Math.round((st-now)/864e5); if(n>0){ if(!best||n<best.n) best={e,n}; break; } } }); return best; };
+const mdText=md=>{ const [m,d]=md.split("-").map(Number); return m+"월 "+d+"일"; };
+function claimEv(){
+  try{ const e=activeEv(); if(!e) return false; const L=log(), now=new Date(); let any=false;
+    for(let i=0;i<=winDay(e,now);i++){ const d=new Date(now); d.setDate(now.getDate()-i); if(studied(ds(d),L)){ any=true; break; } }
+    if(!any) return false; const D=deco(); if(D.own.includes(e.id)) return false;
+    D.own.push(e.id); saveDeco(D); try{ A().toast(e.name+" 한정 표지와 스티커를 받았어요! 꾸미기에서 바꿔 보세요"); }catch(x){} return true;
+  }catch(x){ return false; } }
+function evBanner(){
+  const now=new Date(), e=activeEv(now), D=deco();
+  if(e){ const got=D.own.includes(e.id);
+    return `<div class="dev"><span class="dst art">${PACKS[e.id].st[0]}</span><div><b>${e.name} 한정 다이어리</b><small>${got?"한정 표지·스티커를 받았어요 · 꾸미기에서 바꿔 보세요":"오늘 공부하면 한정 표지와 스티커를 받아요 · "+mdText(e.to)+"까지"}</small></div></div>`; }
+  const nx=nextEv(); if(nx&&nx.n<=7){ return `<div class="dev"><span class="dst art">${PACKS[nx.e.id].st[0]}</span><div><b>${nx.e.name} 한정 다이어리</b><small>${mdText(nx.e.from)}부터 공부하면 받을 수 있어요 · D-${nx.n}</small></div></div>`; }
+  return "";
+}
+function evMemo(){
+  const e=activeEv(); if(!e) return ""; const it=e.items[winDay(e,new Date())%e.items.length], R=A().R, Es=A().E||E;
+  return `<section class="h2cul"><div class="cnote"><i class="ctape" aria-hidden="true"></i><div class="chead"><span class="ctag">✎ ${e.tag}</span><span class="cno">${e.name} 한정</span></div><h3 class="ctit">${R(it[0])}</h3><p class="cbody"><b>${Es(it[1])}</b><br>${Es(it[2])}</p></div></section>`;
+}
+window.DIAEV={memo:evMemo,active:()=>!!activeEv()};
 /* ---------- 홈 카드: 이번 주 ---------- */
 function cardHtml(){
   const L=log(), t=todayS(), got=studied(t,L), now=new Date(), mon=monday(now), cells=[];
   for(let i=0;i<7;i++){ const d=new Date(mon); d.setDate(mon.getDate()+i); const s=ds(d), isT=s===t, on=studied(s,L), fut=s>t;
     cells.push(`<div class="dwk${isT?" t":""}"><i>${on?stk(s,isT&&got&&!shown()?"new":""):`<span class="dst none${isT?" today":""}">${isT?"?":""}</span>`}</i><b>${DOW[i]}</b></div>`); }
   const n=monthCount(now.getFullYear(),now.getMonth(),L);
-  setTimeout(markShown,1200);
+  setTimeout(markShown,1200); claimEv();
   const G=window.PATH&&PATH.giftInfo?PATH.giftInfo():null;
   let foot=`<p class="dmsg">${got?"스티커를 받았어요! 내일도 만나요":"공부하면 스티커를 받아요"}</p>`;
   if(G){
@@ -110,7 +173,7 @@ function cardHtml(){
   }
   const streakChip=G&&G.s>0?`<span class="dstreak">연속 ${G.s}일</span>`:"";
   return `<section class="h2dia" data-cover="${deco().cover}"><div class="dhd"><b>공부 다이어리</b><button type="button" class="dmore" data-dia="open">${now.getMonth()+1}월 스티커 ${n}장 ›</button></div>
-   <div class="dweek">${cells.join("")}</div>${foot}</section>`;
+   ${evBanner()}<div class="dweek">${cells.join("")}</div>${foot}</section>`;
 }
 const shown=()=>{ try{ return localStorage.getItem("jp-dia-seen")===todayS(); }catch(e){ return false; } };
 function markShown(){ try{ if(studied(todayS())) localStorage.setItem("jp-dia-seen",todayS()); }catch(e){} }
@@ -126,6 +189,7 @@ function dlg(){ let d=document.getElementById("diaDlg"); if(!d){ d=document.crea
 function pick(kind,id){
   const D=deco(), item=(kind==="cover"?COVERS:PACKS)[id]; if(!item) return;
   if(!owns(D,id)){
+    if(item.ev){ const e=EVENTS.find(x=>x.id===item.ev); try{ A().toast(e.name+" 기간("+mdText(e.from)+"~"+mdText(e.to)+")에 공부하면 받아요"); }catch(x){} return; }
     if(item.clr){ try{ A().toast((item.clr==="ALL"?"N5~N1을 모두":item.clr+"을(를)")+" 클리어하면 열려요"); }catch(e){} return; }
     if(item.lv){ try{ A().toast("레벨 "+item.lv+"이 되면 열려요 (지금 레벨 "+lvNow()+")"); }catch(e){} return; }
     buyAsk(kind,id,item); return;
@@ -155,8 +219,8 @@ function paint(){
     cells.push(`<div class="dday${isT?" t":""}">${on?stk(s,""):`<span class="dst none${isT?" today":""}">${i}</span>`}</div>`); }
   const n=monthCount(vy,vm,L), isNow=vy===new Date().getFullYear()&&vm===new Date().getMonth(), D=deco();
   const seeds=()=>{ try{ return PATH.gift.seeds(); }catch(e){ return 0; } };
-  const coverRow=Object.entries(COVERS).map(([id,c])=>{ const own=owns(D,id), on=D.cover===id; return `<button type="button" class="dco${on?" on":""}" data-diacover="${id}"><span class="dcsw" data-cover="${id}"></span><b>${c.name}</b><small>${on?"사용 중":own?"사용":c.clr?(c.clr+" 클리어 보상"):c.lv?"Lv."+c.lv+"에 열려요":"씨앗 "+c.price}</small></button>`; }).join("");
-  const packRow=Object.entries(PACKS).map(([id,p])=>{ const own=owns(D,id), on=D.pack===id; return `<button type="button" class="dpk${on?" on":""}" data-diapack="${id}"><span class="dpks">${p.st.map(x=>`<span class="dst art">${x}</span>`).join("")}</span><span class="dpkt"><b>${p.name}</b><small>${p.desc}</small></span><em>${on?"사용 중":own?"사용":p.clr?"클리어 보상":p.lv?"Lv."+p.lv:"씨앗 "+p.price}</em></button>`; }).join("");
+  const coverRow=Object.entries(COVERS).filter(([id,c])=>!c.ev||owns(D,id)||evActive(c.ev)).map(([id,c])=>{ const own=owns(D,id), on=D.cover===id; return `<button type="button" class="dco${on?" on":""}" data-diacover="${id}"><span class="dcsw" data-cover="${id}"></span><b>${c.name}</b><small>${on?"사용 중":own?"사용":c.ev?"행사 중 공부하면":c.clr?(c.clr+" 클리어 보상"):c.lv?"Lv."+c.lv+"에 열려요":"씨앗 "+c.price}</small></button>`; }).join("");
+  const packRow=Object.entries(PACKS).filter(([id,p])=>!p.ev||owns(D,id)||evActive(p.ev)).map(([id,p])=>{ const own=owns(D,id), on=D.pack===id; return `<button type="button" class="dpk${on?" on":""}" data-diapack="${id}"><span class="dpks">${p.st.map(x=>`<span class="dst art">${x}</span>`).join("")}</span><span class="dpkt"><b>${p.name}</b><small>${p.desc}</small></span><em>${on?"사용 중":own?"사용":p.ev?"행사 중 공부하면":p.clr?"클리어 보상":p.lv?"Lv."+p.lv:"씨앗 "+p.price}</em></button>`; }).join("");
   const decoPanel=decoOpen?`<div class="ddeco"><div class="ddh"><b>꾸미기</b><span class="dseed">씨앗 ${seeds()}개</span></div><p class="dlab">표지</p><div class="dcos">${coverRow}</div><p class="dlab">스티커 팩</p><div class="dpks2">${packRow}</div><p class="sub" style="margin:8px 2px 0;font-size:12px">씨앗은 공부하고 연속 출석·주간 리그로 모을 수 있어요</p></div>`:"";
   d.innerHTML=`<div class="dh"><h2 style="margin:0">공부 다이어리</h2><button class="x" data-diax aria-label="닫기">×</button></div>
    <div class="db"><div class="dnav"><button type="button" data-diam="-1" aria-label="지난 달">‹</button><b>${vy}년 ${vm+1}월</b><button type="button" data-diam="1" aria-label="다음 달" ${isNow?"disabled":""}>›</button></div>

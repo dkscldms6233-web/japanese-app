@@ -1664,3 +1664,13 @@ em.devb,.devb{font-style:normal;display:inline-block;font-size:10.5px;font-weigh
 .plv-perk em{font-style:normal;font-weight:900;font-size:12.5px;color:#14213d;background:#ffe48a;border-radius:999px;padding:3px 10px}
 .plv-mine p{margin:0;font-size:13px;color:var(--sub)}.plv-mg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.plv-mg div{background:var(--ivory);border-radius:12px;padding:10px 12px}.plv-mg b{display:block;font-size:20px;font-weight:900}.plv-mg small{font-size:12px;color:var(--sub)}
 .plv .pluscta{margin:0 0 4px}
+
+/* 시즌 행사: 크리스마스·새해 표지, 홈 배너 */
+.h2dia[data-cover=xmas],#diaDlg .dcal[data-cover=xmas],.dcsw[data-cover=xmas]{background:radial-gradient(circle at 12% 18%,#fff 0 1.6px,transparent 2.4px),radial-gradient(circle at 78% 30%,#fff 0 1.4px,transparent 2.2px),radial-gradient(circle at 40% 70%,#fff 0 1.8px,transparent 2.6px),radial-gradient(circle at 90% 82%,#fff 0 1.4px,transparent 2.2px),radial-gradient(circle at 58% 12%,#fff 0 1.2px,transparent 2px),linear-gradient(160deg,#1f5a43,#17402f);background-size:46px 46px,58px 58px,52px 52px,64px 64px,40px 40px,100% 100%}
+.h2dia[data-cover=xmas],#diaDlg .dcal[data-cover=xmas]{--text:#fff;--sub:#cfe8dc;--card:#2a6a50;--accent-text:#ffe48a;--line:#3f7a62;--track:#2d6850;color:#fff}
+.h2dia[data-cover=xmas] .dst.none,#diaDlg .dcal[data-cover=xmas] .dst.none{background:rgba(255,255,255,.18)!important;color:#fff}
+.h2dia[data-cover=newyear],#diaDlg .dcal[data-cover=newyear],.dcsw[data-cover=newyear]{background:radial-gradient(circle at 50% 118%,#e5484d 0 34%,transparent 35%),radial-gradient(circle at 15% 25%,#ffd978 0 1.6px,transparent 2.4px),radial-gradient(circle at 82% 20%,#ffd978 0 1.4px,transparent 2.2px),radial-gradient(circle at 65% 60%,#ffd978 0 1.2px,transparent 2px),linear-gradient(180deg,#1b2a52,#2d3f78 70%,#3a4d8f);background-size:100% 100%,50px 50px,60px 60px,44px 44px,100% 100%}
+.h2dia[data-cover=newyear],#diaDlg .dcal[data-cover=newyear]{--text:#fff;--sub:#d6dcf2;--card:#33478a;--accent-text:#ffe48a;--line:#4a5fa5;--track:#33478a;color:#fff}
+.h2dia[data-cover=newyear] .dst.none,#diaDlg .dcal[data-cover=newyear] .dst.none{background:rgba(255,255,255,.2)!important;color:#fff}
+.dev{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:9px 12px;border-radius:14px;background:var(--card);border:1.5px solid #ffd978}
+.dev .dst{flex:none;width:34px;height:34px}.dev b{display:block;font-size:13.5px;font-weight:900}.dev small{display:block;font-size:12px;color:var(--sub);line-height:1.45}
