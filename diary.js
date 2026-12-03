@@ -94,7 +94,7 @@ const lvNow=()=>{ try{ return PATH.level(); }catch(e){ return 1; } };
 const needLv=id=>((PACKS[id]||COVERS[id]||{}).lv)||0;
 const needClr=id=>((PACKS[id]||COVERS[id]||{}).clr)||"";
 const clrOk=L=>{ try{ return PATH.cleared(L); }catch(e){ return false; } };
-const owns=(d,id)=>((PACKS[id]&&PACKS[id].ev)||(COVERS[id]&&COVERS[id].ev))?d.own.includes(id):needClr(id)?clrOk(needClr(id)):needLv(id)?lvNow()>=needLv(id):((PACKS[id]&&PACKS[id].price===0)||(COVERS[id]&&COVERS[id].price===0)||d.own.includes(id));
+const owns=(d,id)=>((PACKS[id]&&PACKS[id].ev)||(COVERS[id]&&COVERS[id].ev))?(d.own.includes(id)||pvId()===id):needClr(id)?clrOk(needClr(id)):needLv(id)?lvNow()>=needLv(id):((PACKS[id]&&PACKS[id].price===0)||(COVERS[id]&&COVERS[id].price===0)||d.own.includes(id));
 const ST=()=>PACKS[deco().pack].st;
 const pad=n=>String(n).padStart(2,"0");
 const ds=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
@@ -135,12 +135,15 @@ const EVENTS=[
 const mdOf=d=>pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const inWin=(ev,d)=>{ const m=mdOf(d); return ev.from<=ev.to?(m>=ev.from&&m<=ev.to):(m>=ev.from||m<=ev.to); };
 const winDay=(ev,d)=>{ const y=d.getFullYear(), [fm,fd]=ev.from.split("-").map(Number); let st=new Date(y,fm-1,fd,12); if(st>d) st=new Date(y-1,fm-1,fd,12); return Math.max(0,Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate(),12)-st)/864e5)); };
-const activeEv=d=>EVENTS.find(e=>inWin(e,d||new Date()));
-const evActive=id=>{ const e=EVENTS.find(x=>x.id===id); return !!(e&&inWin(e,new Date())); };
+/* 개발자 모드 미리보기: 주소 끝에 ?evpv=xmas 또는 ?evpv=newyear 를 붙여 열면 행사 기간처럼 보여요(?evpv=off 로 끔). 개발자 모드가 아니면 동작하지 않아요. */
+try{ const q=new URLSearchParams(location.search).get("evpv"); if(q) sessionStorage.setItem("jp-evpv",q); }catch(e){}
+const pvId=()=>{ try{ if(!document.body.classList.contains("dev-on")) return ""; const v=sessionStorage.getItem("jp-evpv"); return EVENTS.some(e=>e.id===v)?v:""; }catch(e){ return ""; } };
+const activeEv=d=>{ const pv=pvId(); return pv?EVENTS.find(e=>e.id===pv):EVENTS.find(e=>inWin(e,d||new Date())); };
+const evActive=id=>{ const e=activeEv(); return !!(e&&e.id===id); };
 const nextEv=()=>{ const now=new Date(); now.setHours(12,0,0,0); let best=null; EVENTS.forEach(e=>{ const [fm,fd]=e.from.split("-").map(Number); for(const y of [now.getFullYear(),now.getFullYear()+1]){ const st=new Date(y,fm-1,fd,12); const n=Math.round((st-now)/864e5); if(n>0){ if(!best||n<best.n) best={e,n}; break; } } }); return best; };
 const mdText=md=>{ const [m,d]=md.split("-").map(Number); return m+"월 "+d+"일"; };
 function claimEv(){
-  try{ const e=activeEv(); if(!e) return false; const L=log(), now=new Date(); let any=false;
+  try{ const e=activeEv(); if(!e||pvId()) return false; const L=log(), now=new Date(); let any=false;
     for(let i=0;i<=winDay(e,now);i++){ const d=new Date(now); d.setDate(now.getDate()-i); if(studied(ds(d),L)){ any=true; break; } }
     if(!any) return false; const D=deco(); if(D.own.includes(e.id)) return false;
     D.own.push(e.id); saveDeco(D); try{ A().toast(e.name+" 한정 표지와 스티커를 받았어요! 꾸미기에서 바꿔 보세요"); }catch(x){} return true;
@@ -153,7 +156,7 @@ function evBanner(){
   return "";
 }
 function evMemo(){
-  const e=activeEv(); if(!e) return ""; const it=e.items[winDay(e,new Date())%e.items.length], R=A().R, Es=A().E||E;
+  const e=activeEv(); if(!e) return ""; const it=e.items[(pvId()?Math.floor(Date.now()/864e5):winDay(e,new Date()))%e.items.length], R=A().R, Es=A().E||E;
   return `<section class="h2cul"><div class="cnote"><i class="ctape" aria-hidden="true"></i><div class="chead"><span class="ctag">✎ ${e.tag}</span><span class="cno">${e.name} 한정</span></div><h3 class="ctit">${R(it[0])}</h3><p class="cbody"><b>${Es(it[1])}</b><br>${Es(it[2])}</p></div></section>`;
 }
 window.DIAEV={memo:evMemo,active:()=>!!activeEv()};
