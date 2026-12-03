@@ -464,15 +464,31 @@ const gkey=g=>g.lv+"|"+g.t.replace(/\[[^\]]*\]/g,"");
 const saved=()=>new Set(A().LS.get("jp-gstar",[]));
 const savedN=()=>G.filter(g=>saved().has(gkey(g))).length;
 function toggleSave(k){ const s=saved(); const on=!s.has(k); on?s.add(k):s.delete(k); A().LS.set("jp-gstar",[...s]); return on; }
+/* 앞에 오는 말의 형태 설명: 접속 줄(c)에 나온 용어만 골라서 예시와 함께 보여 줘요 */
+const FORMS=[
+ ["기본형","사전에 나오는 모양","食[た]べる・書[か]く"],
+ ["ます형","ます 앞까지 (ます를 뗀 모양)","食[た]べ(ます)・書[か]き(ます)"],
+ ["て형","て·で로 끝나는 모양","食[た]べて・書[か]いて・飲[の]んで"],
+ ["た형","た·だ로 끝나는 모양 (과거)","食[た]べた・書[か]いた・飲[の]んだ"],
+ ["ない형","ない 앞까지 (ない를 뗀 모양)","食[た]べ(ない)・書[か]か(ない)"],
+ ["ば형","ば를 붙이는 모양","食[た]べれば・書[か]けば"],
+ ["가능형","~할 수 있다","食[た]べられる・書[か]ける"],
+ ["보통체","です·ます를 쓰지 않는 반말","食[た]べる・食[た]べた・高[たか]い・静[しず]かだ・学生[がくせい]だ"],
+ ["1그룹","う단 동사 (어미가 う·く·ぐ·す·つ·ぬ·ぶ·む·る)","書[か]く・飲[の]む・帰[かえ]る"],
+ ["2그룹","る 바로 앞이 い단·え단인 동사","食[た]べる・見[み]る・起[お]きる"],
+ ["어간","い·な을 뗀 형용사의 몸통","高[たか](い)・静[しず]か(な)"]];
+function formsHelp(c){ const t=plainT(c);
+  const seen=FORMS.filter(f=>f[0]==="어간"?(/형용사/.test(t)&&t.includes("어간")):t.includes(f[0]));
+  return seen.length?`<div class="grfm">${seen.map(f=>`<div><b>${f[0]}</b> ${f[1]} <span>${R(f[2])}</span></div>`).join("")}</div>`:""; }
 function card(g,i){
   const on=saved().has(gkey(g));
   return `<details class="gr"><summary><b class="grt">${R(g.t)}${(lv==="전체"||q.trim())?` <em class="grlvb">${g.lv}</em>`:""}</b><span class="grm">${E(g.m)}</span><button type="button" class="grstar ${on?"on":""}" data-grstar="${E(gkey(g))}" aria-pressed="${on}" aria-label="${on?"저장함에서 빼기":"저장함에 담기"}" title="저장함에 담기">${A().ic("star")}</button></summary><div class="grb">
-   ${g.c?`<div class="grc"><small>만드는 법</small><span>${R(g.c)}</span></div>`:""}
+   ${g.c?`<div class="grc"><small>앞에 오는 말</small><span>${R(g.c)}</span></div>${formsHelp(g.c)}`:""}
    <div class="grex">${g.ex.map(([ja,ko])=>`<div class="gre"><div class="grj">${R(ja)}${sayB(ja)}</div><div class="grk">${E(ko)}</div></div>`).join("")}</div>
    ${g.tip?`<div class="grtip"><b>헷갈리는 점</b><p>${R(g.tip)}</p></div>`:""}
    ${g.cmp?`<div class="grcmp"><b>비교</b><p>${R(g.cmp)}</p></div>`:""}</div></details>`;
 }
-/* 검색: 급수 + 입력한 글자로 거릅니다. 제목·뜻·만드는 법·예문(일본어·한국어)을 함께 봐요 */
+/* 검색: 급수 + 입력한 글자로 거릅니다. 제목·뜻·앞에 오는 말·예문(일본어·한국어)을 함께 봐요 */
 const norm=s=>String(s||"").toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
 const hay=g=>norm(g.t+" "+g.m+" "+(g.c||"")+" "+g.ex.map(e=>e[0]+" "+e[1]).join(" "));
 /* 검색어를 쓰면 급수와 상관없이 전체에서 찾습니다 (급수 버튼이 N5에 맞춰져 있어서 못 찾는 일이 없게) */
@@ -553,7 +569,7 @@ function gqPick(i){
   const g=q.g, ex=g.ex&&g.ex[0];
   d.querySelector(".gqrv").innerHTML=`<div class="gqrvb ${ok?"ok":"ng"}"><div class="gqrvt">${ok?"정답이에요!":"아쉬워요, 한 번 더 볼까요?"}</div>
    ${ok?"":`<div class="rvab"><div class="no"><em>내가 고른 답</em><b>${q.opts[i].t}</b></div><div class="yes"><em>정답</em><b>${q.opts[right].t}</b></div></div>`}
-   <div class="gqexp"><b>${R(g.t)}</b> · ${E(g.m)}${g.c?`<div class="gqc">만드는 법: ${R(g.c)}</div>`:""}${ex?`<div class="gqe">${R(ex[0])}<small>${E(ex[1])}</small></div>`:""}${g.tip?`<div class="gqt">${R(g.tip)}</div>`:""}</div>
+   <div class="gqexp"><b>${R(g.t)}</b> · ${E(g.m)}${g.c?`<div class="gqc"><b>앞에 오는 말</b> ${R(g.c)}</div>${formsHelp(g.c)}`:""}${ex?`<div class="gqe">${R(ex[0])}<small>${E(ex[1])}</small></div>`:""}${g.tip?`<div class="gqt">${R(g.tip)}</div>`:""}</div>
    <button class="cta" data-gqnext>${GQ.i+1>=GQ.qs.length?"결과 보기":"계속하기"}</button></div>`;
   const rv=d.querySelector(".gqrvb"); if(rv&&rv.scrollIntoView) rv.scrollIntoView({block:"nearest",behavior:"smooth"}); }
 function gqEnd(d){
@@ -573,6 +589,7 @@ ST.textContent=`.grlv{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.gr
 .grt{font-size:19px}.grlvb{font-style:normal;font-size:11px;font-weight:700;color:var(--accent-text);background:var(--accent-soft);border-radius:999px;padding:1px 8px;vertical-align:middle;margin-left:4px}.grm{font-size:13px;color:var(--sub);padding-right:18px}.grb{padding:0 2px 14px}
 .grc{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;background:var(--chip);border-radius:10px;padding:8px 10px;font-size:14px}.grc small{color:var(--sub);font-weight:700}
 .grex{margin:10px 0;display:flex;flex-direction:column;gap:8px}.gre{border-left:3px solid var(--accent);padding-left:10px}.grj{font-size:16px;line-height:1.9}.grk{font-size:13px;color:var(--sub)}
+.grfm{margin:6px 2px 0;font-size:12.5px;line-height:1.7;color:var(--sub)}.grfm b{color:var(--text)}.grfm span{margin-left:4px;color:var(--text)}
 .grtip,.grcmp{border-radius:10px;padding:10px 12px;margin-top:8px;font-size:14px;line-height:1.6}.grtip{background:var(--accent-soft)}.grcmp{background:var(--chip)}.grtip b,.grcmp b{font-size:12px;color:var(--accent-text)}.grtip p,.grcmp p{margin:3px 0 0}
 .grfoot{margin-top:14px;text-align:center}
 #grqDlg{border:0;border-radius:18px;padding:0;max-width:440px;width:calc(100% - 24px);max-height:92vh;background:var(--card);color:var(--text)}#grqDlg::backdrop{background:rgba(0,0,0,.5)}
