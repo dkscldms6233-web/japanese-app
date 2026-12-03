@@ -486,7 +486,7 @@ function render(){
   v.innerHTML=`<div class="grwrap"><h2 style="margin:6px 0 4px">문법</h2><p class="sub" style="margin:0 0 10px">한국어와 다른 점을 중심으로 설명합니다. 누르면 펼쳐져요.</p>
    <div class="grlv">${["전체","N5","N4","N3","N2","N1","저장함"].map(l=>{ const sv=l==="저장함", n=sv?1:l==="전체"?G.length:G.filter(g=>g.lv===l).length; return `<button class="pill ${lv===l?"on":""}" data-grlv="${l}" ${n?"":"disabled"}>${sv?"저장함"+(savedN()?" "+savedN():""):l}${n?"":" · 준비 중"}</button>`; }).join("")}</div>
    <input type="search" id="grq" class="grq" placeholder="문법·뜻으로 검색" value="${E(q)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" inputmode="search">
-   <div class="grlist">${listHtml(list)}</div>
+   ${list.length&&G.length>=8?`<button type="button" class="cta grqbtn" data-grquiz>${lv==="저장함"&&!q.trim()?"저장한 문법":"이 목록으로"} 퀴즈 풀기 ▶</button>`:""}<div class="grlist">${listHtml(list)}</div>
    <p class="sub grfoot">급수 분류는 교재마다 조금 달라서 참고용입니다. 내용은 계속 다듬는 중이에요.</p></div>`;
 }
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-grlv]"); if(!b||!$("grammarView").contains(b)||b.disabled) return; lv=b.dataset.grlv; render(); });
@@ -498,6 +498,73 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-grstar]")
   const p=document.querySelector('#grammarView [data-grlv="저장함"]'); if(p) p.textContent="저장함"+(savedN()?" "+savedN():"");
   if(lv==="저장함"&&!on&&!q.trim()){ const d=b.closest(".gr"); if(d) d.remove(); } });
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-grsaved]"); if(!b) return; lv="저장함"; q=""; render(); });
+/* ---------- 문법 퀴즈 ----------
+ * 지금 보고 있는 목록(급수·저장함·검색 결과)으로 풀어요. 문제는 문법 카드 내용에서 자동으로 만들어요.
+ *  1) 뜻 고르기: 문법 이름 → 뜻 4지선다
+ *  2) 예문 속 문법 찾기: 예문 → 문법 이름 4지선다 (보기에 예문 안에 들어 있는 문법은 넣지 않아서 정답이 둘이 되지 않게 해요)
+ * 보기는 뜻이 비슷한 것(정답이 둘로 보일 수 있는 것)을 빼고, 같은 급수에서 먼저 골라요. */
+const plainT=s=>String(s||"").replace(/\[[^\]]*\]/g,"");
+const bigr=s=>{ const t=plainT(s).replace(/[\s~〜・\/()（）「」、。,.]/g,""), o=new Set(); for(let i=0;i<t.length-1;i++) o.add(t.slice(i,i+2)); return o; };
+const sim=(a,b)=>{ const x=bigr(a), y=bigr(b); if(!x.size||!y.size) return 0; let n=0; x.forEach(v=>{ if(y.has(v)) n++; }); return n/Math.min(x.size,y.size); };
+const shuf=a=>{ const r=a.slice(); for(let i=r.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [r[i],r[j]]=[r[j],r[i]]; } return r; };
+const byLv=(g,list)=>{ const same=shuf(list.filter(x=>x.lv===g.lv)), rest=shuf(list.filter(x=>x.lv!==g.lv)); return same.concat(rest); };
+const parts=t=>plainT(t).split(/[・\/]/).map(x=>x.replace(/[~〜…]/g,"").trim()).filter(Boolean);
+function mkMeaning(g){
+  const cand=byLv(g,G.filter(x=>x!==g&&x.m&&x.m!==g.m&&sim(x.m,g.m)<.5)), pick=[];
+  for(const x of cand){ if(pick.length>=3) break; if(pick.every(y=>sim(y.m,x.m)<.5)) pick.push(x); }
+  if(pick.length<3) return null;
+  return {kind:"m",g,opts:shuf([{t:E(g.m),ok:true},...pick.map(x=>({t:E(x.m),ok:false}))])};
+}
+function mkExample(g){
+  if(!g.ex||!g.ex.length) return null;
+  const e=g.ex[Math.floor(Math.random()*g.ex.length)], ja=plainT(e[0]);
+  const cand=byLv(g,G.filter(x=>x!==g&&plainT(x.t)!==plainT(g.t)&&!parts(x.t).some(pt=>ja.includes(pt)))), pick=[];
+  for(const x of cand){ if(pick.length>=3) break; if(!pick.some(y=>plainT(y.t)===plainT(x.t))) pick.push(x); }
+  if(pick.length<3) return null;
+  return {kind:"e",g,ex:e,opts:shuf([{t:R(g.t),ok:true},...pick.map(x=>({t:R(x.t),ok:false}))])};
+}
+function buildQuiz(pool){
+  const gs=shuf(pool).slice(0,10), out=[], both=gs.length<=5;
+  gs.forEach(g=>{ const a=mkMeaning(g), b=mkExample(g); if(both){ if(a) out.push(a); if(b) out.push(b); } else { const first=Math.random()<.5?[a,b]:[b,a]; const q=first[0]||first[1]; if(q) out.push(q); } });
+  return shuf(out).slice(0,10);
+}
+let GQ=null;
+function gqDlg(){ let d=document.getElementById("grqDlg"); if(!d){ d=document.createElement("dialog"); d.id="grqDlg"; document.body.appendChild(d);
+  d.addEventListener("click",e=>{ if(e.target===d||e.target.closest("[data-gqx]")){ d.close(); return; }
+    const o=e.target.closest("[data-gqo]"); if(o){ gqPick(+o.dataset.gqo); return; }
+    if(e.target.closest("[data-gqnext]")){ GQ.i++; gqShow(); return; }
+    if(e.target.closest("[data-gqagain]")){ const w=GQ.wrong.map(x=>x.q.g); gqStart(w.length?w:GQ.pool,true); return; }
+    if(e.target.closest("[data-gqsave]")){ const s=saved(); GQ.wrong.forEach(x=>s.add(gkey(x.q.g))); A().LS.set("jp-gstar",[...s]); try{ A().toast("틀린 문법을 저장함에 담았어요"); }catch(x){} e.target.closest("[data-gqsave]").disabled=true; render(); } }); }
+  return d; }
+function gqStart(pool,again){
+  const qs=buildQuiz(pool);
+  if(!qs.length){ try{ A().toast("이 목록으로는 문제를 만들 수 없어요"); }catch(x){} return; }
+  GQ={pool,qs,i:0,score:0,wrong:[],sel:null}; gqShow(); const d=gqDlg(); if(!d.open) d.showModal(); }
+function gqShow(){
+  const d=gqDlg(); if(GQ.i>=GQ.qs.length) return gqEnd(d);
+  const q=GQ.qs[GQ.i], n=GQ.qs.length;
+  const stem=q.kind==="m"?`<div class="gqk">이 문법의 뜻은?</div><div class="gqbig">${R(q.g.t)}</div>`:`<div class="gqk">이 문장에 쓰인 문법은?</div><div class="gqs">${R(q.ex[0])}</div><div class="gqko">${E(q.ex[1])}</div>`;
+  d.innerHTML=`<div class="gqh"><b>${GQ.i+1} / ${n}</b><button class="x" data-gqx aria-label="그만하기">×</button></div>
+   <div class="gqb"><div class="gqcard"><span class="gqlv">${q.g.lv}</span>${stem}</div>
+   <div class="gqopts">${q.opts.map((o,i)=>`<button type="button" class="gqo" data-gqo="${i}"><kbd>${i+1}</kbd><span>${o.t}</span></button>`).join("")}</div><div class="gqrv"></div></div>`;
+  GQ.sel=null; }
+function gqPick(i){
+  if(GQ.sel!==null) return; const q=GQ.qs[GQ.i], d=gqDlg(); GQ.sel=i; const ok=!!q.opts[i].ok, right=q.opts.findIndex(o=>o.ok);
+  ok?GQ.score++:GQ.wrong.push({q,picked:i});
+  d.querySelectorAll(".gqo").forEach((b,k)=>{ b.disabled=true; if(k===right) b.classList.add("correct"); else if(k===i) b.classList.add("wrong"); });
+  const g=q.g, ex=g.ex&&g.ex[0];
+  d.querySelector(".gqrv").innerHTML=`<div class="gqrvb ${ok?"ok":"ng"}"><div class="gqrvt">${ok?"정답이에요!":"아쉬워요, 한 번 더 볼까요?"}</div>
+   ${ok?"":`<div class="rvab"><div class="no"><em>내가 고른 답</em><b>${q.opts[i].t}</b></div><div class="yes"><em>정답</em><b>${q.opts[right].t}</b></div></div>`}
+   <div class="gqexp"><b>${R(g.t)}</b> · ${E(g.m)}${g.c?`<div class="gqc">만드는 법: ${R(g.c)}</div>`:""}${ex?`<div class="gqe">${R(ex[0])}<small>${E(ex[1])}</small></div>`:""}${g.tip?`<div class="gqt">${R(g.tip)}</div>`:""}</div>
+   <button class="cta" data-gqnext>${GQ.i+1>=GQ.qs.length?"결과 보기":"계속하기"}</button></div>`;
+  const rv=d.querySelector(".gqrvb"); if(rv&&rv.scrollIntoView) rv.scrollIntoView({block:"nearest",behavior:"smooth"}); }
+function gqEnd(d){
+  const n=GQ.qs.length, w=GQ.wrong;
+  d.innerHTML=`<div class="gqh"><b>결과</b><button class="x" data-gqx aria-label="닫기">×</button></div><div class="gqb gqend">
+   <div class="gqsc">${GQ.score} / ${n}</div><p class="sub">${w.length?"틀린 문법은 아래에서 다시 볼 수 있어요.":"모두 맞혔어요!"}</p>
+   ${w.length?`<div class="gqwl">${w.map(x=>`<div class="gqwi"><b>${R(x.q.g.t)}</b><span>${E(x.q.g.m)}</span></div>`).join("")}</div>`:""}
+   <div class="gqact">${w.length?`<button class="cta" data-gqagain>틀린 것만 다시 풀기</button><button class="cta sec" data-gqsave>틀린 문법 저장함에 담기</button>`:`<button class="cta" data-gqagain>한 번 더 풀기</button>`}<button class="cta sec" data-gqx>닫기</button></div></div>`; }
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-grquiz]"); if(!b) return; const list=filt(); if(!list.length) return; gqStart(list); });
 window.GRAMMAR_UI={render,count:()=>G.length,all:()=>G,savedCount:savedN};
 
 const ST=document.createElement("style");
@@ -510,6 +577,18 @@ ST.textContent=`.grlv{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.gr
 .grex{margin:10px 0;display:flex;flex-direction:column;gap:8px}.gre{border-left:3px solid var(--accent);padding-left:10px}.grj{font-size:16px;line-height:1.9}.grk{font-size:13px;color:var(--sub)}
 .grtip,.grcmp{border-radius:10px;padding:10px 12px;margin-top:8px;font-size:14px;line-height:1.6}.grtip{background:var(--accent-soft)}.grcmp{background:var(--chip)}.grtip b,.grcmp b{font-size:12px;color:var(--accent-text)}.grtip p,.grcmp p{margin:3px 0 0}
 .grfoot{margin-top:14px;text-align:center}
+#grqDlg{border:0;border-radius:18px;padding:0;max-width:440px;width:calc(100% - 24px);max-height:92vh;background:var(--card);color:var(--text)}#grqDlg::backdrop{background:rgba(0,0,0,.5)}
+.gqh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 4px}.gqh b{font-size:14px;color:var(--sub)}.gqh .x{border:0;background:none;font-size:26px;line-height:1;color:var(--sub);cursor:pointer}
+.gqb{padding:6px 16px 18px;overflow-y:auto;max-height:80vh}.gqcard{position:relative;background:var(--chip);border-radius:16px;padding:18px 16px;text-align:center;margin-bottom:12px}
+.gqlv{position:absolute;top:10px;right:12px;font-size:11px;font-weight:800;color:var(--accent-text);background:var(--accent-soft);border-radius:999px;padding:1px 8px}
+.gqk{font-size:13px;color:var(--sub);margin-bottom:8px}.gqbig{font-size:30px;font-weight:700;line-height:1.5}.gqs{font-size:19px;line-height:2;text-align:left}.gqko{font-size:13px;color:var(--sub);text-align:left;margin-top:2px}
+.gqopts{display:flex;flex-direction:column;gap:8px}.gqo{display:flex;align-items:center;gap:10px;text-align:left;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:inherit;font:inherit;font-size:15px;line-height:1.45;cursor:pointer}
+.gqo kbd{font:inherit;font-size:11px;color:var(--sub);background:var(--chip);border-radius:6px;padding:1px 6px}.gqo:disabled{cursor:default}.gqo.correct{border-color:#2ea06e;background:#e4f5ec}.gqo.wrong{border-color:#e04a4a;background:#fdeaea}
+.gqrv{margin-top:10px}.gqrvb{border-radius:14px;padding:12px 14px}.gqrvb.ok{background:#e4f5ec;color:#17694b}.gqrvb.ng{background:#fdeaea;color:#8d2a2a}.gqrvt{font-weight:800;font-size:16px;margin-bottom:6px}
+.gqexp{font-size:14px;line-height:1.7;color:var(--text);margin:8px 0 10px}.gqexp b{font-size:16px}.gqc,.gqe,.gqt{margin-top:6px;font-size:13.5px}.gqe small{display:block;color:var(--sub)}.gqt{background:rgba(255,255,255,.6);border-radius:10px;padding:8px 10px}
+.gqrvb .cta{width:100%}.gqend{text-align:center}.gqsc{font-size:42px;font-weight:800;margin:10px 0 2px}.gqwl{text-align:left;margin:10px 0}.gqwi{display:flex;flex-direction:column;padding:8px 2px;border-bottom:1px solid var(--line)}.gqwi span{font-size:13px;color:var(--sub)}
+.gqact{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.grqbtn{width:100%;margin:0 0 10px}
 .gr summary{padding-right:58px}.grstar{position:absolute;right:30px;top:9px;width:34px;height:34px;display:grid;place-items:center;border:0;background:none;color:#b9c3d6;border-radius:50%;cursor:pointer}.grstar svg{width:20px;height:20px}.grstar.on{color:#f5b301}.grstar.on svg{fill:currentColor}.grstar:active{transform:scale(.9)}`;
 document.head.appendChild(ST);
 })();

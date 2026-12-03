@@ -1569,13 +1569,13 @@ function renderPick(){
      <span>${my.length?`<button class="pill sm" data-pk="my">내 급수로 바로 보기</button> `:""}<button class="pill add sm" data-act="pkadd">＋ 단어 추가</button></span></div>
    ${pickMulti?`<div class="qbtns" style="justify-content:flex-start;margin-top:10px"><button class="pill on" data-act="pkopen" ${pickSel.size?"":"disabled"}>${pickSel.size?"선택한 급수 열기 ("+lvText(pickSel)+")":"위에서 급수를 골라 주세요"}</button></div>`:""}</div>`;
 }
-function openList(l){
+function openList(l,keepQ){
   if(l==="my"){ level="전체"; lvSel=new Set(myLv()); }
   else if(l==="multi"){ level="전체"; lvSel=new Set(pickSel); }
   else if(l==="전체"||l==="경어"){ level="전체"; lvSel.clear(); }   /* 경어는 품사 필터(posf)로 걸러요 — 급수 상관없이 전부 */
   else if(LVNUM[l]){ level="전체"; lvSel=new Set([l]); }
   else { level=l; lvSel.clear(); }
-  posf=""; kgSel=""; kgMode="pair"; $("posf").value=""; $("q").value="";
+  posf=""; kgSel=""; kgMode="pair"; $("posf").value=""; if(!keepQ) $("q").value="";
   if(l==="경어"){ posf="경어"; $("posf").value="경어"; }
   setStage("words"); document.body.classList.remove("fopen"); { const fb=$("fltBtn"); if(fb) fb.setAttribute("aria-expanded","false"); } listPart=0; listSig=""; renderLevels(); renderGrid(); window.scrollTo(0,0);
 }
@@ -3564,7 +3564,11 @@ $("fltBtn").addEventListener("click",()=>{ const o=document.body.classList.toggl
 $("levels").addEventListener("scroll",()=>{ const L=$("levels"); L.classList.toggle("ov",L.scrollLeft+L.clientWidth<L.scrollWidth-4); },{passive:true});
 document.addEventListener("change",e=>{ if(e.target&&e.target.id==="hide") fltUpdate(); const id=e.target&&e.target.id; if(id==="obAll"){ ["obT","obAg"].forEach(k=>{ if($(k)) $(k).checked=e.target.checked; }); } else if(id==="obT"||id==="obAg"){ if($("obAll")) $("obAll").checked=!!($("obT")&&$("obT").checked&&$("obAg")&&$("obAg").checked); } });
 document.addEventListener("click",e=>{ if(!document.body.classList.contains("nofuri")) return; const r=e.target.closest&&e.target.closest("ruby"); if(r){ r.classList.toggle("fshow"); e.stopPropagation(); e.preventDefault(); } },true);   /* 후리가나를 숨긴 상태에서는 한자를 누르면 읽기가 보여요(핸드폰은 마우스를 올릴 수 없으니까) */
-$("q").addEventListener("input",()=>{ const q=$("q"), v=q.value; if(listStage==="pick"&&v.trim()){ openList("전체"); q.value=v; renderGrid(); q.focus(); } else renderGrid(); });   /* 급수를 고르기 전에 바로 검색하면 모든 급수에서 찾습니다 */
+/* 검색칸: 글자를 쓰거나 붙여넣을 때 칸의 값을 다시 쓰지 않고(커서가 맨 뒤로 튀는 문제), 목록은 잠깐 뒤에 한 번만 다시 그려요. 그려도 커서 위치는 그대로 지킵니다 */
+let qTimer=0;
+$("q").addEventListener("input",()=>{ clearTimeout(qTimer); qTimer=setTimeout(()=>{ const q=$("q"), a=q.selectionStart, b=q.selectionEnd, had=document.activeElement===q;
+  if(listStage==="pick"&&q.value.trim()) openList("전체",true); else renderGrid();   /* 급수를 고르기 전에 바로 검색하면 모든 급수에서 찾아요 */
+  if(had){ try{ if(document.activeElement!==q) q.focus({preventScroll:true}); if(q.selectionStart!==a||q.selectionEnd!==b) q.setSelectionRange(a,b); }catch(e){} } },120); });
 $("hide").addEventListener("change",renderGrid);
 function applyPrefs(){ document.body.classList.toggle("nofuri",$("nofuri").checked); }
 $("nofuri").addEventListener("change",()=>{ applyPrefs(); prefs.nofuri=$("nofuri").checked; LS.set("jp-prefs",prefs); });
@@ -3822,7 +3826,7 @@ renderLevels(); renderGrid(); setView("home");
 <script src="community.js?v=29"></script>
 <script src="review.js?v=12"></script>
 <script src="grammar-n3pdf.js?v=1"></script>
-<script src="grammar.js?v=15"></script>
+<script src="grammar.js?v=16"></script>
 <script src="settings.js?v=10"></script>
 <script>document.addEventListener("scroll",e=>{const t=e.target; if(!t||!t.classList||!t.classList.contains("ntop")) return; const c=t.children, w=c[0]?c[0].offsetWidth+10:1, k=Math.round(t.scrollLeft/w), d=t.nextElementSibling; if(d&&d.classList.contains("ndots")) [...d.children].forEach((x,j)=>x.classList.toggle("on",j===k));},true);</script>
 <script src="plus.js?v=47"></script>
