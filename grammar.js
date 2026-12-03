@@ -515,17 +515,15 @@ function mkMeaning(g){
   if(pick.length<3) return null;
   return {kind:"m",g,opts:shuf([{t:E(g.m),ok:true},...pick.map(x=>({t:E(x.m),ok:false}))])};
 }
-function mkExample(g){
-  if(!g.ex||!g.ex.length) return null;
-  const e=g.ex[Math.floor(Math.random()*g.ex.length)], ja=plainT(e[0]);
-  const cand=byLv(g,G.filter(x=>x!==g&&plainT(x.t)!==plainT(g.t)&&!parts(x.t).some(pt=>ja.includes(pt)))), pick=[];
-  for(const x of cand){ if(pick.length>=3) break; if(!pick.some(y=>plainT(y.t)===plainT(x.t))) pick.push(x); }
+function mkReverse(g){
+  const cand=byLv(g,G.filter(x=>x!==g&&plainT(x.t)!==plainT(g.t)&&x.m&&sim(x.m,g.m)<.5)), pick=[];
+  for(const x of cand){ if(pick.length>=3) break; if(!pick.some(y=>plainT(y.t)===plainT(x.t)||sim(y.m,x.m)>=.5)) pick.push(x); }
   if(pick.length<3) return null;
-  return {kind:"e",g,ex:e,opts:shuf([{t:R(g.t),ok:true},...pick.map(x=>({t:R(x.t),ok:false}))])};
+  return {kind:"r",g,opts:shuf([{t:R(g.t),ok:true},...pick.map(x=>({t:R(x.t),ok:false}))])};
 }
 function buildQuiz(pool){
   const gs=shuf(pool).slice(0,10), out=[], both=gs.length<=5;
-  gs.forEach(g=>{ const a=mkMeaning(g), b=mkExample(g); if(both){ if(a) out.push(a); if(b) out.push(b); } else { const first=Math.random()<.5?[a,b]:[b,a]; const q=first[0]||first[1]; if(q) out.push(q); } });
+  gs.forEach(g=>{ const a=mkMeaning(g), b=mkReverse(g); if(both){ if(a) out.push(a); if(b) out.push(b); } else { const first=Math.random()<.5?[a,b]:[b,a]; const q=first[0]||first[1]; if(q) out.push(q); } });
   return shuf(out).slice(0,10);
 }
 let GQ=null;
@@ -543,7 +541,7 @@ function gqStart(pool,again){
 function gqShow(){
   const d=gqDlg(); if(GQ.i>=GQ.qs.length) return gqEnd(d);
   const q=GQ.qs[GQ.i], n=GQ.qs.length;
-  const stem=q.kind==="m"?`<div class="gqk">이 문법의 뜻은?</div><div class="gqbig">${R(q.g.t)}</div>`:`<div class="gqk">이 문장에 쓰인 문법은?</div><div class="gqs">${R(q.ex[0])}</div><div class="gqko">${E(q.ex[1])}</div>`;
+  const stem=q.kind==="m"?`<div class="gqk">이 문법의 뜻은?</div><div class="gqbig">${R(q.g.t)}</div>`:`<div class="gqk">이 뜻에 맞는 문법은?</div><div class="gqbig gqmean">${E(q.g.m)}</div>`;
   d.innerHTML=`<div class="gqh"><b>${GQ.i+1} / ${n}</b><button class="x" data-gqx aria-label="그만하기">×</button></div>
    <div class="gqb"><div class="gqcard"><span class="gqlv">${q.g.lv}</span>${stem}</div>
    <div class="gqopts">${q.opts.map((o,i)=>`<button type="button" class="gqo" data-gqo="${i}"><kbd>${i+1}</kbd><span>${o.t}</span></button>`).join("")}</div><div class="gqrv"></div></div>`;
@@ -581,7 +579,7 @@ ST.textContent=`.grlv{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.gr
 .gqh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 4px}.gqh b{font-size:14px;color:var(--sub)}.gqh .x{border:0;background:none;font-size:26px;line-height:1;color:var(--sub);cursor:pointer}
 .gqb{padding:6px 16px 18px;overflow-y:auto;max-height:80vh}.gqcard{position:relative;background:var(--chip);border-radius:16px;padding:18px 16px;text-align:center;margin-bottom:12px}
 .gqlv{position:absolute;top:10px;right:12px;font-size:11px;font-weight:800;color:var(--accent-text);background:var(--accent-soft);border-radius:999px;padding:1px 8px}
-.gqk{font-size:13px;color:var(--sub);margin-bottom:8px}.gqbig{font-size:30px;font-weight:700;line-height:1.5}.gqs{font-size:19px;line-height:2;text-align:left}.gqko{font-size:13px;color:var(--sub);text-align:left;margin-top:2px}
+.gqk{font-size:13px;color:var(--sub);margin-bottom:8px}.gqbig{font-size:30px;font-weight:700;line-height:1.5}.gqmean{font-size:20px}.gqs{font-size:19px;line-height:2;text-align:left}.gqko{font-size:13px;color:var(--sub);text-align:left;margin-top:2px}
 .gqopts{display:flex;flex-direction:column;gap:8px}.gqo{display:flex;align-items:center;gap:10px;text-align:left;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:inherit;font:inherit;font-size:15px;line-height:1.45;cursor:pointer}
 .gqo kbd{font:inherit;font-size:11px;color:var(--sub);background:var(--chip);border-radius:6px;padding:1px 6px}.gqo:disabled{cursor:default}.gqo.correct{border-color:#2ea06e;background:#e4f5ec}.gqo.wrong{border-color:#e04a4a;background:#fdeaea}
 .gqrv{margin-top:10px}.gqrvb{border-radius:14px;padding:12px 14px}.gqrvb.ok{background:#e4f5ec;color:#17694b}.gqrvb.ng{background:#fdeaea;color:#8d2a2a}.gqrvt{font-weight:800;font-size:16px;margin-bottom:6px}
