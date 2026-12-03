@@ -1647,3 +1647,20 @@ html body .h2bird .hbird:has(.cmav) .avi{width:72%;height:72%}
 /* 개발자 배지 */
 em.devb,.devb{font-style:normal;display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.02em;color:#fff;background:linear-gradient(135deg,#5b5bf0,#7a4df0);border-radius:6px;padding:1px 7px;margin-left:4px;vertical-align:2px}
 .pfdev{text-align:center;margin:-2px 0 8px}.pfdev .devb{margin:0;font-size:11.5px;padding:3px 10px;border-radius:8px}
+
+/* 플러스 이용자 화면: 이득이 느껴지게 */
+.plv-hero{position:relative;overflow:hidden;border-radius:22px;padding:20px 20px 18px;color:#fff;background:radial-gradient(120% 90% at 100% 0,#5a4bd8 0,transparent 60%),linear-gradient(160deg,#14213d,#1f3a5f 60%,#2b2f7e);box-shadow:0 8px 24px rgba(20,33,61,.3)}
+.plv-hero h2{margin:12px 0 6px;font-size:22px;line-height:1.3;color:#fff;font-weight:900}.plv-hero p{margin:0;font-size:13.5px;color:rgba(255,255,255,.85)}
+.plv-plan{margin:12px 0;padding:16px;border-radius:18px;background:var(--card);border:1.5px solid #ffd978;box-shadow:0 4px 14px rgba(255,200,80,.18)}
+.plv-pt{display:block;font-size:16px;font-weight:900;margin-bottom:10px}
+.plv-pn{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.plv-pn div{background:var(--ivory);border-radius:12px;padding:10px 2px;text-align:center}.plv-pn b{display:block;font-size:19px;font-weight:900}.plv-pn small{font-size:11px;color:var(--sub)}
+.plv-plan p{margin:10px 0 0;font-size:13px;color:var(--sub)}
+.plv-go{width:100%;margin-top:12px;border:0;border-radius:14px;padding:14px;font:inherit;font-size:15px;font-weight:900;color:#14213d;background:linear-gradient(135deg,#ffe48a,#ffc94d);cursor:pointer}
+.plv-perks,.plv-mine{margin:12px 0;padding:14px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.plv-perks h3,.plv-mine h3{margin:0 0 8px;font-size:15px;font-weight:900}
+.plv-perk{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.plv-perk:first-of-type{border-top:0}
+.plv-perk i{flex:none;width:22px;height:22px;border-radius:50%;background:#e4f5ec;color:#17694b;font-style:normal;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}
+.plv-perk span{flex:1;min-width:0}.plv-perk b{display:block;font-size:14px}.plv-perk small{font-size:12px;color:var(--sub)}
+.plv-perk em{font-style:normal;font-weight:900;font-size:12.5px;color:#14213d;background:#ffe48a;border-radius:999px;padding:3px 10px}
+.plv-mine p{margin:0;font-size:13px;color:var(--sub)}.plv-mg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.plv-mg div{background:var(--ivory);border-radius:12px;padding:10px 12px}.plv-mg b{display:block;font-size:20px;font-weight:900}.plv-mg small{font-size:12px;color:var(--sub)}
+.plv .pluscta{margin:0 0 4px}

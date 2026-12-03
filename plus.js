@@ -176,9 +176,34 @@ function passesHtml(){
   return `<div class="plusps">${PASSES.map(p=>`<div class="pp${p.tag==="인기"?" hot":""}"><span class="tg">${p.tag}</span><b>${p.days}일</b><em>${won(p.price)}</em><small>${p.note||"부가세 포함"}</small>${act(p)}</div>`).join("")}</div>
   <p class="sub" style="font-size:12px">기간제 이용권이라 <b>자동으로 갱신되지 않습니다</b>. 끝나기 전에 또 사면 남은 기간 뒤에 이어집니다. 가격은 부가세 포함입니다. <a href="terms.html" target="_blank" rel="noopener">이용약관</a>${ready?"":" 결제는 곧 열립니다."}</p>`;
 }
+
+/* 구독자 화면 위쪽: 안 한 날에도 이득이 보이도록 "이미 열려 있는 것"과 "오늘 준비된 것"을 먼저, 한 것은 있을 때만 */
+function mineStats(){
+  const srs=LSg().get("jp-srs",{}), miss=A().miss(), log=LSg().get("jp-log",{}), ds=i=>new Date(Date.now()-i*864e5).toLocaleDateString("sv-SE");
+  const conq=Object.keys(miss).filter(k=>miss[k]>0&&srs[k]&&(srs[k].b||0)>=3).length;
+  let n=0,c=0,d=0; for(let i=0;i<7;i++){ const e=log[ds(i)]; if(e&&e.n>0){ n+=e.n; c+=e.c||0; d++; } }
+  return {conq,n,acc:n?Math.round(c/n*100):0,d};
+}
+function perkHtml(){
+  const P=[["맞춤 복습","무제한","무료는 하루 1번"],["뉴스 읽기","무제한","무료는 하루 2편"],["합격 코치·맞춤 플랜","사용 중","무료에는 없어요"],["실전 시험지 모드","사용 중","무료에는 없어요"]];
+  return `<div class="plv-perks"><h3>플러스로 열려 있는 것</h3>${P.map(p=>`<div class="plv-perk"><i aria-hidden="true">✓</i><span><b>${p[0]}</b><small>${p[2]}</small></span><em>${p[1]}</em></div>`).join("")}</div>`;
+}
+function mineHtml(){
+  const m=mineStats(), box=[];
+  if(m.conq>0) box.push(`<div><b>${m.conq}개</b><small>정복한 약점 단어</small></div>`);
+  if(m.n>0) box.push(`<div><b>${m.n}문제</b><small>이번 주 푼 문제 · 정답률 ${m.acc}%</small></div>`);
+  if(m.d>0) box.push(`<div><b>${m.d}일</b><small>이번 주 학습한 날</small></div>`);
+  return `<div class="plv-mine"><h3>내가 해낸 것</h3>${box.length?`<div class="plv-mg">${box.join("")}</div>`:`<p>맞춤 복습을 한 번 하면 여기에 쌓여요.</p>`}</div>`;
+}
+function planHeroHtml(){
+  const b=buildPlan();
+  if(b.pool.length<4) return `<div class="plv-plan"><b class="plv-pt">오늘의 맞춤 플랜</b><p>단어를 조금 더 공부하면 플랜이 만들어져요.</p></div>`;
+  const why=b.dd!=null&&b.dd>0?`시험까지 ${b.dd}일 · 새 단어 ${b.fresh}개 페이스로 맞췄어요`:"시험 날짜를 정하면 새 단어 개수를 자동으로 맞춰 줘요";
+  return `<div class="plv-plan"><b class="plv-pt">오늘 플랜이 준비됐어요</b><div class="plv-pn"><div><b>${b.weak}</b><small>약점 단어</small></div><div><b>${b.review}</b><small>다시 볼 단어</small></div><div><b>${b.fresh}</b><small>새 단어</small></div><div><b>${b.min}분</b><small>예상 시간</small></div></div><p>${why}</p><button type="button" class="plv-go" data-pplan="go">오늘의 맞춤 플랜 시작 · ${b.lv} ${b.pool.length}문제</button></div>`;
+}
 function renderTab(){
   const el=document.getElementById("plusView"); if(!el) return;
-  const plus=isPlus()&&!FREE(), rk=weakRank(), why=window.__plusWhy; window.__plusWhy="";
+  const plus=isPlus()&&(!FREE()||devForce()||DEMO()), rk=weakRank(), why=window.__plusWhy; window.__plusWhy="";
   /* 아이콘: Lucide (ISC 라이선스, img/icons/LICENSE-lucide.txt) */
   const BEN=[['<svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2"/><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2"/><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3"/></svg>',"합격 코치","시험 날짜를 정하면, 하루에 몇 개씩 익히면 되는지 계산해 줍니다"],['<svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>',"영역별 분석","모의시험에서 어디가 약한지 알려 주고, 약한 영역만 집중 연습합니다"],['<svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"/></svg>',"직전 총정리","자주 틀린 단어만 모아 20문제로 마지막 점검을 합니다"],['<svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16c5 0 7-8 12-8a4 4 0 0 1 0 8c-5 0-7-8-12-8a4 4 0 1 0 0 8"/></svg>',"맞춤 복습 무제한","내 약점 단어만 골라 연습하고, 급수별·품사별 약점도 봅니다"],['<svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="m9 15 2 2 4-4"/></svg>','오늘의 맞춤 플랜','약점·복습·새 단어를 시험까지 남은 날에 맞춰 10분 분량으로 짜 줍니다'],['<svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg>','주간 학습 리포트','이번 주 정답률 변화와 약점 TOP, 다음 주 목표를 알려 줍니다'],['<svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>','실전 시험지 모드','실제 시험 시간표대로, 표지·교시·제한 시간·종이 넘기기까지 모의시험을 시험지로 풉니다']];
   /* 혜택이 많아져서: 위에는 대표 3가지를 방울로, 아래에는 모든 기능을 묶음별 목록으로 */
@@ -199,8 +224,10 @@ function renderTab(){
   const cta=`<div class="pluscta"><button class="pill on plusgo" data-plus="weak">${plus?"맞춤 복습 시작 · 약한 단어 10문제":free?"오늘 무료 체험은 끝났습니다":"맞춤 복습 무료 체험 (하루 1번)"}</button>${rk.length<4?`<small>틀린 단어가 4개 이상 쌓이면 시작할 수 있습니다</small>`:""}</div>`;
   const note=(why==="news"?`<p class="sub plusnote">무료는 뉴스를 <b>하루 2편</b>까지 읽을 수 있어요. 플러스를 시작하면 뉴스를 무제한으로 읽을 수 있어요.</p>`:"")+(why==="paper"?`<p class="sub plusnote">모의시험 <b>시험지 모드</b>는 플러스 기능입니다. 플러스를 시작하면 실제 시험처럼 교시별 시간표와 종이 넘기기로 풀 수 있습니다. 연습 모드는 계속 무료입니다.</p>`:"")+(why==="weak"?`<p class="sub plusnote">오늘의 무료 체험(1번)을 썼습니다. 내일 다시 체험하거나, 플러스로 무제한으로 쓸 수 있습니다.</p>`:"");
   if(plus){
-   el.innerHTML=`<div class="plustab"><div class="plushero on"><span class="plusbadge">PLUS</span><h2>술술 플러스</h2><p>이용 중입니다 · ${ymd(until())}까지 (${daysLeft()}일 남음)</p></div>
-   ${note}${cta}${planHtml()+weeklyHtml()+fold(coachHtml())+fold(statsHtml()||`<div class="panel plusp"><div class="sub">아직 분석할 오답이 없습니다. 퀴즈를 풀면 여기에 약점이 쌓입니다.</div></div>`)}
+   el.innerHTML=`<div class="plustab plv"><div class="plv-hero"><i class="plx-s s1">✦</i><i class="plx-s s2">✦</i><i class="plx-s s3">✦</i>
+    <span class="plx-crown"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.500 4L12 4l4.500 8L21 8l-2 11H5z" fill="#ffd54a" stroke="#fff3b8" stroke-width="1.200" stroke-linejoin="round"/></svg>PLUS</span>
+    <h2>플러스로 공부하는 중이에요</h2><p>${ymd(until())}까지 · ${daysLeft()}일 남음</p></div>
+   ${planHeroHtml()}${note}<div class="pluscta">${cta.replace(/<div class="pluscta">|<\/div>$/g,"")}</div>${perkHtml()}${mineHtml()}${weeklyHtml()+fold(coachHtml())+fold(statsHtml()||`<div class="panel plusp"><div class="sub">아직 분석할 오답이 없습니다. 퀴즈를 풀면 여기에 약점이 쌓입니다.</div></div>`)}
    <h3 class="plusst">이용권 연장</h3>${passesHtml()}</div>`;
    return;
   }
