@@ -486,7 +486,7 @@ function render(){
   v.innerHTML=`<div class="grwrap"><h2 style="margin:6px 0 4px">문법</h2><p class="sub" style="margin:0 0 10px">한국어와 다른 점을 중심으로 설명합니다. 누르면 펼쳐져요.</p>
    <div class="grlv">${["전체","N5","N4","N3","N2","N1","저장함"].map(l=>{ const sv=l==="저장함", n=sv?1:l==="전체"?G.length:G.filter(g=>g.lv===l).length; return `<button class="pill ${lv===l?"on":""}" data-grlv="${l}" ${n?"":"disabled"}>${sv?"저장함"+(savedN()?" "+savedN():""):l}${n?"":" · 준비 중"}</button>`; }).join("")}</div>
    <input type="search" id="grq" class="grq" placeholder="문법·뜻으로 검색" value="${E(q)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" inputmode="search">
-   ${list.length&&G.length>=8?`<button type="button" class="cta grqbtn" data-grquiz>${lv==="저장함"&&!q.trim()?"저장한 문법":"이 목록으로"} 퀴즈 풀기 ▶</button>`:""}<div class="grlist">${listHtml(list)}</div>
+   <div class="grlist">${listHtml(list)}</div>
    <p class="sub grfoot">급수 분류는 교재마다 조금 달라서 참고용입니다. 내용은 계속 다듬는 중이에요.</p></div>`;
 }
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-grlv]"); if(!b||!$("grammarView").contains(b)||b.disabled) return; lv=b.dataset.grlv; render(); });
@@ -564,8 +564,8 @@ function gqEnd(d){
    <div class="gqsc">${GQ.score} / ${n}</div><p class="sub">${w.length?"틀린 문법은 아래에서 다시 볼 수 있어요.":"모두 맞혔어요!"}</p>
    ${w.length?`<div class="gqwl">${w.map(x=>`<div class="gqwi"><b>${R(x.q.g.t)}</b><span>${E(x.q.g.m)}</span></div>`).join("")}</div>`:""}
    <div class="gqact">${w.length?`<button class="cta" data-gqagain>틀린 것만 다시 풀기</button><button class="cta sec" data-gqsave>틀린 문법 저장함에 담기</button>`:`<button class="cta" data-gqagain>한 번 더 풀기</button>`}<button class="cta sec" data-gqx>닫기</button></div></div>`; }
-document.addEventListener("click",e=>{ const b=e.target.closest("[data-grquiz]"); if(!b) return; const list=filt(); if(!list.length) return; gqStart(list); });
-window.GRAMMAR_UI={render,count:()=>G.length,all:()=>G,savedCount:savedN};
+function quizFor(lvl,savedOnly){ let l=G; if(savedOnly){ const sv=saved(); l=G.filter(g=>sv.has(gkey(g))); } else if(lvl&&lvl!=="전체") l=G.filter(g=>g.lv===lvl); if(!l.length){ try{ A().toast(savedOnly?"저장한 문법이 아직 없어요 (문법 탭에서 별을 눌러 담아요)":"이 급수에는 아직 문법이 없어요"); }catch(x){} return; } gqStart(l); }
+window.GRAMMAR_UI={quiz:quizFor,render,count:()=>G.length,all:()=>G,savedCount:savedN};
 
 const ST=document.createElement("style");
 ST.textContent=`.grlv{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.grlv .pill:disabled{opacity:.45}

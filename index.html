@@ -1939,6 +1939,7 @@ function quizSetup(){
     ${window.PLUS?PLUS.tileHtml():""}
     ${quizTile("start",'data-mode="reading"',"c3","abc","읽기 고르기","후리가나 없는 한자의 읽기")}
     ${canSay()?quizTile("start",'data-mode="hear"',"c2","ear","듣고 고르기","소리만 듣고 뜻 맞히기"):""}
+    ${window.GRAMMAR_UI?quizTile("gquiz","","c3","grammar","문법 퀴즈",qscope==="저장함"?"저장한 문법으로 풀기":"문법 뜻 · 예문 속 문법 찾기"):""}
     ${quizTile("start",'data-mode="order"',"c4","order","문장 순서",`조각을 맞춰 문장 만들기 · ${no+sentPool().length}문제`)}
    </div>
    <details class="qset"><summary>${ic("gear")}문제 수</summary>
@@ -2998,6 +2999,7 @@ $("quizView").addEventListener("click",e=>{
   if(a==="jplay"){ const it=Q&&Q.items&&Q.items[b.dataset.idx!=null?+b.dataset.idx:Q.i]; if(it&&(it.dlg||it.optLines)) jSpeakDlg([...(it.dlg||[]),...(it.optLines||[])],it.dmeta); else if(it&&it.listen) jSpeak(it.listen); return; }
   if(a==="jretry"){ Q={mode:"jlpt",lv:Q.lv,sec:Q.sec,items:Q.wrong.slice(),i:0,score:0,sel:null,done:false,by:{},wrong:[]}; document.body.classList.remove("inr"); renderJ(); return; }
   if(a==="start") startQuiz(b.dataset.mode,null,+$("qn").value);
+  else if(a==="gquiz") GRAMMAR_UI.quiz(jlvQ(),qscope==="저장함");
   else if(a==="qscope"){ qscope=b.dataset.s||""; quizSetup(); }
   else if(a==="qpos"){ qpos=b.dataset.p||""; quizSetup(); }
   else if(a==="flip"){ Q.flip=true; renderQ(); }
@@ -3826,7 +3828,7 @@ renderLevels(); renderGrid(); setView("home");
 <script src="community.js?v=29"></script>
 <script src="review.js?v=12"></script>
 <script src="grammar-n3pdf.js?v=1"></script>
-<script src="grammar.js?v=16"></script>
+<script src="grammar.js?v=17"></script>
 <script src="settings.js?v=10"></script>
 <script>document.addEventListener("scroll",e=>{const t=e.target; if(!t||!t.classList||!t.classList.contains("ntop")) return; const c=t.children, w=c[0]?c[0].offsetWidth+10:1, k=Math.round(t.scrollLeft/w), d=t.nextElementSibling; if(d&&d.classList.contains("ndots")) [...d.children].forEach((x,j)=>x.classList.toggle("on",j===k));},true);</script>
 <script src="plus.js?v=47"></script>
