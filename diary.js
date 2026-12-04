@@ -155,9 +155,14 @@ function evBanner(){
   const nx=nextEv(); if(nx&&nx.n<=7){ return `<div class="dev"><span class="dst art">${PACKS[nx.e.id].st[0]}</span><div><b>${nx.e.name} 한정 다이어리</b><small>${mdText(nx.e.from)}부터 공부하면 받을 수 있어요 · D-${nx.n}</small></div></div>`; }
   return "";
 }
+/* 한정 카드 표현의 한국어 발음, 그리고 설명 속 일본어(あけおめ 등)의 발음 */
+const EVRD={"メリークリスマス！":"메리- 쿠리스마스","クリスマスイブ":"쿠리스마스 이부","クリスマスケーキ":"쿠리스마스 케-키","サンタさん":"산타상","プレゼント":"푸레젠토","ケンタッキー":"켄탓키-","雪[ゆき]":"유키","楽[たの]しいクリスマスを！":"타노시- 쿠리스마스오",
+ "良[よ]いお年[とし]を":"요이 오토시오","年越[としこ]しそば":"토시코시 소바","除夜[じょや]の鐘[かね]":"조야노 카네","明[あ]けましておめでとうございます":"아케마시테 오메데토- 고자이마스","お年玉[としだま]":"오토시다마","初詣[はつもうで]":"하쓰모-데","おせち料理[りょうり]":"오세치 료-리","年賀状[ねんがじょう]":"넨가조-"};
+const EVNOTE=[["サンタクロース","산타쿠로-스"],["ホワイトクリスマス","호와이토 쿠리스마스"],["あけおめ","아케오메"],["クリスマスプレゼント","쿠리스마스 푸레젠토"],["ケンタッキー","켄탓키-"]];
+const noteKr=t=>{ let o=t; EVNOTE.forEach(([k,r])=>{ if(o.includes(k+"(")) return; o=o.split(k).join(k+"("+r+")"); }); return o; };
 function evMemo(){
-  const e=activeEv(); if(!e) return ""; const it=e.items[(pvId()?Math.floor(Date.now()/864e5):winDay(e,new Date()))%e.items.length], R=A().R, Es=A().E||E;
-  return `<section class="h2cul"><div class="cnote"><i class="ctape" aria-hidden="true"></i><div class="chead"><span class="ctag">✎ ${e.tag}</span><span class="cno">${e.name} 한정</span></div><h3 class="ctit">${R(it[0])}</h3><p class="cbody"><b>${Es(it[1])}</b><br>${Es(it[2])}</p></div></section>`;
+  const e=activeEv(); if(!e) return ""; const it=e.items[(pvId()?Math.floor(Date.now()/864e5):winDay(e,new Date()))%e.items.length], R=A().R, Es=A().E||E, rd=EVRD[it[0]]||"";
+  return `<section class="h2cul"><div class="cnote"><i class="ctape" aria-hidden="true"></i><div class="chead"><span class="ctag">✎ ${e.tag}</span><span class="cno">${e.name} 한정</span></div><h3 class="ctit">${R(it[0])}</h3>${rd?`<p class="crd">읽기 · ${Es(rd)}</p>`:""}<p class="cbody"><b>${Es(it[1])}</b><br>${Es(noteKr(it[2]))}</p></div></section>`;
 }
 window.DIAEV={memo:evMemo,active:()=>!!activeEv()};
 /* ---------- 홈 카드: 이번 주 ---------- */

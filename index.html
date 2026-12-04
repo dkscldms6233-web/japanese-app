@@ -1037,7 +1037,7 @@ try{var m=JSON.parse(localStorage.getItem("jp-theme")||'"auto"'),d=m==="dark"||(
 <script src="bgm.js?v=41"></script>
 <script src="gametheme.js?v=44"></script>
 <script src="quotes.js?v=3"></script>
-<script src="funny.js?v=6"></script>
+<script src="funny.js?v=7"></script>
 <script src="jlpt-ctx.js?v=4"></script>
 <script src="jlpt-ctx2.js?v=4"></script>
 <script src="jlpt-more.js?v=5"></script>
@@ -1057,7 +1057,7 @@ try{var m=JSON.parse(localStorage.getItem("jp-theme")||'"auto"'),d=m==="dark"||(
 <script>window.ARTICLES=(window.DAILY_ARTICLES||[]).concat(window.ARTICLES||[]);</script>
 <link rel="stylesheet" href="design-v2.css?v=112">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="polish.css?v=227">
+<link rel="stylesheet" href="polish.css?v=228">
 <script src="mascot-flat.js?v=2"></script>
 <script src="cheer.js?v=8"></script>
 <script src="tour.js?v=5"></script>
@@ -3433,7 +3433,12 @@ function quotePick(off){
 const modn=(a,n)=>((a%n)+n)%n, dayNo=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5);
 function funnyOn(off){ return (window.FUNNY||[]).length>0 && modn(dayNo()+off,2)===0; }
 function funnyPick(off){ const F=window.FUNNY||[]; if(!F.length) return null; let pool=F; const my=myLv(); if(my.length){ const f=F.filter(x=>my.includes(x.lv)); if(f.length>=3) pool=f; } return pool[modn(Math.floor((dayNo()+off)/2),pool.length)]; }
-function cultureHtml(){ const C=window.CULTURE||[]; if(!C.length) return ""; const i=modn(dayNo(),C.length), c=C[i]; return `<section class="h2cul"><div class="cnote"><i class="ctape" aria-hidden="true"></i><div class="chead"><span class="ctag">✎ 일본 문화 한 줄</span><span class="cno">No.${i+1}</span></div><h3 class="ctit">${R(c.t)}</h3><p class="cbody">${R(c.body)}</p></div></section>`; }
+/* 일본어 뒤에 한국어 발음 붙이기: 「いただきます」 → 「いただきます」(이타다키마스). 뒤에 이미 (뜻)이 있으면 (발음 · 뜻)으로 합쳐요 */
+function krAdd(t){ const K=window.KREAD||{}, keys=Object.keys(K).sort((a,b)=>b.length-a.length); if(!keys.length) return t;
+  const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  let o=String(t).replace(new RegExp("「("+keys.map(esc).join("|")+")」(\\()?","g"),(m,k,p)=>"「"+k+"」"+(p?"("+K[k]+" · ":"("+K[k]+")"));
+  const P=window.KREAD_PLAIN||{}; Object.keys(P).forEach(k=>{ o=o.split(k).join(P[k]); }); return o; }
+function cultureHtml(){ const C=window.CULTURE||[]; if(!C.length) return ""; const i=modn(dayNo(),C.length), c=C[i]; return `<section class="h2cul"><div class="cnote"><i class="ctape" aria-hidden="true"></i><div class="chead"><span class="ctag">✎ 일본 문화 한 줄</span><span class="cno">No.${i+1}</span></div><h3 class="ctit">${R(krAdd(c.t))}</h3><p class="cbody">${R(krAdd(c.body))}</p></div></section>`; }
 /* 홈의 메모지 카드: 하루는 한 문장, 하루는 일본 문화 한 줄이 번갈아 나와요 */
 const cultureDay=()=>(window.CULTURE||[]).length>0&&modn(dayNo(),2)===1;
 const sentMemo=sent=>`<section class="h2cul"><button type="button" class="cnote cbtn" data-go="today"><i class="ctape" aria-hidden="true"></i><div class="chead"><span class="ctag">✎ ${E(sent.lab)}</span><span class="cno">눌러서 자세히 ›</span></div><h3 class="ctit">${R(sent.ja)}</h3><p class="cbody">${E(sent.ko)}</p></button></section>`;
@@ -3826,7 +3831,7 @@ renderLevels(); renderGrid(); setView("home");
 <script src="billing.js?v=9"></script>
 <script src="path.js?v=143"></script>
 <script src="next.js?v=13"></script>
-<script src="diary.js?v=22"></script>
+<script src="diary.js?v=23"></script>
 <script src="community.js?v=29"></script>
 <script src="review.js?v=12"></script>
 <script src="grammar-n3pdf.js?v=1"></script>

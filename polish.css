@@ -1672,3 +1672,5 @@ em.devb,.devb{font-style:normal;display:inline-block;font-size:10.5px;font-weigh
 .h2dia[data-cover=xmas] .dst.none,#diaDlg .dcal[data-cover=xmas] .dst.none,.h2dia[data-cover=newyear] .dst.none,#diaDlg .dcal[data-cover=newyear] .dst.none{background:rgba(255,255,255,.8)!important;color:#7a7a85}
 .dev{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:9px 12px;border-radius:14px;background:var(--card);border:1.5px solid #ffd978}
 .dev .dst{flex:none;width:34px;height:34px}.dev b{display:block;font-size:13.5px;font-weight:900}.dev small{display:block;font-size:12px;color:var(--sub);line-height:1.45}
+
+.h2cul .crd{margin:2px 0 6px;font-size:13px;font-weight:800;color:var(--accent-text)}
