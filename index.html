@@ -3803,15 +3803,19 @@ $("profDlg").addEventListener("click",e=>{
   if(b.dataset.pa==="shop"){ $("profDlg").close(); if(window.PATH) PATH.openShop(); return; }
   if(b.dataset.pa==="chk"){ (async()=>{ const out=$("chkOut"), u=cloud.ok&&cloud.auth.currentUser, p=curProfile(); if(!u||!p.cloud){ out.textContent="로그인 상태에서만 확인할 수 있어요."; return; }
     out.textContent="확인 중…";
-    try{ const cnt=s=>{ try{ return JSON.parse(s||"[]").length; }catch(e){ return 0; } };
-      const loc=cnt(localStorage.getItem("jp-star@"+p.id)), locMiss=Object.keys(JSON.parse(localStorage.getItem("jp-miss@"+p.id)||"{}")).length;
-      const s=await cloud.db.collection("users").doc(u.uid).get(); const d=s.exists?(s.data().data||{}):{}; const cl=cnt(d["jp-star"]);
+    try{ const arr=s=>{ try{ const a=JSON.parse(s||"[]"); return Array.isArray(a)?a:[]; }catch(e){ return []; } };
+      const loc=arr(localStorage.getItem("jp-star@"+p.id));
+      const s=await cloud.db.collection("users").doc(u.uid).get(); const d=s.exists?(s.data().data||{}):{}; const cl=arr(d["jp-star"]);
+      const only=cl.filter(x=>!loc.includes(x)).length;
       const t=s.exists&&s.data().updatedAt?new Date(s.data().updatedAt).toLocaleString("ko-KR"):"기록 없음";
-      out.innerHTML=`이 기기: 저장한 단어 <b>${loc}</b>개<br>클라우드: 저장한 단어 <b>${cl}</b>개 (마지막 저장 ${E(t)})`+(cl>loc?`<br><button class="pill on" data-pa="restore" style="margin-top:6px">클라우드 기록으로 되돌리기</button>`:"");
+      out.innerHTML=`이 기기: 저장한 단어 <b>${loc.length}</b>개<br>클라우드: 저장한 단어 <b>${cl.length}</b>개 (마지막 저장 ${E(t)})`+(only?`<br>클라우드에만 있는 단어 ${only}개<br><button class="pill on" data-pa="restore" style="margin-top:6px">클라우드 기록 합치기 (지우지 않고 더해요)</button>`:"");
     }catch(e){ out.textContent="확인하지 못했어요. 인터넷을 확인해 주세요."; } })(); return; }
   if(b.dataset.pa==="restore"){ (async()=>{ const u=cloud.ok&&cloud.auth.currentUser, p=curProfile(); if(!u||!p.cloud) return;
-    if(!confirm("이 기기의 기록을 클라우드에 저장된 기록으로 바꿉니다. 계속할까요?")) return;
-    try{ clearTimeout(cloudT); await cloudPull(u.uid,p.id,true); location.reload(); }catch(e){ toast("되돌리지 못했어요"); } })(); return; }
+    if(!confirm("클라우드에만 있는 저장 단어를 이 기기 기록에 더합니다. 이 기기의 기록은 지워지지 않아요. 계속할까요?")) return;
+    try{ clearTimeout(cloudT); const s=await cloud.db.collection("users").doc(u.uid).get(); const d=s.exists?(s.data().data||{}):{};
+      const arr=v=>{ try{ const a=JSON.parse(v||"[]"); return Array.isArray(a)?a:[]; }catch(e){ return []; } };
+      ["jp-star","jp-gstar"].forEach(k=>{ const m=[...new Set([...arr(localStorage.getItem(k+"@"+p.id)),...arr(d[k])])]; if(m.length) localStorage.setItem(k+"@"+p.id,JSON.stringify(m)); });
+      cloudPush(); setTimeout(()=>location.reload(),1500); }catch(e){ toast("합치지 못했어요"); } })(); return; }
   if(b.dataset.pa==="logout"){ (async()=>{ try{ clearTimeout(cloudT); cloudPush(); await new Promise(r=>setTimeout(r,600)); await cloud.auth.signOut(); }catch(e){} RAW.set("jp-auth-done",0); switchTo(profiles.find(x=>!x.cloud).id); })(); return; }
   if(b.dataset.pa==="delacct"){ (async()=>{
     if(!confirm("계정을 삭제하면 클라우드에 저장된 학습 기록과 친구·리그 정보가 모두 사라지고 되돌릴 수 없습니다.\n정말 삭제하시겠습니까?")) return;
