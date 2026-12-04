@@ -1020,7 +1020,7 @@ try{var m=JSON.parse(localStorage.getItem("jp-theme")||'"auto"'),d=m==="dark"||(
 <script src="words-mynotes.js?v=7"></script>
 <script src="words-keigo.js?v=5"></script>
 <script src="words-freq.js?v=2"></script>
-<script src="words-body.js?v=2"></script>
+<script src="words-body.js?v=3"></script>
 <script src="daily.js?v=7"></script>
 <script src="jlpt-bank.js?v=3"></script>
 <script src="jlpt-bank2.js?v=3"></script>
@@ -1439,7 +1439,7 @@ const TIER_W={1:3,2:1.5,3:.5};
 /* 가중치 섞기: 핵심 단어가 앞쪽에 올 확률이 높아요 (Efraimidis–Spirakis) */
 function wshuffle(a,wf){ return a.map(x=>({x,k:Math.pow(Math.random(),1/((wf?wf(x):(x&&x.tier?TIER_W[x.tier]:1.5))||1.5))})).sort((p,q)=>q.k-p.k).map(o=>o.x); }
 /* 몸·털·가구·집 안 물건 단어(words-body.js): 번호(key)가 밀리지 않게 맨 뒤에 덧붙여요. 이미 있는 단어는 건너뜁니다 */
-(()=>{ const PC={n:"名詞",s:"名詞・する",1:"一段動詞",5:"五段動詞",i:"い形容詞",na:"な形容詞",adv:"副詞",k:"不規則動詞"};
+(()=>{ const PC={n:"名詞",s:"名詞・する",1:"一段動詞",5:"五段動詞",i:"い形容詞",na:"な形容詞",adv:"副詞",k:"不規則動詞",e:"表現"};
   const have=new Set(WORDS.map(w=>plain(w.f))); let lv="N5";
   String(window.WORDS_BODY||"").split("\n").forEach(line=>{ line=line.trim(); if(!line) return;
     if(line[0]==="#"){ lv=line.slice(1).trim(); return; }
