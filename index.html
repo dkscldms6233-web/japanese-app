@@ -2600,9 +2600,13 @@ const jRate=(lv,news)=>news?1:({N5:.85,N4:.9,N3:.95}[lv]||1);
 const jAudioKey=(who,text,rate)=>{ let h=5381; const s=who+"|"+text+"|"+rate; for(let i=0;i<s.length;i++) h=((h*33)^s.charCodeAt(i))>>>0; return h.toString(36); };
 function jAudioList(lines,meta){ const A=window.LISTEN_AUDIO||{}; if(!meta) return null; const rate=jRate(meta.lv,meta.news);
   const ks=lines.map(([w,t])=>jAudioKey(w,plain(t),rate)); return ks.every(k=>A[k])?ks.map(k=>"audio/listen/"+k+".m4a"):null; }
+let jEl=null;
 function jPlayFiles(urls,done){ const tok=jTok; let i=0;
-  const next=()=>{ if(tok!==jTok) return; if(i>=urls.length){ if(done) done(); return; } const a=new Audio(urls[i++]); a.playbackRate=lSpd(); jAud=a;
-    a.onended=()=>{ if(tok===jTok) setTimeout(next,450); }; a.onerror=()=>{ if(tok===jTok) setTimeout(next,0); }; a.play().catch(()=>{}); };
+  /* 폰은 사용자가 누른 뒤가 아니면 새 소리 재생을 막기도 해요. 같은 재생기 하나를 계속 써서 두 번째 줄부터 끊기지 않게 해요 */
+  if(!jEl) jEl=new Audio(); const a=jEl;
+  const next=()=>{ if(tok!==jTok) return; if(i>=urls.length){ if(done) done(); return; }
+    a.onended=()=>{ if(tok===jTok) setTimeout(next,450); }; a.onerror=()=>{ if(tok===jTok) setTimeout(next,0); };
+    a.src=urls[i++]; a.playbackRate=lSpd(); jAud=a; const pr=a.play(); if(pr&&pr.catch) pr.catch(()=>{}); };
   next(); }
 function jSpeak(s){
   if(!window.speechSynthesis) return;
