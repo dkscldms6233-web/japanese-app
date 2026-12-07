@@ -113,7 +113,7 @@ function monthCount(y,m,L){ let n=0; const last=new Date(y,m+1,0).getDate(); for
  * 기간(월-일) 안에 공부하면 한정 표지와 스티커 팩을 받아요(own에 저장). 기간이 지나면 못 받지만, 받은 건 계속 써요.
  * 기간 중 홈의 '일본 문화 한 줄' 자리에는 그날의 일본어 표현 카드가 나와요. */
 const EVENTS=[
- {id:"xmas",name:"크리스마스",from:"12-18",to:"12-25",tag:"크리스마스 일본어",items:[
+ {id:"xmas",name:"크리스마스",from:"12-18",to:"12-25",pre:1,tag:"크리스마스 일본어",items:[
   ["メリークリスマス！","메리 크리스마스!","크리스마스 인사예요. 영어 Merry Christmas를 일본어 발음으로 그대로 써요."],
   ["クリスマスイブ","크리스마스 이브","일본에서는 12월 24일 저녁(이브)을 25일보다 더 크게 챙기는 사람이 많아요."],
   ["クリスマスケーキ","크리스마스 케이크","일본의 크리스마스 케이크는 딸기 생크림 케이크가 대표적이에요."],
@@ -148,12 +148,16 @@ function claimEv(){
     if(!any) return false; const D=deco(); if(D.own.includes(e.id)) return false;
     D.own.push(e.id); saveDeco(D); try{ A().toast(e.name+" 한정 표지와 스티커를 받았어요! 꾸미기에서 바꿔 보세요"); }catch(x){} return true;
   }catch(x){ return false; } }
+/* JLPT 합격 결과 발표일: 공식 공지가 나오면 date에 "YYYY-MM-DD"를 적어 주세요(비워 두면 안 보여요). 7일 전부터 발표 당일까지 홈에 한 줄 나와요. */
+const JLPT_RESULTS=[{exam:"2026-12-06",date:""}];
+const resultBanner=()=>{ const t=new Date(); t.setHours(12,0,0,0); for(const r of JLPT_RESULTS){ if(!r.date) continue; const [y,m,d]=r.date.split("-").map(Number); const n=Math.round((new Date(y,m-1,d,12)-t)/864e5); if(n<0||n>7) continue;
+  return `<div class="dev"><span class="dst art">\u{1F4E3}</span><div><b>JLPT 결과 발표 ${n?"D-"+n:"오늘"}</b><small>${m}월 ${d}일 · ${n?"시험 보느라 수고했어요. 결과 확인할 때 같이 응원할게요":"결과는 공식 사이트에서 확인해요. 어떤 결과든 여기까지 온 게 대단해요"}</small></div></div>`; } return ""; };
 function evBanner(){
-  const now=new Date(), e=activeEv(now), D=deco();
+  const now=new Date(), e=activeEv(now), D=deco(), rb=resultBanner();
   if(e){ const got=D.own.includes(e.id);
-    return `<div class="dev"><span class="dst art">${PACKS[e.id].st[0]}</span><div><b>${e.name} 한정 다이어리</b><small>${got?"한정 표지·스티커를 받았어요 · 꾸미기에서 바꿔 보세요":"오늘 공부하면 한정 표지와 스티커를 받아요 · "+mdText(e.to)+"까지"}</small></div></div>`; }
-  const nx=nextEv(); if(nx&&nx.n<=7){ return `<div class="dev"><span class="dst art">${PACKS[nx.e.id].st[0]}</span><div><b>${nx.e.name} 한정 다이어리</b><small>${mdText(nx.e.from)}부터 공부하면 받을 수 있어요 · D-${nx.n}</small></div></div>`; }
-  return "";
+    return rb+`<div class="dev"><span class="dst art">${PACKS[e.id].st[0]}</span><div><b>${e.name} 한정 다이어리</b><small>${got?"한정 표지·스티커를 받았어요 · 꾸미기에서 바꿔 보세요":"오늘 공부하면 한정 표지와 스티커를 받아요 · "+mdText(e.to)+"까지"}</small></div></div>`; }
+  const nx=nextEv(); if(nx&&nx.n<=(nx.e.pre||7)){ return rb+`<div class="dev"><span class="dst art">${PACKS[nx.e.id].st[0]}</span><div><b>${nx.e.name} 한정 다이어리</b><small>${mdText(nx.e.from)}부터 공부하면 받을 수 있어요 · D-${nx.n}</small></div></div>`; }
+  return rb;
 }
 /* 한정 카드 표현의 한국어 발음, 그리고 설명 속 일본어(あけおめ 등)의 발음 */
 const EVRD={"メリークリスマス！":"메리- 쿠리스마스","クリスマスイブ":"쿠리스마스 이부","クリスマスケーキ":"쿠리스마스 케-키","サンタさん":"산타상","プレゼント":"푸레젠토","ケンタッキー":"켄탓키-","雪[ゆき]":"유키","楽[たの]しいクリスマスを！":"타노시- 쿠리스마스오",
