@@ -1536,7 +1536,7 @@ function inScope(w){
   if(level==="저장함"){ if(!stars.has(w.key)) return false; }
   else if(level==="오답 노트"){ if(!(w.key in wrong)) return false; }
   else if(level==="내 단어"){ if(w.key[0]!=="c") return false; }
-  else if(posf!=="경어" && !(view==="quiz"&&qpos==="k") && lvSel.size && !lvSel.has(w.lv) && !lvSel.has(w.lv2)) return false;   /* 경어는 급수로 나누지 않고 한꺼번에 보여 줍니다 */
+  else if(posf!=="경어" && !(view==="quiz"&&qpos==="k") && !(view==="list"&&$("q")&&$("q").value.trim()) && lvSel.size && !lvSel.has(w.lv) && !lvSel.has(w.lv2)) return false;   /* 단어장에서 검색할 때는 급수와 상관없이 전체에서 찾아요 */   /* 경어는 급수로 나누지 않고 한꺼번에 보여 줍니다 */
   if(posf){ if(posf==="경어"){ if(!w.kg||(kgSel&&w.kg!==kgSel)) return false; } else if(w.pos!==posf) return false; }   /* 경어는 품사 필터에서 고릅니다 (존경어·겸양어·정중어) */
   return view!=="quiz"||posGroupOk(w);
 }
