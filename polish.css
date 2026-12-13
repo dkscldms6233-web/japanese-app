@@ -1686,3 +1686,15 @@ em.devb,.devb{font-style:normal;display:inline-block;font-size:10.5px;font-weigh
 .h2next .nxseg button.on{background:var(--onacc);color:var(--accent);opacity:1;box-shadow:0 1px 4px rgba(0,0,0,.18)}
 .h2next .nxseg button.on small{opacity:.9;font-weight:700}
 #onb .mode .lvtag{float:left;margin:2px 10px 0 0;padding:2px 8px;border-radius:8px;background:var(--lc);color:#fff;font-size:12px;font-weight:800}
+
+/* 합친 카드: 상단 급수 알약 · 오늘 목표 진행 막대 */
+.h2next .nxhd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.h2next .nxlvp{display:inline-flex;align-items:center;gap:2px;border:0;border-radius:999px;padding:4px 8px 4px 11px;background:rgba(255,255,255,.18);color:var(--onacc);font:inherit;font-size:12px;font-weight:800}
+.h2next .nxlvp svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.h2next .nxlvp[aria-expanded=true] svg{transform:rotate(180deg)}
+.h2next .nxcard .nxseg{margin:10px 0 4px}
+.h2next .nxgl{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.h2next .nxgb{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}
+.h2next .nxgb i{display:block;height:100%;border-radius:3px;background:var(--onacc)}
+.h2next .nxgt{font-size:12px;font-weight:700;opacity:.9;white-space:nowrap}
+.h2hero .h2qh{font-size:12px;font-weight:800;color:var(--sub);margin:0 0 8px}

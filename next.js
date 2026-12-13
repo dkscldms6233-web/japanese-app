@@ -44,7 +44,7 @@ function run(t){
   }catch(e){ try{ A().setView("quiz"); }catch(x){} }
   window.scrollTo(0,0);
 }
-function homeHtml(){
+function homeHtml(lvp){
   const S=slots(), nx=get_(), dn=S.filter(x=>x.done).length, all=dn===3;
   const steps=kanaPhase()?(()=>{ const h=kcount("h"),k=kcount("k"); const st=[["히라가나",h,15],["가타카나",k,15],["단어",0,1],["퀴즈",0,1]]; const cur=h<15?0:k<15?1:2;
     return `<div class="nxr" aria-label="공부 순서">${st.map((x,i)=>`<span class="${i<cur||(i<2&&x[1]>=x[2])?"dn":i===cur?"now":""}"><i>${i<cur?"✓":i+1}</i>${x[0]}</span>`).join("")}</div>`; })():"";
@@ -60,9 +60,11 @@ function homeHtml(){
     ck=`<section class="nxcheer msg" aria-label="응원 메시지"><div class="nxmh"><img class="nxav" src="icon-192.png?v=9" alt="" width="40" height="40"><div class="nxwho"><b>술술 일본어</b><small>${di.d===-1?"시험 끝!":`시험 ${di.d===0?"D-DAY":"D-"+di.d} · 응원 도착!`}</small></div><span class="nxtm">${tm}</span><button type="button" data-ckx aria-label="오늘은 닫기">×</button></div><div class="nxtyp" aria-hidden="true"><i></i><i></i><i></i></div><div class="nxbub"><p>${E(msg)}</p></div></section>`; } }catch(e){}
   return `${ck}<section class="h2next${all?" all":""}">
    <div class="nxsay"><img src="img/coach.png?v=5" alt="" width="30" height="30"><span>${E(say)}</span></div>
-   <div class="nxcard"><small>${all?"코스 완료":"다음 한 걸음"}</small><h3>${E(all?"정말 잘했어요!":nx.title)}</h3><p>${E(all?"더 하고 싶으면 이어서 해요":nx.sub)}</p>
-    ${(()=>{ const my=(A().prefs().myLevels||[]), LB={N5:"입문",N4:"초급",N3:"중급",N2:"중상급",N1:"상급"};
-      return `<div class="nxseg" role="group" aria-label="공부할 급수">${["N5","N4","N3","N2","N1"].map(l=>`<button type="button" data-lvone="${l}" class="${my.includes(l)?"on":""}" aria-pressed="${my.includes(l)}"><b>${l}</b><small>${LB[l]}</small></button>`).join("")}</div>`; })()}
+   <div class="nxcard"><div class="nxhd"><small>${all?"코스 완료":"다음 한 걸음"}</small>${(()=>{ const my=(A().prefs().myLevels||[]), LB={N5:"입문",N4:"초급",N3:"중급",N2:"중상급",N1:"상급"}; const t=my.length===1?my[0]+" · "+LB[my[0]]:my.length?[...my].sort().reverse().join("·"):"전체 급수"; return `<button type="button" class="nxlvp" data-lvpop aria-expanded="${!!lvp}" aria-label="급수 바꾸기">${t}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>`; })()}</div>
+    ${lvp?(()=>{ const my=(A().prefs().myLevels||[]), LB={N5:"입문",N4:"초급",N3:"중급",N2:"중상급",N1:"상급"};
+      return `<div class="nxseg" role="group" aria-label="공부할 급수">${["N5","N4","N3","N2","N1"].map(l=>`<button type="button" data-lvone="${l}" class="${my.includes(l)?"on":""}" aria-pressed="${my.includes(l)}"><b>${l}</b><small>${LB[l]}</small></button>`).join("")}</div>`; })():""}
+    <h3>${E(all?"정말 잘했어요!":nx.title)}</h3><p>${E(all?"더 하고 싶으면 이어서 해요":nx.sub)}</p>
+    <div class="nxgl" role="img" aria-label="오늘 목표 ${dn}/3"><span class="nxgb"><i style="width:${Math.round(dn/3*100)}%"></i></span><span class="nxgt">오늘 목표 ${dn}/3</span></div>
     <button type="button" class="nxgo" data-nxt="go">${all?"더 해 볼까요?":"시작하기"}</button></div>
    <div class="nxpath" aria-label="오늘의 코스 ${dn}/3">${path}</div>${steps}</section>`;
 }
