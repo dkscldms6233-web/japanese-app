@@ -3704,7 +3704,7 @@ $("homeView").addEventListener("click",e=>{
   if(one){ const l1=one.dataset.lvone, cur1=[l1];
     prefs.myLevels=cur1; delete prefs.myLevel; LS.set("jp-prefs",prefs);
     lvSel=new Set(cur1); level="전체"; todayOff=0; lvPop=false; renderLevels(); renderHome();
-    toast("내 급수: "+l1+" · 다음 한 걸음이 "+l1+" 단어로 바뀌었어요"); return; }
+    toast("내 급수: "+l1+" · 오늘의 학습이 "+l1+" 단어로 바뀌었어요"); return; }
   const b=e.target.closest("[data-mylv]"); if(!b) return;
   const l=b.dataset.mylv; let cur=myLv().slice();
   if(l==="전체") cur=[]; else cur = cur.includes(l) ? cur.filter(x=>x!==l) : cur.concat(l);
@@ -3885,7 +3885,7 @@ renderLevels(); renderGrid(); setView("home");
 <script src="launch-config.js?v=1"></script>
 <script src="billing.js?v=9"></script>
 <script src="path.js?v=144"></script>
-<script src="next.js?v=19"></script>
+<script src="next.js?v=20"></script>
 <script src="diary.js?v=24"></script>
 <script src="community.js?v=29"></script>
 <script src="review.js?v=12"></script>
