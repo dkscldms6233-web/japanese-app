@@ -1021,9 +1021,9 @@ try{var m=JSON.parse(localStorage.getItem("jp-theme")||'"auto"'),d=m==="dark"||(
 <script src="words-keigo.js?v=5"></script>
 <script src="words-freq.js?v=2"></script>
 <script src="words-body.js?v=6"></script>
-<script src="words-merge.js?v=1"></script>
+<script src="words-merge.js?v=3"></script>
 <script src="words-relevel.js?v=1"></script>
-<script src="words-fix.js?v=1"></script>
+<script src="words-fix.js?v=3"></script>
 <script src="daily.js?v=17"></script>
 <script src="jlpt-bank.js?v=3"></script>
 <script src="jlpt-bank2.js?v=3"></script>
@@ -1404,7 +1404,7 @@ const applyDetail=()=>{ const idx=new Map(WORDS.map(w=>[plain(w.f),w]));
     if(v.ko) w.ko=v.ko; if(v.exko&&w.ex&&w.ex[0]) w.ex[0].ko=v.exko; if(v.note) w.note=v.note; }); })();
 /* 헷갈리는 포인트 보강(words-notes2.js): 뜻이 비슷한 단어 묶음을 비교해서 설명합니다 */
 /* 뜻풀이 다듬기(words-fix3.js): "표기" 또는 "표기|읽기" */
-function applyKoFix3(list){ const F=window.KO_FIX3||{}, X=window.EX_FIX3||{}; list.forEach(w=>{ if(w.key[0]==="c") return; const v=F[w.text+"|"+w.yomi]||F[w.text]; if(v) w.ko=v; (w.ex||[]).forEach(e=>{ if(e.ko&&X[e.ko]) e.ko=X[e.ko]; }); }); }
+function applyKoFix3(list){ const F=window.KO_FIX3||{}, X=window.EX_FIX3||{}; list.forEach(w=>{ if(w.key[0]==="c") return; const v=F[w.text+"|"+w.yomi]||F[w.text]; if(v) w.ko=v; (w.ex||[]).forEach(e=>{ if(e.ko&&X[e.ko]) e.ko=X[e.ko]; }); }); const WF=window.WORD_FIX||{}; list.forEach(w=>{ const o=WF[w.key]; if(o&&o.ko) w.ko=o.ko; }); }
 function applyNoteGroups(list){ const T=w=>plain(w.f).replace(/だ$/,"");
   (window.NOTE_GROUPS||[]).forEach(g=>{ const set=new Set(g.w); list.forEach(w=>{ if(set.has(plain(w.f))||set.has(T(w))) w.note=g.t; }); }); }
 applyNoteGroups(WORDS);
@@ -1454,6 +1454,7 @@ function wshuffle(a,wf){ return a.map(x=>({x,k:Math.pow(Math.random(),1/((wf?wf(
 const BASE = WORDS; BASE.forEach((w,i)=>w.key="b"+i);
 /* 같은 말인데 표기만 다른 단어(蜜柑/みかん 등)는 하나로 합쳐요: 숨긴 단어는 ALIAS로 남긴 단어를 가리키고, 번호는 그대로예요 */
 Object.entries(window.WORD_LV||{}).forEach(([k,l])=>{ const w=BASE[+k.slice(1)]; if(w) w.lv=l; });   /* 급수 조정(words-relevel.js) */
+BASE.forEach(w=>{ if(w.ko&&!/[()]/.test(w.ko)) w.ko=w.ko.replace(/,\s*/g,"·"); });   /* 뜻 사이 쉼표는 가운뎃점으로 통일 */
 Object.entries(window.WORD_FIX||{}).forEach(([k,o])=>{ const w=BASE[+k.slice(1)]; if(w) Object.assign(w,o); });   /* 뜻 바로잡기(words-fix.js) */
 const ALIAS={}, ALT={};
 (window.WORD_MERGE||[]).forEach(([k,ds,ko,alt])=>{ const kw=BASE[k]; if(!kw) return; if(ko) kw.ko=ko;
