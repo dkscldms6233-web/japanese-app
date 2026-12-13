@@ -61,7 +61,7 @@ function homeHtml(){
   return `${ck}<section class="h2next${all?" all":""}">
    <div class="nxsay"><img src="img/coach.png?v=5" alt="" width="30" height="30"><span>${E(say)}</span></div>
    <div class="nxcard"><small>${all?"코스 완료":"다음 한 걸음"}</small><h3>${E(all?"정말 잘했어요!":nx.title)}</h3><p>${E(all?"더 하고 싶으면 이어서 해요":nx.sub)}</p>
-    ${(()=>{ const my=(A().prefs().myLevels||[]); return `<div class="nxlv" aria-label="공부할 급수"><span>급수</span>${["N5","N4","N3","N2","N1"].map(l=>`<button type="button" data-lvone="${l}" class="${my.includes(l)?"on":""}"><span class="lvbars" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i class="${i<=6-(+l[1])?"f":""}"></i>`).join("")}</span>${l}</button>`).join("")}</div>`; })()}
+    ${(()=>{ const my=(A().prefs().myLevels||[]); return `<div class="nxlv" aria-label="공부할 급수"><span>급수</span>${["N5","N4","N3","N2","N1"].map(l=>`<button type="button" data-lvone="${l}" style="--lc:var(--n${l[1]})" class="${my.includes(l)?"on":""}">${l}</button>`).join("")}</div><div class="nxlvh" aria-hidden="true"><span>😊</span><i></i><span>😵</span></div>`; })()}
     <button type="button" class="nxgo" data-nxt="go">${all?"더 해 볼까요?":"시작하기"}</button></div>
    <div class="nxpath" aria-label="오늘의 코스 ${dn}/3">${path}</div>${steps}</section>`;
 }

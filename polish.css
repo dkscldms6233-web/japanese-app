@@ -1689,3 +1689,12 @@ em.devb,.devb{font-style:normal;display:inline-block;font-size:10.5px;font-weigh
 .lvbars i.f{opacity:1}
 .h2next .nxlv button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 0}.h2next .nxlv .lvbars{margin:0}
 #onb .mode .lvbars{float:left;margin:3px 10px 0 0;color:var(--accent)}
+
+/* 급수 색(초록=쉬움 → 빨강=어려움)과 😊→😵 화살표 */
+.h2next .nxlv button{border-color:var(--lc,rgba(255,255,255,.55));border-width:2px;position:relative;padding:0}
+.h2next .nxlv button::after{content:"";position:absolute;left:8px;right:8px;bottom:4px;height:4px;border-radius:2px;background:var(--lc)}
+.h2next .nxlv button.on::after{background:var(--lc)}
+.h2next .nxlvh{display:flex;align-items:center;gap:6px;margin:-4px 0 12px;font-size:16px}
+.h2next .nxlvh i{flex:1;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--n5),var(--n3),var(--n1));position:relative}
+.h2next .nxlvh i::after{content:"";position:absolute;right:-1px;top:-4px;border-left:8px solid var(--n1);border-top:5.5px solid transparent;border-bottom:5.5px solid transparent}
+#onb .mode .lvtag{float:left;margin:2px 10px 0 0;padding:2px 8px;border-radius:8px;background:var(--lc);color:#fff;font-size:12px;font-weight:800}
