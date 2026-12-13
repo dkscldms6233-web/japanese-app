@@ -1741,17 +1741,6 @@ em.devb,.devb{font-style:normal;display:inline-block;font-size:10.5px;font-weigh
 .h2next.all .nxsc{background:var(--card);color:var(--sub)}.h2next.all .nxsc.dn{background:var(--accent-soft);color:var(--accent-text)}.h2next.all .nxsc.dn i{background:var(--accent);color:#fff}
 
 /* ===== 단어장 목록: 한 줄씩 깔끔하게 (모양만 바꿈, 누르기·소리·별 기능은 그대로) ===== */
-#listView #grid{display:flex!important;flex-direction:column;gap:8px;margin-top:6px}
-#listView #grid .card{position:relative;display:grid!important;grid-template-columns:14px 1fr auto;grid-template-areas:"w w btns" "wst m btns";column-gap:6px;row-gap:2px;align-items:center;padding:12px 10px 12px 16px!important;min-height:0;border-radius:16px!important;border:1px solid var(--line)!important;border-left:4px solid var(--lc,var(--accent))!important;background:var(--card);box-shadow:none}
-#listView #grid .card .ctop{display:contents}
-#listView #grid .card .lvb,#listView #grid .card .tag{display:none!important}
-#listView #grid .card .w{grid-area:w;align-self:end;font-size:26px;line-height:1.35}
-#listView #grid .card .w .wh{background:none!important;padding:0!important}
-#listView #grid .card .m{grid-area:m;font-size:15px;color:var(--sub);margin:0;line-height:1.35}
-#listView #grid .card .wst{grid-area:wst;justify-self:center;margin:0!important}
-#listView #grid .card .cbtns{grid-area:btns;display:flex;gap:2px;align-self:center;margin:0!important}
-#listView #grid .card .cbtns .say,#listView #grid .card .cbtns .star{width:38px;height:38px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;padding:0}
-#listView #grid .card .cbtns .ic{width:20px;height:20px}
 /* 위쪽 줄 정리: 뒤로가기 + 제목, 파트 이동은 ‹ › 와 선택 상자만 */
 #listView .pbar{margin:6px 0}
 #listView .pbar .back{border:0!important;background:transparent!important;padding:6px 8px 6px 0!important;color:var(--accent-text)!important;font-weight:700}
@@ -1763,3 +1752,27 @@ em.devb,.devb{font-style:normal;display:inline-block;font-size:10.5px;font-weigh
 #listView .pbar.pg button[data-pp="-1"]::before{content:"‹"}
 #listView .pbar.pg button[data-pp="1"]::before{content:"›"}
 #listView #count{font-size:12.5px;color:var(--sub);margin:4px 2px 8px}
+
+/* ===== 단어장 급수 선택 화면 + 필터 줄: 덜어내고 정돈 ===== */
+#pickBox .pick{margin:6px 0 0}
+#pickBox .pick h2{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:10px 0 4px}
+#pickBox .pick>.sub{font-size:13.5px;color:var(--sub);margin:0 0 14px}
+#pickBox .pick>.sub b{color:var(--accent-text)}
+#pickBox .pkgrid{border-top:0!important;gap:10px!important;margin:0 0 10px!important}
+#pickBox .pk{border:1px solid var(--line)!important;border-radius:18px!important;padding:16px 16px 14px!important;background:var(--card)!important;box-shadow:0 2px 10px rgba(40,40,110,.06)!important;gap:4px 12px}
+#pickBox .pk::before{display:none!important}
+#pickBox .pk b{color:var(--lvc,var(--accent-text));font-size:28px!important;min-width:0!important;font-weight:800}
+#pickBox .pk small{font-size:14px;font-weight:600;color:var(--sub)}
+#pickBox .pk em{font-size:12.5px!important;color:var(--sub)!important}
+#pickBox .pk .pgt{font-size:12px;color:var(--sub)}
+#pickBox .pk:active{transform:scale(.99)}
+#pickBox .pkmore{border:0!important;border-radius:0!important;background:none!important;margin:0!important;border-top:1px solid var(--line)!important}
+#pickBox .pkmore:last-of-type{border-bottom:1px solid var(--line)!important}
+#pickBox .pkmore>summary{padding:15px 2px!important;font-size:14.5px!important;font-weight:600!important;color:var(--text)!important}
+#pickBox .pkmore>.pkgrid{padding:2px 0 8px!important}
+#pickBox .pkrow{margin-top:14px;font-size:13px}
+#pickBox .pkrow .tg{color:var(--sub);font-size:13px}
+#pickBox .pkrow .pill{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--accent-text)!important;font-weight:700;padding:6px 8px!important}
+/* 목록 위 필터 줄: 가득 찬 상자 대신 작은 알약 */
+.fltsum{width:auto!important;max-width:100%;margin:6px 0 2px!important;padding:7px 12px!important;border-radius:999px!important;background:var(--chip)!important;border:0!important;font-size:13px!important;font-weight:700!important;color:var(--text)}
+[data-view=list]:not([data-stage=pick]) .fltsum{display:inline-flex}
