@@ -1674,3 +1674,9 @@ em.devb,.devb{font-style:normal;display:inline-block;font-size:10.5px;font-weigh
 .dev .dst{flex:none;width:34px;height:34px}.dev b{display:block;font-size:13.5px;font-weight:900}.dev small{display:block;font-size:12px;color:var(--sub);line-height:1.45}
 
 .h2cul .crd{margin:2px 0 6px;font-size:13px;font-weight:800;color:var(--accent-text)}
+
+/* 홈 카드에서 급수 바로 바꾸기 */
+.h2next .nxlv{display:flex;align-items:center;gap:6px;margin:0 0 12px}
+.h2next .nxlv span{font-size:12px;font-weight:700;opacity:.85;margin-right:2px}
+.h2next .nxlv button{flex:1;min-height:38px;border:1.5px solid rgba(255,255,255,.55);border-radius:12px;background:transparent;color:var(--onacc);font:inherit;font-size:14px;font-weight:800}
+.h2next .nxlv button.on{background:var(--onacc);color:var(--accent);border-color:var(--onacc)}

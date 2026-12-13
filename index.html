@@ -1059,7 +1059,7 @@ try{var m=JSON.parse(localStorage.getItem("jp-theme")||'"auto"'),d=m==="dark"||(
 <script>window.ARTICLES=(window.DAILY_ARTICLES||[]).concat(window.ARTICLES||[]);</script>
 <link rel="stylesheet" href="design-v2.css?v=112">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="polish.css?v=228">
+<link rel="stylesheet" href="polish.css?v=229">
 <script src="mascot-flat.js?v=2"></script>
 <script src="cheer.js?v=8"></script>
 <script src="tour.js?v=5"></script>
@@ -3687,6 +3687,11 @@ $("homeView").addEventListener("click",e=>{
   }
   if(e.target.closest("[data-lvpop]")){ lvPop=!lvPop; renderHome(); return; }
   if(lvPop&&!e.target.closest(".h2lvpop")&&!e.target.closest("[data-mylv]")){ lvPop=false; renderHome(); }
+  const one=e.target.closest("[data-lvone]");
+  if(one){ const l1=one.dataset.lvone, cur1=[l1];
+    prefs.myLevels=cur1; delete prefs.myLevel; LS.set("jp-prefs",prefs);
+    lvSel=new Set(cur1); level="전체"; todayOff=0; renderLevels(); renderHome();
+    toast("내 급수: "+l1+" · 다음 한 걸음이 "+l1+" 단어로 바뀌었어요"); return; }
   const b=e.target.closest("[data-mylv]"); if(!b) return;
   const l=b.dataset.mylv; let cur=myLv().slice();
   if(l==="전체") cur=[]; else cur = cur.includes(l) ? cur.filter(x=>x!==l) : cur.concat(l);
@@ -3697,7 +3702,7 @@ $("homeView").addEventListener("click",e=>{
 
 /* ---------- 첫 실행 안내 (3단계) ---------- */
 const needOnb = () => !prefs.onboarded && !Object.keys(log).length && !(prefs.myLevels&&prefs.myLevels.length);
-const OB_LV=[["히라가나부터 시작해요",["N5"],"N5"],["기초는 압니다",["N5","N4"],"N5~N4"],["중급입니다",["N3","N2"],"N3~N2"],["상급입니다",["N1"],"N1"],["잘 모르겠어요",["N5"],"N5부터"]];
+const OB_LV=[["히라가나부터 시작해요",["N5"],"N5"],["기초는 압니다",["N5","N4"],"N5~N4"],["N3부터 할래요",["N3"],"N3 단어부터"],["N2부터 할래요",["N2"],"N2 단어부터"],["N1부터 할래요",["N1"],"N1 단어부터"],["잘 모르겠어요",["N5"],"N5부터"]];
 const OB_GOAL=[[10,"가볍게 · 추천","10문제 · 약 3분"],[20,"적당히","20문제 · 약 6분"],[30,"열심히","30문제 · 약 9분"]];
 let obStep=0, obLv=null, obKana=false, obBeg=false, obAuth="main", obMsg="", obFrom=false;
 function closeOnb(){ const o=$("onb"); if(o) o.remove(); prefs.onboarded=true; LS.set("jp-prefs",prefs); }
@@ -3765,10 +3770,10 @@ document.addEventListener("click",e=>{
       if(old&&confirm("이 기기에 쓰던 학습 기록('"+old.name+"')을 새 계정으로 옮기시겠습니까?")) PER.forEach(k=>{ const v=localStorage.getItem(k+"@"+old.id); if(v!==null) localStorage.setItem(k+"@"+pid,v); });
       activeId=pid; cloudPush(); await new Promise(r=>setTimeout(r,1200)); RAW.set("jp-auth-done","login"); switchTo(pid);
     }catch(e){ obMsg=authErr(e); renderOnb(); } })(); return; }
-  if(a==="skip"){ closeOnb(); return; }
+  if(a==="skip"){ if(!myLv().length){ obStep=1; renderOnb(); return; } closeOnb(); return; }
   if(a==="next"){ obStep=1; renderOnb(); return; }
   if(a==="prev"){ obStep=Math.max(0,obStep-1); renderOnb(); return; }
-  if(a==="lv"){ obLv=OB_LV[+b.dataset.i][1]; obKana=+b.dataset.i===0; obBeg=+b.dataset.i===0||+b.dataset.i===4; obStep=2; renderOnb(); return; }
+  if(a==="lv"){ obLv=OB_LV[+b.dataset.i][1]; obKana=+b.dataset.i===0; obBeg=+b.dataset.i===0||+b.dataset.i===5; obStep=2; renderOnb(); return; }
   if(a==="goal"){
     prefs.goal=+b.dataset.n; prefs.showKana=!!obKana; prefs.beginner=!!obBeg; prefs.myLevels=obLv||[]; delete prefs.myLevel;
     lvSel=new Set(prefs.myLevels); level="전체"; todayOff=0; renderLevels();
@@ -3867,7 +3872,7 @@ renderLevels(); renderGrid(); setView("home");
 <script src="launch-config.js?v=1"></script>
 <script src="billing.js?v=9"></script>
 <script src="path.js?v=144"></script>
-<script src="next.js?v=13"></script>
+<script src="next.js?v=14"></script>
 <script src="diary.js?v=24"></script>
 <script src="community.js?v=29"></script>
 <script src="review.js?v=12"></script>
