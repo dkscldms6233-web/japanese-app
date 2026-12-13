@@ -1698,3 +1698,44 @@ em.devb,.devb{font-style:normal;display:inline-block;font-size:10.5px;font-weigh
 .h2next .nxgb i{display:block;height:100%;border-radius:3px;background:var(--onacc)}
 .h2next .nxgt{font-size:12px;font-weight:700;opacity:.9;white-space:nowrap}
 .h2hero .h2qh{font-size:12px;font-weight:800;color:var(--sub);margin:0 0 8px}
+
+/* ===== 예전 보라 디자인 다시 입히기 (모양만 바꿈, 기능·글자는 그대로) ===== */
+:root:not([data-theme=dark]){--bg:#fdfbf7;--line:#ece8df;--chip:#f0eef7;--ivory:#f3f1fb}
+:root:not([data-theme=dark]) body,:root:not([data-theme=dark]) header{background:var(--bg)!important}
+/* 위 탭: 회색 알약 바 + 선택된 칸은 보라 알약 */
+.subtabs{background:var(--chip)!important;padding:4px!important;border-radius:999px!important;border-bottom:0!important;margin:10px 0 12px!important;gap:2px!important}
+.subtabs button{border-radius:999px!important;padding:9px 0!important;font-weight:700!important;color:var(--sub)!important}
+.subtabs button.on{background:var(--accent)!important;color:var(--onacc)!important;box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 35%,transparent)!important}
+.subtabs button.on::after{display:none!important}
+/* 오늘의 학습 카드: 보라 그라데이션 + 동그라미 진행률 + 차례 칩 */
+.h2next .nxcard{position:relative;overflow:hidden;border-radius:24px!important;padding:18px 16px 16px!important;color:#fff!important;background:linear-gradient(140deg,#5b5bf0 0%,#7c5cff 55%,#9a6bff 100%)!important;box-shadow:0 12px 30px rgba(91,91,240,.28)!important}
+.h2next .nxcard::after{content:"";position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.09);pointer-events:none}
+.h2next .nxcard>*{position:relative;z-index:1}
+:root[data-theme=dark] .h2next .nxcard{background:linear-gradient(140deg,#3b3bb8 0%,#5a3fc0 60%,#6c45d1 100%)!important;box-shadow:0 12px 30px rgba(0,0,0,.45)!important}
+.h2next .nxcard .nxhd small,.h2next .nxcard h3,.h2next .nxcard p{color:#fff!important}
+.h2next .nxm{display:flex;align-items:center;gap:14px;margin:8px 0 14px}
+.h2next .nxtx{min-width:0}
+.h2next .nxtx h3{margin:0 0 3px;font-size:21px;line-height:1.25}
+.h2next .nxtx p{margin:0;font-size:13px;opacity:.9}
+.h2next .nxring{position:relative;flex:none;width:68px;height:68px}
+.h2next .nxring svg{width:100%;height:100%;display:block}
+.h2next .nxring circle{fill:none;stroke-width:6}
+.h2next .nxring .rt{stroke:rgba(255,255,255,.25)}
+.h2next .nxring .rf{stroke:#fff;stroke-linecap:round}
+.h2next .nxring b{position:absolute;inset:0;display:grid;place-items:center;font-size:16px;font-weight:800;color:#fff}
+.h2next .nxcard .nxgo{display:block!important;width:100%!important;background:#fff!important;color:#4343cf!important;border:0!important;border-bottom:4px solid rgba(20,20,80,.18)!important;border-radius:16px!important;padding:13px!important;font-size:16px!important;font-weight:800!important;min-height:0!important;text-align:center}
+.h2next .nxcard .nxgo:active{transform:translateY(2px);border-bottom-width:2px!important}
+.h2next .nxst{display:flex;gap:8px;margin-top:12px}
+.h2next .nxsc{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;padding:9px 4px;border:0;border-radius:999px;background:rgba(255,255,255,.16);color:rgba(255,255,255,.82);font:inherit;font-size:12.5px;font-weight:700;white-space:nowrap;cursor:pointer}
+.h2next .nxsc i{font-style:normal;flex:none;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;background:rgba(255,255,255,.25);color:#fff}
+.h2next .nxsc.now{background:rgba(255,255,255,.95);color:#4343cf;box-shadow:0 2px 8px rgba(20,20,80,.18)}
+.h2next .nxsc.now i{background:#5b5bf0;color:#fff}
+.h2next .nxsc.dn{background:rgba(255,255,255,.28);color:#fff}
+.h2next .nxsc.dn i{background:#fff;color:#4343cf}
+/* 모두 끝낸 날: 옅은 보라 카드 */
+.h2next.all .nxcard{background:var(--ivory)!important;color:var(--text)!important;box-shadow:none!important;border:1px solid var(--line)}
+.h2next.all .nxcard::after{display:none}
+.h2next.all .nxcard .nxhd small,.h2next.all .nxcard h3,.h2next.all .nxcard p,.h2next.all .nxring b{color:var(--text)!important}
+.h2next.all .nxring .rt{stroke:var(--line)}.h2next.all .nxring .rf{stroke:var(--accent)}
+.h2next.all .nxcard .nxgo{background:var(--accent)!important;color:#fff!important;border-bottom-color:var(--accent-dk)!important}
+.h2next.all .nxsc{background:var(--card);color:var(--sub)}.h2next.all .nxsc.dn{background:var(--accent-soft);color:var(--accent-text)}.h2next.all .nxsc.dn i{background:var(--accent);color:#fff}

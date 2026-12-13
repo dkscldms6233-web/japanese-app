@@ -63,10 +63,10 @@ function homeHtml(lvp){
    <div class="nxcard"><div class="nxhd"><small>${all?"오늘 학습 끝!":"오늘의 학습"}</small>${(()=>{ const my=(A().prefs().myLevels||[]), LB={N5:"입문",N4:"초급",N3:"중급",N2:"중상급",N1:"상급"}; const t=my.length===1?my[0]+" · "+LB[my[0]]:my.length?[...my].sort().reverse().join("·"):"전체 급수"; return `<button type="button" class="nxlvp" data-lvpop aria-expanded="${!!lvp}" aria-label="급수 바꾸기">${t}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>`; })()}</div>
     ${lvp?(()=>{ const my=(A().prefs().myLevels||[]), LB={N5:"입문",N4:"초급",N3:"중급",N2:"중상급",N1:"상급"};
       return `<div class="nxseg" role="group" aria-label="공부할 급수">${["N5","N4","N3","N2","N1"].map(l=>`<button type="button" data-lvone="${l}" class="${my.includes(l)?"on":""}" aria-pressed="${my.includes(l)}"><b>${l}</b><small>${LB[l]}</small></button>`).join("")}</div>`; })():""}
-    <h3>${E(all?"정말 잘했어요!":nx.title)}</h3><p>${E(all?"더 하고 싶으면 이어서 해요":nx.sub)}</p>
-    <div class="nxgl" role="img" aria-label="오늘 목표 ${dn}/3"><span class="nxgb"><i style="width:${Math.round(dn/3*100)}%"></i></span><span class="nxgt">오늘 목표 ${dn}/3</span></div>
-    <button type="button" class="nxgo" data-nxt="go">${all?"더 해 볼까요?":dn>0?"이어서 하기":"시작하기"}</button></div>
-   <div class="nxpath" aria-label="오늘의 코스 ${dn}/3">${path}</div>${steps}</section>`;
+    <div class="nxm"><div class="nxring" role="img" aria-label="오늘 목표 ${dn}/3"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="rt" cx="32" cy="32" r="26"/><circle class="rf" cx="32" cy="32" r="26" stroke-dasharray="${(163.36*dn/3).toFixed(1)} 163.4" transform="rotate(-90 32 32)"/></svg><b>${Math.round(dn/3*100)}%</b></div><div class="nxtx"><h3>${E(all?"정말 잘했어요!":nx.title)}</h3><p>${E(all?"더 하고 싶으면 이어서 해요":nx.sub)}</p></div></div>
+    <button type="button" class="nxgo" data-nxt="go">${all?"더 해 볼까요?":dn>0?"이어서 하기":"시작하기"}</button>
+    <div class="nxst" aria-label="오늘의 코스 ${dn}/3">${S.map((x,i)=>`<button type="button" class="nxsc${x.done?" dn":i===cur?" now":""}" data-nxt="${x.key}"><i>${x.done?"✓":i+1}</i>${x.label}</button>`).join("")}</div></div>
+${steps}</section>`;
 }
 /* 끝 화면용 큰 버튼 */
 function btnHtml(sec){ const n=get_(); return `<button type="button" class="cta${sec?" sec":""}" data-nxt="go">${E(n.all?"더 공부하기":"다음: "+n.title)} ›</button>`; }
