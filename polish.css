@@ -1680,3 +1680,4 @@ em.devb,.devb{font-style:normal;display:inline-block;font-size:10.5px;font-weigh
 .h2next .nxlv span{font-size:12px;font-weight:700;opacity:.85;margin-right:2px}
 .h2next .nxlv button{flex:1;min-height:38px;border:1.5px solid rgba(255,255,255,.55);border-radius:12px;background:transparent;color:var(--onacc);font:inherit;font-size:14px;font-weight:800}
 .h2next .nxlv button.on{background:var(--onacc);color:var(--accent);border-color:var(--onacc)}
+.h2next .nxlvh{margin:-6px 0 12px;font-size:11.5px;opacity:.85;color:var(--onacc)}
