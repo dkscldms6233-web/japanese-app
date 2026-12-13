@@ -496,8 +496,10 @@ const filt=()=>{ const k=norm(q).trim(); if(k) return G.filter(g=>hay(g).include
 const listHtml=list=>list.length?list.map(card).join(""):`<p class="sub">${lv==="저장함"&&!q.trim()?"저장한 문법이 없어요. 문법 카드의 별을 누르면 여기에 모여요.":"찾는 문법이 없어요."}</p>`;
 /* 입력 중에는 입력칸을 다시 만들지 않고 목록만 바꿔요 (다시 만들면 폰 키보드가 끊기거나 글자가 이상하게 들어갑니다) */
 function renderList(){ const el=document.querySelector("#grammarView .grlist"); if(el) el.innerHTML=listHtml(filt()); }
+let lvInit=false;
 function render(){
   const v=$("grammarView"); if(!v) return;
+  if(!lvInit){ lvInit=true; try{ const m=A().myLv&&A().myLv()[0]; if(m&&/^N[1-5]$/.test(m)) lv=m; }catch(e){} }   /* 처음 열 때 내 급수로 시작해요 */
   const list=filt();
   v.innerHTML=`<div class="grwrap"><h2 style="margin:6px 0 4px">문법</h2><p class="sub" style="margin:0 0 10px">한국어와 다른 점을 중심으로 설명합니다. 누르면 펼쳐져요.</p>
    <div class="grlv">${["전체","N5","N4","N3","N2","N1","저장함"].map(l=>{ const sv=l==="저장함", n=sv?1:l==="전체"?G.length:G.filter(g=>g.lv===l).length; return `<button class="pill ${lv===l?"on":""}" data-grlv="${l}" ${n?"":"disabled"}>${sv?"저장함"+(savedN()?" "+savedN():""):l}${n?"":" · 준비 중"}</button>`; }).join("")}</div>

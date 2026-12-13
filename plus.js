@@ -82,7 +82,9 @@ function ddayHtml(){
   if(pl.date){ const d=Math.ceil((new Date(pl.date+"T00:00:00")-new Date(new Date().toDateString()))/864e5), md=(+pl.date.slice(5,7))+"월 "+(+pl.date.slice(8,10))+"일";
     if(d<0){ big="끝"; top="시험일이 지났습니다"; sub="눌러서 새 시험 날짜 정하기"; cls=" past"; }
     else { dsm=(+pl.date.slice(5,7))+"/"+(+pl.date.slice(8,10)); big=d===0?"D-DAY":"D-"+d; top="JLPT "+lv+" 시험까지"; sub=md+(off?" · 공식 시험일":"")+(d<=7&&d>0?" · 마무리 주간":""); cls=d<=7?" near":d<=30?" soon":""; pct=Math.max(4,Math.min(100,Math.round((1-d/100)*100))); } }
-  else return ""; /* 공식 시험일이 없으면 칩을 숨겨요. 다음 시험일이 공지되면 위 OFFICIAL 목록에 추가해요 */
+  else { /* 다음 공식 시험일이 아직 공지되지 않았을 때: 날짜 대신 "다음은 몇 월 예정"만 알려 줘요(한국 시험은 7월·12월) */
+    const mo=new Date().getMonth()+1, nm=mo<=6?7:mo<=11?12:7;
+    return `<span class="hdd none" title="다음 JLPT 시험은 ${nm}월 예정이에요. 날짜가 공지되면 D-day로 바뀌어요"><span class="hdl">JLPT</span><span class="hdn">${nm}월 예정</span></span>`; }
   return `<label class="hdd${cls}" title="JLPT 시험까지 남은 날 (누르면 시험 날짜 바꾸기)"><span class="hdl">JLPT</span>${dsm?`<span class="hdm">${dsm}</span>`:""}<span class="hdn">${big}</span><input type="date" id="hmDate" value="${pl.date||""}" min="${today}" aria-label="JLPT 시험 날짜 고르기"></label>`;
 }
 function ddayInfo(){

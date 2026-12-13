@@ -1776,3 +1776,129 @@ em.devb,.devb{font-style:normal;display:inline-block;font-size:10.5px;font-weigh
 /* 목록 위 필터 줄: 가득 찬 상자 대신 작은 알약 */
 .fltsum{width:auto!important;max-width:100%;margin:6px 0 2px!important;padding:7px 12px!important;border-radius:999px!important;background:var(--chip)!important;border:0!important;font-size:13px!important;font-weight:700!important;color:var(--text)}
 [data-view=list]:not([data-stage=pick]) .fltsum{display:inline-flex}
+
+/* ===== 필터 펼친 모습: 가로로 잘리던 줄을 칸 나눈 깔끔한 패널로 ===== */
+body[data-view=list].fopen .levels{flex-wrap:wrap!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;margin:8px 0 0!important;padding:14px 14px 4px!important;gap:8px!important;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0;position:relative}
+body[data-view=list].fopen .levels::before{content:"급수";width:100%;font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.04em;margin-bottom:2px}
+body[data-view=list].fopen .levels .pill{padding:8px 15px!important;font-size:14px!important;border-radius:999px!important;background:var(--chip)!important;color:var(--text)!important;font-weight:600!important}
+body[data-view=list].fopen .levels .pill.on{background:var(--accent)!important;color:var(--onacc)!important;font-weight:800!important;border:0!important;box-shadow:none!important}
+body[data-view=list].fopen .opts{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important;overflow:visible!important;margin:0 0 10px!important;padding:6px 14px 14px!important;background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 18px 18px}
+body[data-view=list].fopen .opts::before{content:"보기 설정";grid-column:1/-1;font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.04em;margin-top:4px}
+body[data-view=list].fopen .opts select{grid-column:1/-1;width:100%;height:44px;border-radius:12px!important;font-size:14.5px!important;padding:0 12px!important}
+body[data-view=list].fopen .opts .kgtog{grid-column:1/-1;width:100%;height:44px;border-radius:12px!important}
+body[data-view=list].fopen .opts label.tg{justify-content:center;white-space:normal!important;text-align:center;border-radius:12px!important;min-height:44px;line-height:1.25;padding:6px 8px!important;font-size:13px!important}
+body[data-view=list].fopen .opts label.tg small{display:none}
+
+/* 필터 안 이름표(단어 종류 / 높임말 / 공부 도우미) */
+.opts .osec{display:none}
+body[data-view=list].fopen .opts .osec{display:block;grid-column:1/-1;font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.04em;margin-top:6px}
+body[data-view=list].fopen .opts::before{content:none!important}
+body[data-view=list].fopen .opts .kgtog{display:flex;flex-direction:column;align-items:flex-start;gap:2px;height:auto!important;padding:10px 14px!important;text-align:left}
+body[data-view=list].fopen .opts .kgtog b{font-size:14.5px}
+body[data-view=list].fopen .opts .kgtog small{font-size:12px;font-weight:500;color:var(--sub)}
+body[data-view=list].fopen .opts .kgtog.on small{color:var(--onacc);opacity:.9}
+body[data-view=list].fopen .levels::before{content:"급수 (JLPT 단계)"}
+#kgBtn,body[data-view=list].fopen .opts .kgtog{display:none!important}
+
+/* ===== 단어장 첫 화면 새 구성: 이어서 하기 → 급수 5개 → 모아 보기 ===== */
+#pickBox .pick>.sub{margin:0 0 14px!important}
+#pickBox .rsm{position:relative;display:grid;grid-template-columns:1fr auto;grid-template-areas:"l i" "b i" "s i";align-items:center;width:100%;text-align:left;border:0;border-radius:22px;padding:16px 18px;color:#fff;font:inherit;cursor:pointer;background:linear-gradient(140deg,#5b5bf0 0%,#7c5cff 55%,#9a6bff 100%);box-shadow:0 10px 26px rgba(91,91,240,.28);margin:0 0 6px}
+#pickBox .rsm .rsl{grid-area:l;font-size:12px;font-weight:700;opacity:.85}
+#pickBox .rsm b{grid-area:b;font-size:22px;font-weight:800;margin:2px 0}
+#pickBox .rsm small{grid-area:s;font-size:12.5px;opacity:.9}
+#pickBox .rsm i{grid-area:i;font-style:normal;width:40px;height:40px;border-radius:50%;background:#fff;color:#4343cf;display:grid;place-items:center;font-size:26px;line-height:1;font-weight:700}
+#pickBox .rsm:active{transform:scale(.99)}
+#pickBox .osh{margin:20px 2px 8px;font-size:13px;font-weight:700;color:var(--sub);letter-spacing:.02em}
+#pickBox .pkgrid.lvl{display:grid!important;grid-template-columns:1fr!important;gap:8px!important;margin:0!important}
+#pickBox .pkgrid.lvl .pk{display:grid!important;grid-template-columns:1fr auto;grid-template-areas:"b r" "s r" "e t";align-items:center;column-gap:12px;row-gap:1px;padding:13px 16px!important;border-radius:18px!important}
+#pickBox .pkgrid.lvl .pk b{grid-area:b;font-size:24px!important;line-height:1.15}
+#pickBox .pkgrid.lvl .pk small{grid-area:s;font-size:13px;margin:0!important}
+#pickBox .pkgrid.lvl .pk em{grid-area:e;font-size:12px!important;margin:2px 0 0!important}
+#pickBox .pkgrid.lvl .pk .pgr{grid-area:r;grid-row:1/3;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--lvc,var(--accent)) calc(var(--p)*1%),var(--chip) 0)}
+#pickBox .pkgrid.lvl .pk .pgr b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--card);font-size:12px!important;color:var(--text)!important;font-weight:800;min-width:0}
+#pickBox .pkgrid.lvl .pk .pgt{grid-area:t;grid-row:3;font-size:11.5px;color:var(--sub);text-align:right;white-space:nowrap}
+#pickBox .pkgrid.lvl .pk.mine{border-color:var(--accent)!important;box-shadow:0 0 0 1.5px var(--accent) inset,0 2px 10px rgba(40,40,110,.06)!important}
+#pickBox .tlgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#pickBox .tl{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"i b" "i e";align-items:center;column-gap:10px;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--text);font:inherit;cursor:pointer}
+#pickBox .tl i{grid-area:i;font-style:normal;font-size:22px;width:38px;height:38px;border-radius:12px;background:var(--chip);display:grid;place-items:center}
+#pickBox .tl b{grid-area:b;font-size:14.5px;font-weight:700}
+#pickBox .tl em{grid-area:e;font-style:normal;font-size:12px;color:var(--sub)}
+#pickBox .tl.hot{border-color:var(--sakura);background:var(--sakura-soft)}
+#pickBox .tl.hot em{color:var(--sakura);font-weight:700}
+#pickBox .tl:active{transform:scale(.98)}
+#pickBox .pkmore{margin-top:14px!important}
+#pickBox .tl i{background:var(--accent-soft);color:var(--accent-text)}
+#pickBox .tl i .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#pickBox .tl.hot i{background:#fff;color:var(--sakura)}
+.qw .qsay{vertical-align:middle;margin-left:6px;width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;background:var(--accent-soft);color:var(--accent-text);border:0}
+.qw .qsay .ic{width:18px;height:18px}
+
+/* 처음 배우는 단어 (주제별) */
+#pickBox .osh small{font-weight:500;color:var(--sub);margin-left:6px;font-size:12px}
+#pickBox .stgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#pickBox .st{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"i b" "i e";align-items:center;column-gap:10px;text-align:left;padding:12px 12px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--text);font:inherit;cursor:pointer}
+#pickBox .st i{grid-area:i;font-style:normal;font-size:20px;font-weight:700;width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center}
+#pickBox .st b{grid-area:b;font-size:14px;font-weight:700;line-height:1.25}
+#pickBox .st em{grid-area:e;font-style:normal;font-size:11.5px;color:var(--sub);line-height:1.3}
+#pickBox .st:active{transform:scale(.98)}
+
+/* 단어 설명: 초급은 예문을 먼저, 어려운 설명은 접어 둠 */
+.dmore{margin:16px 0 4px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.dmore>summary{cursor:pointer;list-style:none;padding:13px 14px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dmore>summary::-webkit-details-marker{display:none}
+.dmore>summary::after{content:"›";margin-left:auto;font-size:18px;color:var(--sub);transition:transform .15s}
+.dmore[open]>summary::after{transform:rotate(90deg)}
+.dmore>summary small{font-weight:500;color:var(--sub);font-size:12px}
+.dmore>:not(summary){margin-left:14px;margin-right:14px}
+.dmore>*:last-child{margin-bottom:14px}
+.tr-skip{font-size:14px!important;padding:8px 10px!important;margin:-6px -6px -6px 0}
+.h2next .nxr{align-items:center;gap:10px!important;flex-wrap:wrap;margin-top:12px!important;padding:10px 12px!important;border-radius:14px;background:var(--chip)}
+.h2next .nxr .nxrl{font-style:normal;font-size:11.5px;font-weight:800;color:var(--sub);margin-right:2px}
+
+/* 모의시험 시험 구성 안내 */
+.jinfo{margin:12px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:13px}
+.jinfo>b{display:block;font-size:13px;margin-bottom:6px}
+.jinfo ul{list-style:none;margin:0;padding:0}
+.jinfo li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid var(--line);color:var(--text)}
+.jinfo li:first-child{border-top:0}
+.jinfo li em{font-style:normal;font-weight:700;color:var(--accent-text);white-space:nowrap}
+.jinfo li.tt{font-weight:800}
+.jinfo p{margin:8px 0 0;color:var(--sub);line-height:1.5;font-size:12.5px}
+
+/* 단어 카드 발음 버튼 · 카운터는 눌리는 버튼처럼 안 보이게 */
+.fsay{display:flex;justify-content:center;margin:10px 0 0}
+.fsay .pill .ic{width:16px;height:16px;vertical-align:-3px}
+/* 카운터: 예전 .fk(글자판 키) 스타일과 겹쳐 삐뚤어지던 것을 새 이름으로 분리 */
+.fcs{align-items:center}
+.fcok,.fcno{display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 14px;border-radius:999px;font-size:13px!important;font-weight:700;line-height:1;pointer-events:none}
+.fcok{background:var(--ok-soft,#e4f4ee);color:var(--ok-dk,#2f8e72)}
+.fcno{background:var(--bad-soft,#fbe9ec);color:#b43a50}
+html[data-theme=dark] .fcno{color:#ffb0be}
+
+/* 오답 설명: 내가 고른 보기는 어떤 말인지 */
+.rvwhy{margin:6px 0 8px;padding:8px 10px;border-radius:10px;background:var(--bad-soft,#fbe9ec);font-size:13px;line-height:1.5}
+.rvwhy b{font-weight:800}
+
+/* 게임 글자판(50음도 표): 폰에서도 한 글자씩 바로 누르고, 화면을 덜 가리게 작게 */
+@media (max-width:640px){
+  .wd-dock .wd-kb{gap:3px!important;margin:2px 0!important}
+  .wd-dock .wd-row{gap:3px}
+  .wd-dock .wd-k{height:36px!important;font-size:19px!important;border-radius:8px!important}
+  .wd-dock .wd-tabs{margin:2px 0!important;gap:4px}
+  .wd-dock .wd-tabs .pill{padding:4px 10px!important;font-size:13px!important}
+  .wd-dock .wd-hide{padding:2px 14px}
+}
+/* 게임 글자판이 아래에 떠 있을 땐 그만큼 화면을 더 내려서 마지막 줄까지 볼 수 있게 */
+html body:has(#quizView .gbox):has(.wd-dock:not(.nat)) main{padding-bottom:calc(var(--dockh,0px) + 24px)!important}
+
+/* 게임 목록: 굵은 파란 테두리 대신, 얇고 부드러운 테두리 + 은은한 그림자 + 게임마다 다른 색의 플레이 버튼 */
+html body[data-view=game]:not(:has(#quizView .gbox)) .gc{border:1px solid color-mix(in srgb,var(--gc,#5b5bf0) 18%,var(--line))!important;border-bottom-width:1px!important;border-radius:20px!important;box-shadow:0 8px 22px rgba(30,40,100,.09)!important;overflow:hidden}
+html body[data-view=game]:not(:has(#quizView .gbox)) .gc:active{transform:scale(.98)!important;box-shadow:0 3px 10px rgba(30,40,100,.08)!important}
+html body[data-view=game]:not(:has(#quizView .gbox)) .gc .gi{border-bottom:0!important}
+html body[data-view=game]:not(:has(#quizView .gbox)) .gc .gplay{border:0!important;box-shadow:none!important;border-radius:999px!important;background:var(--gc,var(--accent))!important;color:#fff!important}
+/* 게임 카드 높이 통일: 글 부분 높이를 맞추고 플레이 버튼은 항상 맨 아래 */
+html body[data-view=game]:not(:has(#quizView .gbox)) .gcards{align-items:stretch}
+html body[data-view=game]:not(:has(#quizView .gbox)) .gc{height:100%}
+html body[data-view=game]:not(:has(#quizView .gbox)) .gc .gt{min-height:104px;box-sizing:border-box}
+html body[data-view=game]:not(:has(#quizView .gbox)) .gc .gplay{margin-top:auto!important}
+html body[data-view=game]:not(:has(#quizView .gbox)) .gc .gi{height:116px!important;box-sizing:border-box}
