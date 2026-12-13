@@ -226,7 +226,7 @@ body.inq.inpaper{background:#d7dbe6!important}
 .ewks{display:flex;flex-wrap:wrap;gap:6px}.ewk{padding:5px 10px;border-radius:999px;background:var(--accent-soft);font-weight:700;font-size:14px}.ewk small{color:var(--sub);font-weight:600}
 
 /* 배경: 연한 크림 아이보리 (라이트 모드만) */
-:root:not([data-theme=dark]){--bg:#ffffff;--line:#e6e6ea;--chip:#efeff2}
+:root:not([data-theme=dark]){--bg:#f7f7fc;--line:#e6e9f4;--chip:#eef0f7}
 .pcell:nth-child(4) .pbub{animation-delay:-1.7s;animation-duration:5.2s}.pcell:nth-child(5) .pbub{animation-delay:-2.6s;animation-duration:4.6s}.pcell:nth-child(6) .pbub{animation-delay:-3.9s;animation-duration:5.6s}
 
 /* 시험지 모드: 표지·시간표·교시 안내·타이머 */
@@ -1164,8 +1164,8 @@ html[data-theme=dark] .h2hero .h2qc.dn i{background:#3fcf8e;color:#0b2a1c}
 /* ======================================================================
    새 색: 남색 + 벚꽃 (흰 바탕). 되돌리려면 이 덩어리를 지우면 예전 보라로 돌아가요.
    ====================================================================== */
-:root:not([data-theme=dark]){--accent:#1f3a5f;--accent-dk:#14284a;--accent-text:#1f3a5f;--accent-soft:#e9eef6;--onacc:#ffffff;--sakura:#c9506b;--sakura-soft:#fbe8ec;--ivory:#f4f1ea;--ok:#3e8e6a;--ok-dk:#2f7456}
-:root[data-theme=dark]{--accent:#9db8e8;--accent-dk:#7c9bd1;--accent-text:#b5c9ee;--accent-soft:#232c44;--onacc:#0f1b33;--sakura:#f29bb0;--sakura-soft:#3a2230;--ivory:#1b2233;--ok:#5fc59a;--ok-dk:#4fb088}
+:root:not([data-theme=dark]){--accent:#5b5bf0;--accent-dk:#4343cf;--accent-text:#4646e0;--accent-soft:#eef0ff;--onacc:#ffffff;--sakura:#c9506b;--sakura-soft:#fbe8ec;--ivory:#f4f1ea;--ok:#3e8e6a;--ok-dk:#2f7456}
+:root[data-theme=dark]{--accent:#8e8eff;--accent-dk:#6f6fe8;--accent-text:#a9a9ff;--accent-soft:#32324f;--onacc:#10102a;--sakura:#f29bb0;--sakura-soft:#3a2230;--ivory:#1b2233;--ok:#5fc59a;--ok-dk:#4fb088}
 /* 하드코딩돼 있던 보라 그라데이션을 새 색으로 */
 .c1{background:var(--accent)}
 .plushero.on{background:var(--accent)!important}
@@ -1355,7 +1355,7 @@ html body[data-view=game] .jlv .pill.on::before{content:"✓ ";font-weight:800}
 .plx-pv{margin:14px 0;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
 .plx-pvh b{font-size:13px;color:var(--sub)}
 .plx-card{display:flex;align-items:center;gap:12px;margin:10px 0;padding:12px;border-radius:14px;background:var(--ivory)}
-.plx-dd{font-weight:900;font-size:20px;color:#fff;background:#1f3a5f;border-radius:12px;padding:10px 12px}
+.plx-dd{font-weight:900;font-size:20px;color:#fff;background:var(--accent);border-radius:12px;padding:10px 12px}
 .plx-card b{display:block;font-size:15px}.plx-card small{color:var(--sub);font-size:12px}
 .plx-bars{display:grid;gap:7px}.plx-bars span{position:relative;display:block;height:26px;border-radius:8px;background:#eef1f8;overflow:hidden}
 .plx-bars em{position:absolute;inset:0 auto 0 0;background:#bcd0ee;border-radius:8px}.plx-bars .w em{background:#f5b7c3}
@@ -1372,7 +1372,7 @@ html body[data-view=game] .jlv .pill.on::before{content:"✓ ";font-weight:800}
 .plx .pp b{font-size:20px;font-weight:900}.plx .pp em{font-size:15px;color:var(--text)}
 .plx .pp.hot{border-color:#e0a82e;background:linear-gradient(180deg,#fff8e1,var(--card));box-shadow:0 6px 16px rgba(224,168,46,.28);transform:translateY(-4px)}
 .plx .pp.hot .tg{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#e0a82e;color:#fff;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:900;white-space:nowrap}
-.plx .pp .pill.on{width:100%;background:#1f3a5f;color:#fff;border-bottom:3px solid rgba(0,0,0,.25)}
+.plx .pp .pill.on{width:100%;background:var(--accent);color:#fff;border-bottom:3px solid rgba(0,0,0,.25)}
 .plx .pp.hot .pill.on{background:#e0a82e;color:#2a1c00}
 .plx .pluscta{margin-top:14px}.plx .plusgo{width:100%}
 .ntc .nhc{position:absolute!important;width:auto!important;color:#fff}
