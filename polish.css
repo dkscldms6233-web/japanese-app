@@ -1700,7 +1700,7 @@ em.devb,.devb{font-style:normal;display:inline-block;font-size:10.5px;font-weigh
 .h2hero .h2qh{font-size:12px;font-weight:800;color:var(--sub);margin:0 0 8px}
 
 /* ===== 예전 보라 디자인 다시 입히기 (모양만 바꿈, 기능·글자는 그대로) ===== */
-:root:not([data-theme=dark]){--bg:#fdfbf7;--line:#ece8df;--chip:#f0eef7;--ivory:#f3f1fb}
+:root:not([data-theme=dark]){--bg:#ffffff;--line:#e9eaf2;--chip:#f0eef7;--ivory:#f3f1fb}
 :root:not([data-theme=dark]) body,:root:not([data-theme=dark]) header{background:var(--bg)!important}
 /* 위 탭: 회색 알약 바 + 선택된 칸은 보라 알약 */
 .subtabs{background:var(--chip)!important;padding:4px!important;border-radius:999px!important;border-bottom:0!important;margin:10px 0 12px!important;gap:2px!important}
