@@ -17,11 +17,15 @@
   "fullScopeUrl": "https://surasura-nihongo.web.app/",
   "enableNotifications": false,
   "fallbackType": "customtabs",
-  "appVersionName": "1.0.1",
-  "appVersion": "2",
+  "appVersionName": "1.0.2",
+  "appVersion": "3",
   "minSdkVersion": 24,
-  "signingKey": { "path": "./android.keystore", "alias": "android" },
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "android"
+  },
   "features": {},
   "isChromeOSOnly": false,
-  "isMetaQuest": false
+  "isMetaQuest": false,
+  "splashScreenFadeOutDuration": 300
 }
