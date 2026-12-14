@@ -1902,3 +1902,49 @@ html body[data-view=game]:not(:has(#quizView .gbox)) .gc{height:100%}
 html body[data-view=game]:not(:has(#quizView .gbox)) .gc .gt{min-height:104px;box-sizing:border-box}
 html body[data-view=game]:not(:has(#quizView .gbox)) .gc .gplay{margin-top:auto!important}
 html body[data-view=game]:not(:has(#quizView .gbox)) .gc .gi{height:116px!important;box-sizing:border-box}
+
+/* 예문: 소리 버튼이 줄 끝에 떨어지지 않게 오른쪽에 고정 */
+#dlg .ex .ja{display:flex;align-items:flex-start;gap:8px}
+#dlg .ex .ja .jt{flex:1;min-width:0}
+#dlg .ex .ja .pill,#dlg .ex .ja button{flex:none}
+/* 게임 카드 제목은 한 줄로 */
+html body .gc .gt b{white-space:nowrap}
+html body .gc .gt b em{margin-left:4px}
+
+/* 문법 해설: 정답 문장 vs 내가 고른 보기 */
+.rvwhy.cmpx{display:grid;gap:8px}
+.rvwhy.cmpx span{display:block;font-size:12px;font-weight:800;opacity:.7;margin-bottom:2px}
+.rvwhy.cmpx .wfill{color:var(--accent-text,#4a3fd0);background:rgba(91,91,240,.12);padding:0 4px;border-radius:6px}
+.rvwhy.cmpx .bad .wfill{color:#c4283c;background:rgba(217,58,69,.12);text-decoration:line-through}
+.rvwhy.cmpx em{font-style:normal;font-size:12.5px;color:#c4283c;display:block;margin-top:2px}
+.kcard .kplay{margin:8px auto 0;display:block}
+.rvwhy.cmpx b,.rvwhy.cmpx .wfill{display:inline!important}
+
+/* 따라쓰기: 안 쓰고 넘어가기를 눈에 보이는 버튼으로 */
+html body .ktlinks{align-items:center;gap:12px;margin:12px 0 4px}
+html body .ktlinks .ktsk{border:1.5px solid var(--line,#ddd)!important;background:var(--card,#fff)!important;color:var(--text,#333)!important;border-radius:999px;padding:9px 16px;font-size:14px!important;text-decoration:none!important}
+
+/* 크리스마스 홈(12/18~25): 밤하늘 카드 + 소나무 화환·네온 전구 + 쌓인 눈. 떨어지는 눈은 홈 화면 안에서만 */
+html body .h2next.xm .nxcard{background:linear-gradient(160deg,#1f3a63,#14264a 60%,#0e1a38)!important;position:relative;overflow:hidden}
+.h2next.xm .nxhd{margin-top:22px}
+.h2next.xm .xmd{position:absolute;left:0;right:0;top:0;height:64px;pointer-events:none;z-index:2}
+.h2next.xm .xmd svg,.h2next.xm .xms svg{width:100%;height:100%;display:block}
+.h2next.xm .xms{position:absolute;left:0;right:0;bottom:0;height:18px;pointer-events:none;z-index:2}
+.h2next.xm .xms path{fill:#fff;opacity:.9}
+.h2next.xm .xsn{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.h2next.xm .xsn i{position:absolute;top:-10px;border-radius:50%;background:#fff;box-shadow:0 0 3px rgba(120,140,200,.7);opacity:.85;animation:xfall linear infinite}
+@keyframes xfall{0%{transform:translate(0,0)}50%{transform:translate(14px,55vh)}100%{transform:translate(-6px,110vh)}}
+@media (prefers-reduced-motion:reduce){.h2next.xm .xsn{display:none}}
+
+/* 새해 홈(12/29~1/7): 해돋이 하늘 카드 + 후지산 + 붉은 해 + 붉은 매듭 줄 + 반짝임 (떨어지는 모션 없음) */
+html body .h2next.ny .nxcard{background:linear-gradient(180deg,#1d2a5e 0%,#5a3a7a 48%,#e0644a 100%)!important;position:relative;overflow:hidden}
+.h2next.ny .nxhd{margin-top:24px}
+.h2next.ny .nyd{position:absolute;left:0;right:0;top:0;height:40px;pointer-events:none;z-index:2}
+.h2next.ny .nys{position:absolute;left:0;right:0;bottom:0;height:64px;pointer-events:none;z-index:0}
+.h2next.ny .nyd svg,.h2next.ny .nys svg{width:100%;height:100%;display:block}
+.h2next.ny .nxcard>*:not(.nyd):not(.nys):not(.nsp):not(.npt){position:relative;z-index:1}
+.h2next.ny .nsp{position:absolute;inset:0;pointer-events:none;z-index:0}
+.h2next.ny .nsp b{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 6px 1px rgba(255,233,168,.9);animation:nytw 3s ease-in-out infinite}
+@keyframes nytw{0%,100%{opacity:.2}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.h2next.ny .nsp b{animation:none;opacity:.8}}
+.h2next.ny .nxst{margin-bottom:38px}

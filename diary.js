@@ -168,7 +168,7 @@ function evMemo(){
   const e=activeEv(); if(!e) return ""; const it=e.items[(pvId()?Math.floor(Date.now()/864e5):winDay(e,new Date()))%e.items.length], R=A().R, Es=A().E||E, rd=EVRD[it[0]]||"";
   return `<section class="h2cul"><div class="cnote"><i class="ctape" aria-hidden="true"></i><div class="chead"><span class="ctag">✎ ${e.tag}</span><span class="cno">${e.name} 한정</span></div><h3 class="ctit">${R(it[0])}</h3>${rd?`<p class="crd">읽기 · ${Es(rd)}</p>`:""}<p class="cbody"><b>${Es(it[1])}</b><br>${Es(noteKr(it[2]))}</p></div></section>`;
 }
-window.DIAEV={memo:evMemo,active:()=>!!activeEv()};
+window.DIAEV={memo:evMemo,active:()=>!!activeEv(),id:()=>{ const e=activeEv(); return e?e.id:""; }};
 /* ---------- 홈 카드: 이번 주 ---------- */
 function cardHtml(){
   const L=log(), t=todayS(), got=studied(t,L), now=new Date(), mon=monday(now), cells=[];

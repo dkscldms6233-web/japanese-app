@@ -381,12 +381,12 @@ function renderTrace(){
   inq(false); document.body.classList.add("kcardmode"); const {L,k,chars,i}=C, c=chars[i], last=i===chars.length-1, col=KC[L.i%KC.length];
   W={items:[{t:c[0],sub:c[2]+" · "+c[1]}],i:0,guide:true,title:"",strokes:[],inline:true};
   root().innerHTML=`<div class="kana" style="--k1:${col[0]};--k2:${col[1]}"><div class="kfull"><div class="kchead"><button class="back" data-kana="gohome">${ic("back")}홈으로</button><span class="kstars" aria-label="${i+1}번째 글자">${chars.map((_,j)=>`<i class="${j<=i?"on":""}">★</i>`).join("")}</span></div>
-  <div class="kbird"><img src="img/coach.png?v=5" alt=""><div class="kbub">획 순서를 보고, 손가락으로 한 번 써 보세요!</div></div>
+  <div class="kbird"><img src="img/coach.png?v=5" alt=""><div class="kbub">획순을 보고 한 번만 써 보세요. 틀려도 괜찮아요!</div></div>
   <div class="kcard ktrace"><div class="kro" style="margin:0 0 6px">${c[0]} <small>${c[2]} · ${c[1]}</small></div>${traceBox(c[0],true)}
    <div class="kwbar ktbar"><button data-kana="wanim">▶ 획순<br>보기</button><button data-kana="csay">🔊 소리<br>듣기</button><button data-kana="wundo">↶ 한 획<br>지우기</button><button data-kana="wclear">전부<br>지우기</button></div></div>
   <div class="kbtns kcb" style="grid-template-columns:1fr 2fr"><button class="cta sec" data-kana="cprev">‹ 이전</button>
    <button class="cta kgo" data-kana="${last?"cdone":"cnext"}">${last?(L.i<9?"다 썼어요! 다음으로 ›":"다 썼어요! 끝났어요"):"다음 글자 ›"}</button></div>
-  <div class="ktlinks"><button type="button" data-kana="ctskip">이 글자는 건너뛰기</button><button type="button" data-kana="ctoff">따라쓰기 끄기</button></div></div></div>`;
+  <div class="ktlinks"><button type="button" data-kana="ctskip" class="ktsk">안 쓰고 넘어가기</button><button type="button" data-kana="ctoff">따라쓰기 끄기</button></div></div></div>`;
   window.scrollTo(0,0); setupCanvas(); setTimeout(wAnimate,350);
 }
 /* 한 행이 끝나면 바로 다음으로 넘기지 않고, 쉬어 가거나 확인할 수 있게 합니다 */
@@ -411,6 +411,7 @@ function renderCard(){
   <div class="kbird"><img src="img/coach.png?v=5" alt=""><div class="kbub">${say1}</div></div>
   <div class="kcard"><button type="button" class="kch" data-kana="csay" aria-label="${c[2]} 소리 듣기">${c[0]}</button>
    <div class="kro">${c[2]} <small>${c[1]}</small></div>
+   <button type="button" class="pill sm kplay" data-kana="csay">소리 듣기 ▶</button>
    ${mn?`<div class="kmn">💡 ${mn}</div>`:""}
    ${ex?`<div class="kexl">관련 단어</div><button type="button" class="kex" data-kana="wsay1" data-t="${ex.w}">${ex.img?`<img src="img/emoji/${ex.img}.png" alt="" width="52" height="52">`:""}<span class="kexw"><b>${ex.w}</b><span>${ex.m}</span>${koRead(ex.w)?`<i class="kexp">${koRead(ex.w)}</i>`:""}</span></button>`:""}
    <div class="khint">글자와 그림을 눌러 보세요. 소리가 나요</div>${traceOn()?"":`<button type="button" class="ktoff" data-kana="ctron">✍ 따라쓰기 다시 켜기</button>`}${i===0?`<details class="ktipd"><summary>이 행 소리 설명 보기</summary><div class="ktipin">${k?(L.ktip||toK(L.tip)):L.tip}</div></details>`:""}</div>

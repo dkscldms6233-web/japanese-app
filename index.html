@@ -41,8 +41,8 @@ document.documentElement.appendChild(d);
 function bye(){var w=Math.max(0,350-(Date.now()-t0));setTimeout(function(){d.classList.add("out");setTimeout(function(){d.remove()},350)},w)}
 addEventListener("load",bye);setTimeout(bye,9000);})();
 </script>
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=9">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=9">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=10">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="술술 일본어">
@@ -1036,8 +1036,8 @@ try{var m=JSON.parse(localStorage.getItem("jp-theme")||'"auto"'),d=m==="dark"||(
 <script src="kana-strokes.js?v=2"></script>
 <script src="word-audio.js?v=4"></script>
 <script src="kana-audio.js?v=8"></script>
-<script src="kana-mnemo.js?v=1"></script>
-<script src="kana.js?v=74"></script>
+<script src="kana-mnemo.js?v=3"></script>
+<script src="kana.js?v=76"></script>
 <script src="games2.js?v=45"></script>
 <script src="bgm.js?v=41"></script>
 <script src="gametheme.js?v=44"></script>
@@ -1063,7 +1063,7 @@ try{var m=JSON.parse(localStorage.getItem("jp-theme")||'"auto"'),d=m==="dark"||(
 <script>window.ARTICLES=(window.DAILY_ARTICLES||[]).concat(window.ARTICLES||[]);</script>
 <link rel="stylesheet" href="design-v2.css?v=112">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="polish.css?v=262">
+<link rel="stylesheet" href="polish.css?v=272">
 <script src="mascot-flat.js?v=2"></script>
 <script src="cheer.js?v=8"></script>
 <script src="tour.js?v=6"></script>
@@ -1601,13 +1601,17 @@ function renderPick(){
   const tname=tgt==="my"?"내 급수":tgt, rpart=(r&&r.l===tgt)?r.part:0, started=!!(r&&r.l===tgt);
   const tn=LVNUM[tgt]?cnt(tgt):0;
   const rs=`<button class="rsm" data-act="resume"><span class="rsl">${started?"이어서 하기":"시작하기"}</span><b>${tname} · 파트 ${rpart+1}</b><small>${started?`${rpart*PART+1}번째 단어부터`:"처음부터 차근차근"}${tn?` · 전체 ${Math.ceil(tn/PART)}파트`:""}</small><i aria-hidden="true">›</i></button>`;
+  const beg=!my.length||my.includes("N5");
+  const stg=(window.WORD_STARTER||[]).length?`<div class="stgrid">${window.WORD_STARTER.map(t=>{ const G={hello:"話",me:"人",num:"数",time:"日",food:"食",home:"家",place:"駅",verb:"動",adj:"形",body:"体",pos:"上",adv:"副"}; return `<button class="st" data-pk="starter:${t.id}"><i>${G[t.id]||"字"}</i><b>${E(t.name)}</b><em>${E(t.sub)} · ${starterKeys(t).length}개</em></button>`; }).join("")}</div>`:"";
+  const SB=stg?(beg?`<h3 class="osh">처음 배우는 단어 <small>주제별로 쉬운 것부터</small></h3>${stg}`:`<details class="pkmore"><summary>처음 배우는 단어 · 주제별로 보기</summary><div style="margin-top:10px">${stg}</div></details>`):"";
   $("pickBox").innerHTML=`<div class="pick"><h2>단어장</h2>
    <div class="sub">오늘도 한 파트만 해 봐요</div>
-   ${(window.WORD_STARTER||[]).length?`<h3 class="osh">처음 배우는 단어 <small>주제별로 쉬운 것부터</small></h3><div class="stgrid">${window.WORD_STARTER.map(t=>{ const G={hello:"話",me:"人",num:"数",time:"日",food:"食",home:"家",place:"駅",verb:"動",adj:"形",body:"体",pos:"上",adv:"副"}; return `<button class="st" data-pk="starter:${t.id}"><i>${G[t.id]||"字"}</i><b>${E(t.name)}</b><em>${E(t.sub)} · ${starterKeys(t).length}개</em></button>`; }).join("")}</div>`:""}
+   ${beg?SB:""}
    <h3 class="osh">급수별로 보기</h3>
    <div class="pkgrid lvl">${LVS_ALL.map(lvc).join("")}</div>
    <h3 class="osh">모아 보기</h3>
    <div class="tlgrid">${tile("저장함",`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>`,"저장함",stars.size)}${tile("오답 노트",`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 9l6 6M15 9l-6 6"/></svg>`,"오답 노트",nw,nw>0)}${tile("내 단어",`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/></svg>`,"내 단어",mine)}${tile("전체",`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5"/></svg>`,"전체",ALL.length.toLocaleString())}</div>
+   ${beg?"":SB}
    <details class="pkmore" ${pickMulti?"open":""}><summary>더 보기</summary>
     <div class="pkrow"><label class="tg"><input type="checkbox" id="pkMulti" ${pickMulti?"checked":""}> 여러 급수를 함께 보기</label>
      <span>${my.length?`<button class="pill sm" data-pk="my">내 급수로 바로 보기</button> `:""}<button class="pill add sm" data-act="pkadd">＋ 단어 추가</button></span></div>
@@ -1744,15 +1748,15 @@ function step(d){ const n=navI+d; if(n<0||n>=nav.length) return; navI=n; showWor
 function showWord(){
   const w=byKey(nav[navI]), p=POS[w.pos], kb=kanjiBlocks(w), isC=w.key[0]==="c";
   const missN = miss[w.key]||0;
-  const dNote=w.note?`<h3>헷갈리는 포인트</h3><div class="note">${R(autoRuby(w.note,w)).replace(/\n/g,"<br>")}</div>`:"", dKanji=kb?`<h3>한자 풀이</h3>${kb}`:"", dRel=w.rel&&w.rel.length?`<h3>관련 단어</h3><div class="rel">${w.rel.map(r=>`<div>${R(r.f)} <small>${E(r.ko)}${r.pos&&POSS[r.pos]?" · "+POSS[r.pos]:""}</small></div>`).join("")}</div>`:"", dEx=w.ex&&w.ex.length?`<h3>예문</h3>${w.ex.map(e=>`<div class="ex"><div class="ja">${R(e.ja)} ${sayBtn("data-saytxt",plain(e.ja),"sm")}</div><div class="ko">${E(e.ko)}</div></div>`).join("")}${isC?"":`<div class="qbtns"><button class="pill sm" data-act="report" data-key="${w.key}">뜻·예문이 이상합니다</button></div>`}`:"", dEasy=(w.lv==="N5"||w.lv==="N4")&&(dNote||dKanji||dRel);
+  const dNote=w.note?`<h3>헷갈리는 포인트</h3><div class="note">${R(autoRuby(w.note,w)).replace(/\n/g,"<br>")}</div>`:"", dKanji=kb?`<h3>한자 풀이</h3>${kb}`:"", dRel=w.rel&&w.rel.length?`<h3>관련 단어</h3><div class="rel">${w.rel.map(r=>`<div>${R(r.f)} <small>${E(r.ko)}${r.pos&&POSS[r.pos]?" · "+POSS[r.pos]:""}</small></div>`).join("")}</div>`:"", posBox=`<div class="posbox"><b>${p[0]}</b> — ${p[1]}</div>`, dEx=w.ex&&w.ex.length?`<h3>예문</h3>${w.ex.map(e=>`<div class="ex"><div class="ja"><span class="jt">${R(e.ja)}</span>${sayBtn("data-saytxt",plain(e.ja),"sm")}</div><div class="ko">${E(e.ko)}</div></div>`).join("")}${isC?"":`<div class="qbtns"><button class="pill sm" data-act="report" data-key="${w.key}">뜻·예문이 이상합니다</button></div>`}`:"", dEasy=(dNote||dKanji||dRel);
   $("dlg").innerHTML = `
   <div class="dh"><div class="big">${R(w.f)}</div>
     <div class="dtools">${sayBtn("data-act","say","x")}<button class="x starb ${stars.has(w.key)?"on":""}" data-act="star" title="저장" aria-label="저장">${ic("star")}</button><button class="x" data-close aria-label="닫기">×</button></div></div>
   <div class="db">
     <div class="mean">${E(w.ko)} ${lvb(w.lv)}${w.lv2?lvb(w.lv2):""} ${posTag(w.pos)}${w.kg?` <span class="kgb" data-k="${w.kg}">${w.kg}</span>`:""}</div>
-    <div class="posbox"><b>${p[0]}</b> — ${p[1]}</div>
+    ${dEasy?"":posBox}
     ${missN?`<div class="sub">퀴즈에서 ${missN}번 틀렸어요${w.key in wrong?" · 오답 노트에 있습니다":""}</div>`:""}
-    ${dEasy?dEx+`<details class="dmore"><summary>더 알아보기 <small>헷갈리는 점 · 한자 풀이 · 관련 단어</small></summary>${dNote}${dKanji}${dRel}</details>`:dNote+dKanji+dRel+dEx}
+    ${dEasy?dEx+`<details class="dmore"><summary>더 알아보기 <small>품사 · 헷갈리는 점 · 한자 · 관련 단어</small></summary>${posBox}${dNote}${dKanji}${dRel}</details>`:dNote+dKanji+dRel+dEx}
     <div class="dnav">
       <button class="pill" data-act="prev" ${navI===0?"disabled":""}>‹ 이전</button>
       <span>${navI+1} / ${nav.length} ${isC?`&nbsp;<button class="pill sm del" data-act="del">삭제</button>`:""}</span>
@@ -2000,6 +2004,11 @@ function quizSetup(){
 /* 틀렸을 때: 내가 고른 보기가 실제로 어떤 말인지 알려 줘요(단어장에 있을 때만) */
 function whyNot(it){
   try{
+    /* 문법 빈칸 문제: 정답 문장을 완성해서 보여 주고, 내가 고른 보기를 넣으면 어떤 문장이 되는지 비교해 줘요 */
+    if(it.sec==="gram"&&it.gq&&it.graw&&Q.sel!=null&&it.gq.indexOf("（　）")>=0){
+      const fill=o=>R(it.gq.replace("（　）","⟦"+o+"⟧")).replace("⟦","<b class=\"wfill\">").replace("⟧","</b>");
+      return `<div class="rvwhy cmpx"><div><span>정답 문장</span>${fill(it.graw[it.a])}</div><div class="bad"><span>내가 고른 보기</span>${fill(it.graw[Q.sel])} <em>이렇게 쓰면 어색하거나 틀려요</em></div></div>`;
+    }
     if(Q.sel==null||it.listen||it.dlg||it.optLines||it.sec==="read"||it.sec==="rnews") return "";
     const s=String(it.opts[Q.sel]||"").replace(/<[^>]*>/g,"").replace(/\[[^\]]*\]/g,"").trim(); if(!s||s.length>12) return "";
     const right=String(it.opts[it.a]||"").replace(/<[^>]*>/g,"").replace(/\[[^\]]*\]/g,"").trim(); if(s===right) return "";
@@ -2609,7 +2618,7 @@ function jSyn(lv,n){
     return {sec:"vocab",kind:"유의 표현",prompt:"밑줄 친 말과 뜻이 가장 가까운 것은?",stem:`<div class="jq">${R(b.s).replace(/\{([^}]*)\}/g,"<u>$1</u>")}</div>`,opts:m.o.map(R),a:m.a,exp:E(b.e||"")}; });
 }
 function jGramItem(b){ const m=jShuf(b.o,b.a), sort=b.k==="sort";
-  return {sec:"gram",kind:sort?"문장 만들기":"문법 형식",prompt:sort?"★에 들어갈 알맞은 말은?":"（　）에 들어갈 알맞은 말은?",stem:`<div class="jq">${R(b.q)}</div>`,opts:m.o.map(R),a:m.a,exp:R(b.e||"")}; }
+  return {sec:"gram",kind:sort?"문장 만들기":"문법 형식",prompt:sort?"★에 들어갈 알맞은 말은?":"（　）에 들어갈 알맞은 말은?",stem:`<div class="jq">${R(b.q)}</div>`,opts:m.o.map(R),a:m.a,exp:R(b.e||""),gq:sort?"":b.q,graw:m.o}; }
 function jGram(lv,n){ return pickFresh(jBank(window.JLPT_GRAM||[],lv),n,"g"+lv,x=>x.q).map(jGramItem); }
 /* 전체 풀기: 문법 형식 nf개 + 문장 만들기(★) ns개 */
 function jGramFull(lv,nf,ns){ const bank=jBank(window.JLPT_GRAM||[],lv); return [...pickFresh(bank.filter(b=>b.k!=="sort"),nf,"gf"+lv,x=>x.q),...pickFresh(bank.filter(b=>b.k==="sort"),ns,"gs"+lv,x=>x.q)].map(jGramItem); }
@@ -3931,8 +3940,8 @@ renderLevels(); renderGrid(); setView("home");
 <script src="launch-config.js?v=1"></script>
 <script src="billing.js?v=9"></script>
 <script src="path.js?v=144"></script>
-<script src="next.js?v=22"></script>
-<script src="diary.js?v=24"></script>
+<script src="next.js?v=28"></script>
+<script src="diary.js?v=25"></script>
 <script src="community.js?v=29"></script>
 <script src="review.js?v=12"></script>
 <script src="grammar-n3pdf.js?v=1"></script>
