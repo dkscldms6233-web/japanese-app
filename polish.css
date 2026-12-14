@@ -1908,8 +1908,9 @@ html body[data-view=game]:not(:has(#quizView .gbox)) .gc .gi{height:116px!import
 #dlg .ex .ja .jt{flex:1;min-width:0}
 #dlg .ex .ja .pill,#dlg .ex .ja button{flex:none}
 /* 게임 카드 제목은 한 줄로 */
-html body .gc .gt b{white-space:nowrap}
-html body .gc .gt b em{margin-left:4px}
+/* 제목과 "왕초보 추천" 칩이 한 줄에 안 들어가면 칩만 아래 줄로 내려요(카드 밖으로 잘리지 않게) */
+html body .gc .gt b{display:flex;flex-wrap:wrap;align-items:center;column-gap:6px;row-gap:3px;white-space:normal;word-break:keep-all}
+html body .gc .gt b em{margin-left:0;white-space:nowrap}
 
 /* 문법 해설: 정답 문장 vs 내가 고른 보기 */
 .rvwhy.cmpx{display:grid;gap:8px}
